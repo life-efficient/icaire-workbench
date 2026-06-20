@@ -18,6 +18,10 @@ actions, people updates, initiative updates, and unresolved questions.
 - Prefer the remote ICAIRE MCP connector for remote-brain writes when it is
   available; the remote brain is already rooted at `cortex/`, so use paths like
   `meetings/...`, `people/...`, and `initiatives/...`.
+- Before choosing paths, call ICAIRE MCP `filing_rules` and follow the compiled
+  `FILING.md` guidance it returns. If that tool is unavailable, list and read
+  the relevant `FILING.md` files directly; do not expect a page named
+  `filing_rules` to exist.
 - Produce durable meeting memory, not just a conversational recap.
 - Preserve source uncertainty: distinguish confirmed decisions from implied
   next steps, candidate actions, and open questions.
@@ -33,6 +37,8 @@ actions, people updates, initiative updates, and unresolved questions.
      the relevant connector or local context instead of asking for pasted notes
      immediately.
 2. Gather existing context.
+   - Call ICAIRE MCP `filing_rules` before choosing the meeting page path,
+     related page updates, or raw transcript path.
    - Search BigBrain or ICAIRE MCP for matching meetings, people,
      organizations, initiatives, and open actions.
    - Check for an existing meeting page before creating a duplicate.
@@ -83,3 +89,5 @@ Return a concise ingestion report with:
   directly after creation.
 - Do not expose sensitive internal notes in an external-facing summary unless
   the user explicitly asks for that artifact.
+- Do not bypass the MCP `filing_rules` tool by guessing from stale local
+  conventions or by reading a nonexistent `filing_rules` page.

@@ -1,7 +1,7 @@
 # Install For Agents
 
-Follow this file exactly. It installs the ICAIRE skills, the shared
-Everyday-Skills pack they depend on, and the ICAIRE Cortex MCP connection.
+Follow this file exactly. It installs the ICAIRE skills, delegates shared
+skill installation to Everyday-Skills, and connects the ICAIRE Cortex MCP.
 
 ## 1. Get This Repo
 
@@ -39,31 +39,16 @@ else
 fi
 ```
 
-Read the companion install guide:
+Read and follow the companion install guide. Do not duplicate the
+Everyday-Skills skill list here; that repo owns its own install surface and may
+add or remove required skills over time.
 
 ```sh
 sed -n '1,220p' ~/projects/Everyday-Skills/INSTALL_FOR_AGENTS.md
 ```
 
-Install the shared skills:
-
-```sh
-cd ~/projects/Everyday-Skills
-repo_root="$(pwd)"
-skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
-
-mkdir -p "$skills_dir"
-ln -sfn "$repo_root/skills/add-mcp" "$skills_dir/add-mcp"
-ln -sfn "$repo_root/skills/fanout-local-tasks" "$skills_dir/fanout-local-tasks"
-ln -sfn "$repo_root/skills/plan-next-todos" "$skills_dir/plan-next-todos"
-ln -sfn "$repo_root/skills/roadmap-local-tasks" "$skills_dir/roadmap-local-tasks"
-ln -sfn "$repo_root/skills/skillify" "$skills_dir/skillify"
-ln -sfn "$repo_root/skills/skill-testing" "$skills_dir/skill-testing"
-ln -sfn "$repo_root/skills/skillpack-check" "$skills_dir/skillpack-check"
-ln -sfn "$repo_root/skills/refresh-local-tasks" "$skills_dir/refresh-local-tasks"
-```
-
-Verify the shared skills:
+After following that guide, verify the shared skills from the Everyday-Skills
+repo:
 
 ```sh
 cd ~/projects/Everyday-Skills

@@ -15,6 +15,10 @@ Turn unstructured ICAIRE progress notes into durable remote brain updates.
 - Use paths relative to the remote brain root, such as `meetings/...`,
   `initiatives/...`, `people/...`, `inbox/...`, and `tasks/...`; do not prefix
   paths with `cortex/`.
+- Before choosing target pages or task paths, call ICAIRE MCP `filing_rules`
+  and follow the compiled `FILING.md` guidance it returns. If that tool is
+  unavailable, list and read the relevant `FILING.md` files directly; do not
+  expect a page named `filing_rules` to exist.
 - Preserve uncertainty. Separate confirmed progress, inferred implications,
   blockers, open questions, and candidate tasks.
 - Verify every write by reading the changed page or listing the created task.
@@ -23,7 +27,8 @@ Turn unstructured ICAIRE progress notes into durable remote brain updates.
 
 1. Identify the update source, date, people, initiatives, deliverables, and
    whether the notes include decisions, progress, blockers, questions, or tasks.
-2. Retrieve context with ICAIRE MCP `search`, `query`, `list`, and `read`.
+2. Retrieve filing rules and context with ICAIRE MCP `filing_rules`, `search`,
+   `query`, `list`, and `read`.
 3. Update stable pages when the note changes durable knowledge:
    - initiative progress, status, milestones, blockers, dependencies
    - people responsibilities or commitments
@@ -55,3 +60,5 @@ Return:
 - Do not create duplicate initiative, person, meeting, or task pages when an
   existing page should be updated.
 - Do not claim the remote brain was updated until the write is verified.
+- Do not bypass the MCP `filing_rules` tool by guessing from stale local
+  conventions or by reading a nonexistent `filing_rules` page.

@@ -16,6 +16,10 @@ preserving what is known, what changed, and what still needs confirmation.
   prior meetings, related organizations, initiatives, and relationship history.
 - Prefer the remote ICAIRE MCP connector for remote-brain writes when it is
   available; use `people/...` paths relative to the remote `cortex/` root.
+- Before choosing paths, call ICAIRE MCP `filing_rules` and follow the compiled
+  `FILING.md` guidance it returns. If that tool is unavailable, list and read
+  the relevant `FILING.md` files directly; do not expect a page named
+  `filing_rules` to exist.
 - Use public web research only when current or external facts are needed and
   the user has not supplied enough source material; cite sources for external
   claims.
@@ -31,6 +35,8 @@ preserving what is known, what changed, and what still needs confirmation.
      being created or updated.
    - Resolve likely duplicates or name variants before writing.
 2. Gather existing context.
+   - Call ICAIRE MCP `filing_rules` before choosing the person page path or
+     adjacent page updates.
    - Search BigBrain or ICAIRE MCP for existing `people` pages, meetings,
      organizations, initiatives, follow-ups, and prior relationship notes.
    - Read the current person page before editing when one exists.
@@ -78,3 +84,5 @@ Return an ingestion report with:
 - Do not overwrite a richer existing profile with a thinner source summary.
 - Do not claim the profile is current when external research was needed but not
   performed or source access failed.
+- Do not bypass the MCP `filing_rules` tool by guessing from stale local
+  conventions or by reading a nonexistent `filing_rules` page.

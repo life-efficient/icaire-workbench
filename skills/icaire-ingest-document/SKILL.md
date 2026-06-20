@@ -19,6 +19,10 @@ notes.
   duplicate checks, initiative mapping, and page conventions.
 - Prefer the remote ICAIRE MCP connector for remote-brain writes when it is
   available; use paths relative to the remote `cortex/` root.
+- Before choosing paths, call ICAIRE MCP `filing_rules` and follow the compiled
+  `FILING.md` guidance it returns. If that tool is unavailable, list and read
+  the relevant `FILING.md` files directly; do not expect a page named
+  `filing_rules` to exist.
 - Keep provenance clear: document title, file name or URL, date, author or
   publisher when known, and what was actually read.
 - Verify any created or updated memory page by reading it back before claiming
@@ -37,6 +41,8 @@ notes.
    - Capture headings, key claims, tables, figures, appendices, dates, names,
      organizations, commitments, and evidence quality.
 3. Check existing memory.
+   - Call ICAIRE MCP `filing_rules` before choosing the destination collection
+     or raw-file path.
    - Search BigBrain or ICAIRE MCP for existing source pages, related
      initiatives, people, organizations, meetings, concepts, or prior versions.
    - Avoid duplicating an existing source note; update it when the new document
@@ -83,3 +89,5 @@ Return an ingestion report with:
   candidate update for review when uncertain.
 - Do not claim full ingestion when only part of a long document was read.
 - Do not ignore document access, OCR, formatting, or extraction failures.
+- Do not bypass the MCP `filing_rules` tool by guessing from stale local
+  conventions or by reading a nonexistent `filing_rules` page.

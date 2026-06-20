@@ -15,6 +15,10 @@ task pages.
   assignable to an active member.
 - Use `me`, `members/list`, `tasks/list`, `tasks/create`, and `tasks/update`
   when available; use underscore aliases only if slash tool names fail.
+- Before creating or updating task pages, call ICAIRE MCP `filing_rules` and
+  follow the compiled `FILING.md` guidance it returns. If that tool is
+  unavailable, list and read the relevant `FILING.md` files directly; do not
+  expect a page named `filing_rules` to exist.
 - Do not assign work to arbitrary `people/*` pages. Assignees must be active
   members.
 - Keep roadmap reasoning grounded in retrieved ICAIRE pages.
@@ -23,6 +27,7 @@ task pages.
 
 1. Call `me` and `members/list` to identify the requester and active members.
 2. Retrieve current context:
+   - `filing_rules` for current task-page and routing conventions
    - `tasks/list` for existing open, waiting, and blocked tasks
    - `query` or `search` for initiatives, ops roadmaps, blockers, recent
      meetings, and inbox questions
@@ -56,3 +61,5 @@ Return:
 - Do not rewrite roadmap or initiative pages unless the user explicitly asks.
 - Do not hide missing ownership; report it.
 - Do not assign everything to `me` unless the brain or user context supports it.
+- Do not bypass the MCP `filing_rules` tool by guessing from stale local
+  conventions or by reading a nonexistent `filing_rules` page.
