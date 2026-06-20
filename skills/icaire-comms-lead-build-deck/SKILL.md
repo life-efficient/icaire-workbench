@@ -29,6 +29,8 @@ credible, and appropriate for the audience.
 - Ensure elements have sufficient padding and breathing room so the slide does
   not feel cramped, while avoiding unnecessary whitespace and keeping the
   composition balanced.
+- Treat awkward line breaks as visual defects when they split a short phrase,
+  leave a dangling word, or make a point look accidentally broken across lines.
 
 ## Workflow
 
@@ -70,6 +72,12 @@ credible, and appropriate for the audience.
    - Check both sides of the spacing problem: too little padding around text,
      bullets, cards, charts, and footers; and too much empty space that makes
      the slide feel unbalanced or unfinished.
+   - Check vertical rhythm between major elements. A large dead band below a
+     paragraph, heading, chart, or card is a layout problem even when nothing
+     overlaps.
+   - Check whether text wraps at natural phrase boundaries. If a short point
+     breaks mid-phrase, shorten the copy, widen the box, reduce unnecessary
+     manual newlines, or move nuance to speaker notes.
    - Re-render after edits and repeat the visual check until the deck is
      presentable for the stated audience.
 
@@ -110,3 +118,8 @@ Default to this structure unless the user requested another format:
   layouts balanced: trim copy, redistribute content, adjust placement, or move
   nuance to speaker notes so the slide has enough padding without feeling
   sparse.
+- Do not accept unnecessary manual line breaks or accidental wrapping that makes
+  concise points look split, especially on title slides, metrics, short bullets,
+  and closing lists.
+- Do not accept a slide merely because each object is individually readable;
+  the relationships between objects must also feel intentional and balanced.
