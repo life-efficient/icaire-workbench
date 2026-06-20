@@ -42,6 +42,11 @@ credible, and appropriate for the audience.
   a branded but still quiet executive look. Use full-strength green sparingly
   for slim banners, rules, or emphasis, and keep title-slide gradients soft
   enough that all text remains high contrast.
+- When available, use the report-ready ICAIRE and UNESCO lockups from
+  `../../assets/brand/report/` on title slides. Place them as restrained
+  co-branding near the top of the title slide, commonly above the main title,
+  preserve aspect ratio, and keep them clear of headers, banners, and title
+  text.
 
 ## Workflow
 
@@ -98,6 +103,9 @@ credible, and appropriate for the audience.
    - Check that branded treatments are systematic: repeated cards and panels
      should use the same light brand-surface treatment, while banners or
      gradients should support hierarchy without overpowering the content.
+   - Check slide object order in the rendered output. Decorative meshes,
+     gradients, color washes, and background shapes must sit behind titles,
+     text, logos, charts, cards, and other content.
    - Re-render after edits and repeat the visual check until the deck is
      presentable for the stated audience.
 
@@ -149,3 +157,8 @@ Default to this structure unless the user requested another format:
   the relationships between objects must also feel intentional and balanced.
 - Do not leave default grey cards or panels in a deck that is otherwise using
   ICAIRE brand color, unless the grey has a deliberate hierarchy role.
+- Do not place decorative gradients, meshes, or background shapes above text,
+  logos, or content. A background treatment that obscures or dulls content is a
+  z-order defect, even if the source object list looks plausible.
+- Do not use checkerboard-preview or rough source logo files in final decks
+  when clean report-ready lockups are available.
