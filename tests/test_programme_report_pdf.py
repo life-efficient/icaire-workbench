@@ -85,8 +85,6 @@ class ProgrammeReportPdfTest(unittest.TestCase):
 
     def test_brand_assets_exist(self) -> None:
         expected = [
-            ASSETS / "original" / "icaire-lockup-original.png",
-            ASSETS / "original" / "unesco-lockup-original.png",
             ASSETS / "report" / "icaire-lockup.png",
             ASSETS / "report" / "unesco-lockup.png",
         ]
