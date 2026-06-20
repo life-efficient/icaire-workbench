@@ -37,6 +37,11 @@ credible, and appropriate for the audience.
 - Use ICAIRE's primary brand color `#4A9549` as the main visual accent for
   deck themes, section dividers, charts, callouts, and other designed elements
   unless the user supplies a different approved design system.
+- Use light variants of the primary brand color for card backgrounds, content
+  panels, and subtle slide surfaces instead of default grey when the deck needs
+  a branded but still quiet executive look. Use full-strength green sparingly
+  for slim banners, rules, or emphasis, and keep title-slide gradients soft
+  enough that all text remains high contrast.
 
 ## Workflow
 
@@ -90,6 +95,9 @@ credible, and appropriate for the audience.
      unnecessary manual line breaks, tune line spacing, or use natural phrase
      breaks. Shorten copy or move nuance to speaker notes only when the
      intended message is genuinely too long for the slide.
+   - Check that branded treatments are systematic: repeated cards and panels
+     should use the same light brand-surface treatment, while banners or
+     gradients should support hierarchy without overpowering the content.
    - Re-render after edits and repeat the visual check until the deck is
      presentable for the stated audience.
 
@@ -139,3 +147,5 @@ Default to this structure unless the user requested another format:
   layout adjustment would let the original message fit cleanly.
 - Do not accept a slide merely because each object is individually readable;
   the relationships between objects must also feel intentional and balanced.
+- Do not leave default grey cards or panels in a deck that is otherwise using
+  ICAIRE brand color, unless the grey has a deliberate hierarchy role.
