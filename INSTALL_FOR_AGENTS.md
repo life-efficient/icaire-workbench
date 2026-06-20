@@ -1,6 +1,6 @@
 # Install For Agents
 
-This repository currently contains the ICAIRE skill catalog only. The install flow below is written now so future agents have one source of truth once `skills/*/SKILL.md` files are added.
+This repository contains the ICAIRE skill catalog and any implemented skills under `skills/*/SKILL.md`.
 
 ## 1. Confirm The Repo
 
@@ -34,7 +34,7 @@ Confirm whether actual skill folders exist:
 find skills -maxdepth 2 -name SKILL.md -print 2>/dev/null | sort
 ```
 
-If no `SKILL.md` files are present, stop after reading the catalog. The repo has not shipped installable skills yet.
+If no `SKILL.md` files are present, stop after reading the catalog. Otherwise, continue with installation.
 
 ## 3. Locate The Codex Skills Directory
 
@@ -103,4 +103,4 @@ When using these skills:
 
 ## 7. Current Install Status
 
-As of this catalog commit, there are no installable skill folders yet. Installation becomes meaningful after `skills/<skill-name>/SKILL.md` files are added.
+Installable skill folders are present when `find skills -maxdepth 2 -name SKILL.md -print` returns one or more files. Install and verify every implemented skill before relying on it in a new agent thread.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Programme Lead: Track Initiatives"
+  short_description: "Convert messy ICAIRE updates into tracker-ready initiative records"
+  default_prompt: "Use $icaire-programme-lead-track-initiatives to convert these updates into initiative tracker rows with owners, milestones, risks, blockers, dependencies, and next actions."

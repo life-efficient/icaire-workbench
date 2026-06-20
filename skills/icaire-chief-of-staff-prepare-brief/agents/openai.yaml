@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Chief Of Staff: Prepare Brief"
+  short_description: "Prepare concise ICAIRE leadership briefs for meetings and decisions"
+  default_prompt: "Use $icaire-chief-of-staff-prepare-brief to prepare a concise leadership brief with context, recommended position, talking points, risks, and follow-up asks."

@@ -6,15 +6,15 @@ Copy this into a new agent thread before asking it to install or use this repo:
 You are working with the ICAIRE skills repository. Start by reading INSTALL_FOR_AGENTS.md in this repo and follow it exactly. Do not assume any skills are installed until you have verified the local skill paths.
 ```
 
-This repo will contain task-specific Codex skills for ICAIRE team workflows. The first version is a catalog only; actual skill folders will be added after the scope is approved.
+This repo contains task-specific Codex skills for ICAIRE team workflows. The catalog below tracks planned and implemented skills.
 
 ## Skill Catalog
 
 | Function | Skill | What it will do | Typical outputs | Status |
 | --- | --- | --- | --- | --- |
-| Leadership / Programme | `icaire-programme-lead-prepare-report` | Turn initiative notes, meeting updates, KPI data, and risks into structured reports for internal and external audiences. | Weekly status report, 100-day progress report, executive update, UNESCO/SDAIA-facing report, missing-info list. | Planned |
-| Leadership / Programme | `icaire-programme-lead-track-initiatives` | Convert messy updates into initiative status records with clear owners, milestones, risks, dependencies, and blockers. | Initiative tracker rows, milestone updates, risk and blocker list, next-action register. | Planned |
-| Leadership / Programme | `icaire-chief-of-staff-prepare-brief` | Prepare concise leadership briefs before meetings, decisions, or follow-ups. | Context brief, decision memo, recommended position, follow-up asks, meeting prep note. | Planned |
+| Leadership / Programme | `icaire-programme-lead-prepare-report` | Turn initiative notes, meeting updates, KPI data, and risks into structured reports for internal and external audiences. | Weekly status report, 100-day progress report, executive update, UNESCO/SDAIA-facing report, missing-info list. | Implemented |
+| Leadership / Programme | `icaire-programme-lead-track-initiatives` | Convert messy updates into initiative status records with clear owners, milestones, risks, dependencies, and blockers. | Initiative tracker rows, milestone updates, risk and blocker list, next-action register. | Implemented |
+| Leadership / Programme | `icaire-chief-of-staff-prepare-brief` | Prepare concise leadership briefs before meetings, decisions, or follow-ups. | Context brief, decision memo, recommended position, follow-up asks, meeting prep note. | Implemented |
 | Research / Policy | `icaire-research-lead-do-background-research` | Research a topic, institution, visitor, publication, or policy area using ICAIRE context and external source material when provided. | Research summary, relevance to ICAIRE, useful facts, risks, open questions, talking points. | Planned |
 | Research / Policy | `icaire-research-lead-draft-white-paper` | Structure and draft white papers, literature reviews, and research notes within ICAIRE's research boundaries. | Thesis, outline, evidence plan, draft sections, limitations, review checklist. | Planned |
 | Research / Policy | `icaire-policy-lead-draft-policy-brief` | Draft policy-facing material for UNESCO, SDAIA, ministries, and partners. | Problem framing, policy context, recommendation, implications, stakeholder-sensitive wording. | Planned |
