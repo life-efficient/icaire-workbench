@@ -26,6 +26,9 @@ credible, and appropriate for the audience.
 - Treat spacing and layout as first-order review criteria: look for cramped
   copy, weak whitespace, near-overlaps, misaligned elements, and text sitting
   too close to other text or page chrome.
+- Ensure elements have sufficient padding and breathing room so the slide does
+  not feel cramped, while avoiding unnecessary whitespace and keeping the
+  composition balanced.
 
 ## Workflow
 
@@ -64,6 +67,9 @@ credible, and appropriate for the audience.
    - Inspect slides with dense text at full size, not only in a montage. A
      montage can hide spacing problems such as one line sitting too close to
      another block of text.
+   - Check both sides of the spacing problem: too little padding around text,
+     bullets, cards, charts, and footers; and too much empty space that makes
+     the slide feel unbalanced or unfinished.
    - Re-render after edits and repeat the visual check until the deck is
      presentable for the stated audience.
 
@@ -100,3 +106,7 @@ Default to this structure unless the user requested another format:
 - Do not accept text that technically does not overlap but visually crowds
   another line, bullet block, footer, chart, or card. Fix the spacing, shorten
   the copy, move the note into speaker notes, or split the content.
+- Do not solve cramped slides by blindly adding whitespace everywhere. Keep
+  layouts balanced: trim copy, redistribute content, adjust placement, or move
+  nuance to speaker notes so the slide has enough padding without feeling
+  sparse.
