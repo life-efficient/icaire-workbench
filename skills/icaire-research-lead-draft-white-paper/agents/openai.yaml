@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE White Paper Drafting"
+  short_description: "Structure and draft ICAIRE white papers, literature reviews, and research notes."
+  default_prompt: "Use $icaire-research-lead-draft-white-paper to structure and draft this ICAIRE research paper."

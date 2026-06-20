@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Research Background"
+  short_description: "Research topics, institutions, visitors, publications, and policy areas for ICAIRE."
+  default_prompt: "Use $icaire-research-lead-do-background-research to prepare background research for ICAIRE."
