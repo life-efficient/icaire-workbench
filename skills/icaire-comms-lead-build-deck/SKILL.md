@@ -19,6 +19,9 @@ credible, and appropriate for the audience.
 - Separate confirmed facts from proposed narrative, placeholders, and items that
   need approval.
 - Keep slide copy concise and make speaker notes carry nuance where needed.
+- Preserve the intended message when fixing slide layout. Do not weaken,
+  delete, or shorten content just to mask a formatting problem when the slide
+  has room for the content to fit.
 - Include a polish pass for narrative flow, executive clarity, and stakeholder
   sensitivity.
 - Before submission, render the deck visually, review every slide, iterate on
@@ -76,8 +79,11 @@ credible, and appropriate for the audience.
      paragraph, heading, chart, or card is a layout problem even when nothing
      overlaps.
    - Check whether text wraps at natural phrase boundaries. If a short point
-     breaks mid-phrase, shorten the copy, widen the box, reduce unnecessary
-     manual newlines, or move nuance to speaker notes.
+     breaks mid-phrase and the slide has available space, fix the formatting
+     first: widen the text box, adjust the object position or size, remove
+     unnecessary manual line breaks, tune line spacing, or use natural phrase
+     breaks. Shorten copy or move nuance to speaker notes only when the
+     intended message is genuinely too long for the slide.
    - Re-render after edits and repeat the visual check until the deck is
      presentable for the stated audience.
 
@@ -121,5 +127,7 @@ Default to this structure unless the user requested another format:
 - Do not accept unnecessary manual line breaks or accidental wrapping that makes
   concise points look split, especially on title slides, metrics, short bullets,
   and closing lists.
+- Do not solve a formatting defect by deleting or weakening content when a
+  layout adjustment would let the original message fit cleanly.
 - Do not accept a slide merely because each object is individually readable;
   the relationships between objects must also feel intentional and balanced.
