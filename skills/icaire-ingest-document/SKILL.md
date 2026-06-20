@@ -31,7 +31,9 @@ notes.
   `create_raw_file_with_page`. Verify with `list_raw_files` and, when possible,
   `read_raw_file` size or checksum. Do not use direct git repo pushes as an
   ingestion substitute, and do not expect the remote MCP server to read a local
-  client filepath.
+  client filepath. If the client surface cannot cleanly pass a large base64
+  argument, use BigBrain's `scripts/prepare-raw-upload.mjs --call --mcp-name
+  icaire` helper so the upload still goes through MCP.
 - Verify any created or updated memory page by reading it back before claiming
   ingestion is complete.
 
