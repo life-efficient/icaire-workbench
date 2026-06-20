@@ -46,9 +46,11 @@ credible, and appropriate for the audience.
   `../../assets/brand/report/` on title slides. Place them as restrained
   co-branding near the top of the title slide, commonly above the main title,
   preserve aspect ratio, and keep them clear of headers, banners, and title
-  text. On colored, gradient, or image backgrounds, verify the embedded lockup
-  files actually have alpha transparency; if not, create transparent working
-  copies before placing them.
+  text. On colored, gradient, or image backgrounds, the deck builder must
+  prepare logo/image assets explicitly: use alpha-enabled PNGs, generate
+  transparent working copies, or place images on an intentional background
+  color/panel that matches the slide design. Never rely on accidental white
+  pixels from the source image.
 
 ## Workflow
 
@@ -108,10 +110,6 @@ credible, and appropriate for the audience.
    - Check slide object order in the rendered output. Decorative meshes,
      gradients, color washes, and background shapes must sit behind titles,
      text, logos, charts, cards, and other content.
-   - Check that decorative gradients do not visually wash through text-heavy
-     regions, even when the object order is technically correct. Move, soften,
-     or remove gradient spots that sit under subtitles, bullet blocks, logos,
-     or footers.
    - Re-render after edits and repeat the visual check until the deck is
      presentable for the stated audience.
 
@@ -170,4 +168,5 @@ Default to this structure unless the user requested another format:
   when clean report-ready lockups are available.
 - Do not assume a PNG has transparency because the saved source preview looks
   transparent. Check the alpha channel or rendered slide; if a logo shows a
-  white box on a non-white background, fix the asset before delivery.
+  white box on a non-white background, fix the asset or add an intentional
+  matching image background treatment in the deck builder before delivery.

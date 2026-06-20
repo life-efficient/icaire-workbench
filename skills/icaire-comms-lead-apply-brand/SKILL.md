@@ -20,7 +20,8 @@ notes, newsletters, social visual briefs, templates, and generated assets.
 - For decks or other designed outputs with colored, gradient, or image
   backgrounds, verify that lockups have real alpha transparency before placing
   them. If a canonical PNG renders with a white box, create a transparent
-  working copy for that artifact instead of accepting the boxed logo.
+  working copy or apply an intentional matching image background/panel in the
+  artifact builder instead of accepting the boxed logo.
 - Verify rendered outputs visually before treating them as ready.
 
 ## Canonical Assets
@@ -33,9 +34,10 @@ The canonical lockups live in this repo:
 Use `assets/brand/report/` for PDFs and white document backgrounds. For
 non-white deck backgrounds, check the alpha channel before embedding these
 assets; if needed, create temporary transparent copies in the artifact
-workspace and use those in the generated output. Do not keep duplicate
-downloaded originals in the repo unless there is a specific design or licensing
-reason to preserve a larger source asset.
+workspace, or add a deliberate background color treatment behind the image that
+matches the slide design, and use that in the generated output. Do not keep
+duplicate downloaded originals in the repo unless there is a specific design or
+licensing reason to preserve a larger source asset.
 
 ## Workflow
 
