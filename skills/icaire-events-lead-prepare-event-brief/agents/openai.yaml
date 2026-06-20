@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Events Lead: Prepare Event Brief"
+  short_description: "Prepare ICAIRE event and visit briefs with agenda, attendees, logistics, risks, and follow-up"
+  default_prompt: "Use $icaire-events-lead-prepare-event-brief to prepare an event brief with agenda, attendee list, purpose, speaker notes, logistics, risks, and follow-up plan."

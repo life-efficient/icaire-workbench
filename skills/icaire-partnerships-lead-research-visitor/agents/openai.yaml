@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Partnerships Lead: Research Visitor"
+  short_description: "Prepare visitor, speaker, partner, or institution research for ICAIRE engagement"
+  default_prompt: "Use $icaire-partnerships-lead-research-visitor to prepare a profile, ICAIRE relevance notes, prior-link check, conversation angles, and briefing questions."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Partnerships Lead: Draft Follow-Up"
+  short_description: "Draft partnership follow-ups with recaps, actions, next asks, and attachments"
+  default_prompt: "Use $icaire-partnerships-lead-draft-follow-up to draft a thank-you note, recap, action items, next ask, and suggested attachments."

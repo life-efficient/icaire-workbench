@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Events Lead: Draft Invite"
+  short_description: "Draft formal and email invitations for ICAIRE events, visits, and workshops"
+  default_prompt: "Use $icaire-events-lead-draft-invite to draft a formal invite, shorter email version, RSVP details, value proposition, and logistics placeholders."
