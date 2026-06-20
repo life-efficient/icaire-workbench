@@ -29,11 +29,11 @@ PAGE_WIDTH, PAGE_HEIGHT = A4
 INK = colors.HexColor("#17202A")
 MUTED = colors.HexColor("#667085")
 LINE = colors.HexColor("#D8DEE8")
-BLUE = colors.HexColor("#244C8F")
+BRAND_GREEN = colors.HexColor("#4A9549")
 TEAL = colors.HexColor("#1B7F79")
 GOLD = colors.HexColor("#B88917")
 RED = colors.HexColor("#B42318")
-PALE_BLUE = colors.HexColor("#EEF4FF")
+PALE_GREEN = colors.HexColor("#EFF7EE")
 PALE_TEAL = colors.HexColor("#EAF7F5")
 PALE_GOLD = colors.HexColor("#FFF7E6")
 PALE_RED = colors.HexColor("#FEECEC")
@@ -94,7 +94,7 @@ def build_styles() -> dict[str, ParagraphStyle]:
             fontName="Helvetica-Bold",
             fontSize=8,
             leading=10,
-            textColor=BLUE,
+            textColor=BRAND_GREEN,
             uppercase=True,
             spaceAfter=6,
         ),
@@ -169,7 +169,7 @@ def build_styles() -> dict[str, ParagraphStyle]:
     }
 
 
-def bullet_table(items: list[Any], styles: dict[str, ParagraphStyle], accent: colors.Color = BLUE) -> Table:
+def bullet_table(items: list[Any], styles: dict[str, ParagraphStyle], accent: colors.Color = BRAND_GREEN) -> Table:
     rows = []
     for item in items:
         if isinstance(item, dict):
@@ -216,8 +216,8 @@ def highlight_table(highlights: list[Any], styles: dict[str, ParagraphStyle]) ->
     table.setStyle(
         TableStyle(
             [
-                ("BACKGROUND", (0, 0), (-1, -1), PALE_BLUE),
-                ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#C7D7FE")),
+                ("BACKGROUND", (0, 0), (-1, -1), PALE_GREEN),
+                ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#B7D9B6")),
                 ("INNERGRID", (0, 0), (-1, -1), 0.6, colors.white),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 8),
@@ -280,7 +280,7 @@ def risk_table(risks: list[Any], styles: dict[str, ParagraphStyle]) -> Table:
 
 def draw_page(canvas, doc, report: dict[str, Any]) -> None:
     canvas.saveState()
-    canvas.setFillColor(BLUE)
+    canvas.setFillColor(BRAND_GREEN)
     canvas.rect(0, 0, 8 * mm, PAGE_HEIGHT, stroke=0, fill=1)
     canvas.setStrokeColor(LINE)
     canvas.setLineWidth(0.5)

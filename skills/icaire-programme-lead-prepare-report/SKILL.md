@@ -65,6 +65,9 @@ The PDF should look like a leadership-ready programme document, not a raw chat
 transcript. Use concise executive language, short sections, strong hierarchy,
 and visible leadership-attention items.
 
+ICAIRE's primary brand color is `#4A9549`. Use this as the primary accent color
+for report PDFs and avoid reverting ICAIRE report styling to blue.
+
 ### Report JSON Shape
 
 The renderer accepts this shape. Fields may be omitted when not relevant, but do
