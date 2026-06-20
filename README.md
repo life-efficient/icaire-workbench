@@ -3,10 +3,20 @@
 Copy this into a new agent thread before asking it to install or use this repo:
 
 ```text
-You are working with the ICAIRE skills repository. Start by reading INSTALL_FOR_AGENTS.md in this repo and follow it exactly. Do not assume any skills are installed until you have verified the local skill paths.
+You are working with the ICAIRE skills repository. Start by reading INSTALL_FOR_AGENTS.md in this repo and follow it exactly. It will also direct you to install the public Everyday-Skills repo first, including /skillify. Do not assume any skills are installed until you have verified the local skill paths.
 ```
 
 This repo contains task-specific Codex skills for ICAIRE team workflows. The catalog below tracks planned and implemented skills.
+
+## Required Companion Repo
+
+ICAIRE skills are intended to be installed alongside the public Everyday-Skills pack:
+
+- Repo: `https://github.com/life-efficient/Everyday-Skills`
+- Install guide: `INSTALL_FOR_AGENTS.md` in that repo
+- Important shared skill: `/skillify`
+
+Follow this repo's [INSTALL_FOR_AGENTS.md](INSTALL_FOR_AGENTS.md) first; it includes the companion install step.
 
 ## Skill Catalog
 
