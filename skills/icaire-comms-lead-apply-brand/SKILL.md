@@ -17,6 +17,10 @@ notes, newsletters, social visual briefs, templates, and generated assets.
 - Use the canonical report-ready lockups for rendered documents.
 - Include the ICAIRE and UNESCO lockups at the top of formal reports when
   space allows.
+- For decks or other designed outputs with colored, gradient, or image
+  backgrounds, verify that lockups have real alpha transparency before placing
+  them. If a canonical PNG renders with a white box, create a transparent
+  working copy for that artifact instead of accepting the boxed logo.
 - Verify rendered outputs visually before treating them as ready.
 
 ## Canonical Assets
@@ -26,9 +30,12 @@ The canonical lockups live in this repo:
 - `assets/brand/report/icaire-lockup.png`
 - `assets/brand/report/unesco-lockup.png`
 
-Use `assets/brand/report/` for PDFs and white document backgrounds. Do not keep
-duplicate downloaded originals in the repo unless there is a specific design or
-licensing reason to preserve a larger source asset.
+Use `assets/brand/report/` for PDFs and white document backgrounds. For
+non-white deck backgrounds, check the alpha channel before embedding these
+assets; if needed, create temporary transparent copies in the artifact
+workspace and use those in the generated output. Do not keep duplicate
+downloaded originals in the repo unless there is a specific design or licensing
+reason to preserve a larger source asset.
 
 ## Workflow
 
@@ -40,7 +47,8 @@ licensing reason to preserve a larger source asset.
    restrained use of full-strength green.
 5. Render or preview the output.
 6. Visually check the first page or frame, plus any dense pages, for clipping,
-   overlap, checkerboard backgrounds, low contrast, or logo distortion.
+   overlap, checkerboard backgrounds, boxed logo backgrounds, low contrast, or
+   logo distortion.
 7. Update the relevant skill guidance if the brand behavior should recur.
 
 ## Guardrails
