@@ -25,6 +25,13 @@ notes.
   `filing_rules` to exist.
 - Keep provenance clear: document title, file name or URL, date, author or
   publisher when known, and what was actually read.
+- For local binary artifacts that need to be preserved in the remote ICAIRE
+  brain, use the MCP raw-file upload path: read the file locally, base64 encode
+  it, and pass it as `raw_content_base64` to ICAIRE MCP `create_raw_file` or
+  `create_raw_file_with_page`. Verify with `list_raw_files` and, when possible,
+  `read_raw_file` size or checksum. Do not use direct git repo pushes as an
+  ingestion substitute, and do not expect the remote MCP server to read a local
+  client filepath.
 - Verify any created or updated memory page by reading it back before claiming
   ingestion is complete.
 
@@ -60,6 +67,8 @@ notes.
      that require review before external use.
 6. Verify the write.
    - Read created or updated pages directly.
+   - For uploaded raw files, list the target `.raw` folder and compare decoded
+     byte count or checksum when the raw file can be read back.
    - Note skipped pages, failed extraction, unread sections, missing metadata,
      or follow-up needed for attachments and approvals.
 
@@ -91,3 +100,6 @@ Return an ingestion report with:
 - Do not ignore document access, OCR, formatting, or extraction failures.
 - Do not bypass the MCP `filing_rules` tool by guessing from stale local
   conventions or by reading a nonexistent `filing_rules` page.
+- Do not fall back to editing or pushing the backing ICAIRE git repo to upload
+  source files unless the user explicitly asks for repository maintenance rather
+  than MCP ingestion.
