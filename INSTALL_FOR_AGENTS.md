@@ -138,6 +138,26 @@ CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 test -f "$CODEX_HOME/automations/icaire-daily-update/automation.toml"
 ```
 
+The daily update automation must apply an ICAIRE relevance and sensitivity
+filter before writing to the brain:
+
+- Skip clearly unrelated personal material, including personal bank statements,
+  private personal notes, non-ICAIRE family/admin updates, private commercial
+  work, client work, and unrelated personal or business context.
+- Do not copy skipped personal material into the final report; report skipped
+  categories only.
+- Normal ICAIRE operating context is allowed when relevant and permitted by the
+  filing rules, including names, work emails, meeting attendees, partner
+  details, institutional relationships, and contact context.
+
+Confirm the installed automation contains this filter:
+
+```sh
+CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
+grep -q "filter out material that is clearly unrelated to ICAIRE" \
+  "$CODEX_HOME/automations/icaire-daily-update/automation.toml"
+```
+
 ## 6. Add The ICAIRE Cortex MCP
 
 Use the `add-mcp` skill from Everyday-Skills to register the ICAIRE Cortex MCP
