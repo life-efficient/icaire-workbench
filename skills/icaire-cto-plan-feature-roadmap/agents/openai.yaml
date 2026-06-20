@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE CTO: Plan Feature Roadmap"
+  short_description: "Turn ICAIRE product and platform ideas into practical delivery roadmaps"
+  default_prompt: "Use $icaire-cto-plan-feature-roadmap to turn this product or platform idea into a practical roadmap with features, phases, dependencies, technical risks, staffing needs, and launch criteria."

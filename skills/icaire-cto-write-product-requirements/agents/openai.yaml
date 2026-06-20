@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE CTO: Write Product Requirements"
+  short_description: "Turn ICAIRE product ideas into clear, testable delivery requirements"
+  default_prompt: "Use $icaire-cto-write-product-requirements to turn this product idea into users, use cases, user stories, acceptance criteria, non-functional requirements, and a release checklist."

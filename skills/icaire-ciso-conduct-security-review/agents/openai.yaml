@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE CISO: Conduct Security Review"
+  short_description: "Review ICAIRE software, vendors, access, data handling, hosting, and deployment risk"
+  default_prompt: "Use $icaire-ciso-conduct-security-review to review this software, vendor, access model, data handling, hosting, or deployment risk and produce a security risk register with severity ratings and go/no-go notes."
