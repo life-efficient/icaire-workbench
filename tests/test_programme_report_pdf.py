@@ -73,6 +73,16 @@ SAMPLE_REPORT = {
 
 @unittest.skipIf(importlib.util.find_spec("reportlab") is None, "reportlab is not installed")
 class ProgrammeReportPdfTest(unittest.TestCase):
+    def test_renderer_uses_icaire_brand_green(self) -> None:
+        spec = importlib.util.spec_from_file_location("render_programme_report_pdf", SCRIPT)
+        self.assertIsNotNone(spec)
+        assert spec is not None
+        module = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(module)
+
+        self.assertEqual(module.BRAND_GREEN.hexval().lower(), "0x4a9549")
+
     def test_renderer_creates_pdf(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)

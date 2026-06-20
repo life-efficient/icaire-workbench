@@ -18,6 +18,9 @@ updates into coordinated communications across channels.
 - Turn scattered updates into content pillars, channel-specific angles, owners,
   deadlines, and approval steps.
 - Match each content item to a real audience need or institutional objective.
+- For planned visual assets, note that ICAIRE's primary brand color is
+  `#4A9549` and should be used as the main accent unless a campaign-specific
+  approved design system overrides it.
 - Mark facts, assets, approvals, and source material needed before publication.
 
 ## Workflow

@@ -34,6 +34,9 @@ credible, and appropriate for the audience.
   composition balanced.
 - Treat awkward line breaks as visual defects when they split a short phrase,
   leave a dangling word, or make a point look accidentally broken across lines.
+- Use ICAIRE's primary brand color `#4A9549` as the main visual accent for
+  deck themes, section dividers, charts, callouts, and other designed elements
+  unless the user supplies a different approved design system.
 
 ## Workflow
 

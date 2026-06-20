@@ -18,6 +18,9 @@ public or partner-facing use.
 - Separate publishable copy from placeholders, internal notes, and approval
   questions.
 - Include metadata or structural suggestions when useful for website publishing.
+- When giving image, layout, or page-design notes, use ICAIRE's primary brand
+  color `#4A9549` as the main accent unless an approved website design system
+  specifies otherwise.
 
 ## Workflow
 

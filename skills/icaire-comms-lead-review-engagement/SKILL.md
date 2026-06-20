@@ -19,6 +19,9 @@ communications learning and next experiments.
   user has not supplied enough context.
 - Separate observed performance from interpretation and recommendations.
 - Recommend realistic experiments tied to what the evidence suggests.
+- When recommending visual experiments or creative changes, keep ICAIRE's
+  primary brand color `#4A9549` as the main accent unless the reviewed campaign
+  used a different approved design system.
 
 ## Workflow
 

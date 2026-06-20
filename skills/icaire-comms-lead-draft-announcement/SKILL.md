@@ -18,6 +18,9 @@ language.
   has not supplied enough source material.
 - Provide versions suitable for the requested channels, such as formal
   announcement, short web version, and email version.
+- For announcement graphics, web cards, email headers, or other visual
+  treatments, use ICAIRE's primary brand color `#4A9549` as the main accent
+  unless an approved campaign design system overrides it.
 - Use quote placeholders when quotes are needed but not approved.
 - Mark all facts, names, titles, quotes, partner mentions, and approvals that
   need confirmation.

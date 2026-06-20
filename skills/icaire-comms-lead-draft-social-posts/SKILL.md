@@ -17,6 +17,8 @@ and responsibly.
 - Adapt copy by channel and audience rather than reusing one generic post.
 - Provide hook options, concise post copy, useful hashtags when appropriate,
   visual brief, and approval note.
+- In visual briefs, use ICAIRE's primary brand color `#4A9549` as the main
+  accent color unless a campaign-specific approved design system overrides it.
 - Mark claims, links, handles, images, and partner tags that need confirmation.
 
 ## Workflow

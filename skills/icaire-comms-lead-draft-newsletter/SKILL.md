@@ -18,6 +18,9 @@ events, and resources with a coherent editorial frame.
 - Build a clear issue structure with subject lines, headlines, concise
   summaries, links, and calls to action.
 - Keep the newsletter scannable and avoid turning it into a long report.
+- For layout, header, image, or template notes, use ICAIRE's primary brand
+  color `#4A9549` as the main accent unless an approved newsletter design
+  system overrides it.
 - Mark missing links, assets, approvals, and facts before publication.
 
 ## Workflow
