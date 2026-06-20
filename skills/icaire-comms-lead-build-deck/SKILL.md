@@ -69,6 +69,9 @@ credible, and appropriate for the audience.
    - Iterate on any slide with awkward wrapping, clipped text, tiny unreadable
      copy, duplicate numbering, weak hierarchy, bad spacing, overcrowding, poor
      alignment, near-overlaps, or leftover placeholders.
+   - Inspect inherited or unused template objects as well as visible text. If a
+     placeholder, bar, or text area has no visible purpose, remove it or make
+     its role explicit instead of leaving a hidden or empty object on the slide.
    - Inspect slides with dense text at full size, not only in a montage. A
      montage can hide spacing problems such as one line sitting too close to
      another block of text.
@@ -114,6 +117,8 @@ Default to this structure unless the user requested another format:
   approvals are missing.
 - Do not submit a generated deck after only checking that the file exists.
 - Do not ignore rendered-slide problems because the text outline is correct.
+- Do not leave empty inherited text boxes, bars, or placeholders in the final
+  deck when they can confuse visual review or artifact annotations.
 - Do not rely on a montage alone when it reveals possible clipping, wrapping,
   unreadable text, or weak hierarchy; inspect the affected full-size slides and
   revise them.
