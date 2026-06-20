@@ -3,7 +3,7 @@
 Copy this into a new agent thread before asking it to install or use this repo:
 
 ```text
-Read and follow the instructions at https://github.com/life-efficient/Everyday-Skills/blob/main/INSTALL_FOR_AGENTS.md. Then install the ICAIRE skills repo from https://github.com/life-efficient/icaire-skills by cloning or updating it under ~/projects/icaire-skills and following ~/projects/icaire-skills/INSTALL_FOR_AGENTS.md exactly. Do not assume any skills are installed until you have verified the local skill paths.
+Install the ICAIRE skills repo from https://github.com/life-efficient/icaire-skills by cloning or updating it under ~/projects/icaire-skills, then read and follow ~/projects/icaire-skills/INSTALL_FOR_AGENTS.md exactly. Do not assume any skills are installed until you have verified the local skill paths.
 ```
 
 This repo contains task-specific Codex skills for ICAIRE team workflows. The catalog below tracks planned and implemented skills.
