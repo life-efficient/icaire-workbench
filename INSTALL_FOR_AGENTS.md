@@ -124,7 +124,35 @@ CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 realpath "$CODEX_HOME/skills/add-mcp/SKILL.md"
 ```
 
-## 5. Add The ICAIRE Cortex MCP
+## 5. Install ICAIRE Automations
+
+Copy the repo-owned automation templates into the active Codex automation
+directory. These are templates for the installing agent, not Harry-specific
+local automations.
+
+```sh
+cd ~/projects/icaire-skills
+CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
+mkdir -p "$CODEX_HOME/automations"
+
+for automation_dir in automations/*; do
+  test -f "$automation_dir/automation.toml" || continue
+  automation_id="$(basename "$automation_dir")"
+  target="$CODEX_HOME/automations/$automation_id"
+  rm -rf "$target"
+  cp -R "$PWD/$automation_dir" "$target"
+  printf 'Installed automation %s -> %s\n' "$target" "$PWD/$automation_dir"
+done
+```
+
+Verify the daily update automation file exists:
+
+```sh
+CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
+test -f "$CODEX_HOME/automations/icaire-daily-update/automation.toml"
+```
+
+## 6. Add The ICAIRE Cortex MCP
 
 Use the `add-mcp` skill from Everyday-Skills to register the ICAIRE Cortex MCP
 server in Codex. The live ICAIRE `/connect` page currently gives this agent
@@ -167,11 +195,21 @@ codex mcp list
 
 The server should appear with the expected URL and `Status: enabled`.
 
-## 6. Verify The MCP Tools
+## 7. Verify The MCP Tools
 
 Start a fresh Codex session after config and OAuth are complete. Confirm the
 ICAIRE Cortex MCP tools are available, then make a harmless read call such as
 listing the remote brain root or searching for a known ICAIRE term.
+
+Also confirm the task/member tools are available and callable:
+
+- `me`
+- `members/list` or `members_list`
+- `tasks/list` or `tasks_list`
+
+Use a harmless call such as `me`, then `tasks/list` with `assignee: me`. If
+`me` does not resolve to an active member, ask the ICAIRE brain admin to create
+a member record before relying on `icaire-whats-next`.
 
 Do not declare the install complete until:
 
@@ -180,8 +218,10 @@ Do not declare the install complete until:
 - `codex mcp list` shows `icaire-cortex` enabled.
 - OAuth is complete.
 - The ICAIRE Cortex MCP tools are callable in a fresh Codex session.
+- `me` and `tasks/list` are available in the ICAIRE Cortex MCP tool list.
+- `$CODEX_HOME/automations/icaire-daily-update/automation.toml` exists.
 
-## 7. Usage Rules
+## 8. Usage Rules
 
 - Start with the task the user named, not the team function.
 - Use BigBrain or the ICAIRE Cortex MCP for ICAIRE facts, people, meetings,

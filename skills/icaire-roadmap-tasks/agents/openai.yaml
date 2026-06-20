@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE: Roadmap Tasks"
+  short_description: "Create next tasks from ICAIRE brain progress"
+  default_prompt: "Use $icaire-roadmap-tasks to review ICAIRE brain progress and create useful next task pages for active members."

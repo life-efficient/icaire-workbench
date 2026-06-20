@@ -35,6 +35,9 @@ This repo contains task-specific Codex skills for ICAIRE team workflows.
 | Ingest / Knowledge | `icaire-ingest-meeting` | Convert meeting transcripts into durable ICAIRE memory. | Meeting summary, decisions, action items, people updates, initiative updates, open questions. |
 | Ingest / Knowledge | `icaire-ingest-document` | Ingest decks, PDFs, reports, policy docs, and source files into ICAIRE memory. | Document summary, key facts, extracted entities, relevant initiatives, action items, source notes. |
 | Ingest / Knowledge | `icaire-ingest-person-profile` | Create or update a person profile from meetings, bios, emails, or public research. | Role, background, strengths, current work, relationship to ICAIRE, follow-up context. |
+| Ingest / Knowledge | `icaire-provide-update` | Save dumped ICAIRE progress notes into the remote brain. | Page updates, task pages, open questions, unassigned items, verification report. |
+| Planning / Tasks | `icaire-roadmap-tasks` | Turn remote brain progress, responsibilities, blockers, and questions into assignable task pages. | Created tasks, suggested but uncreated tasks, existing-task review, verification report. |
+| Planning / Tasks | `icaire-whats-next` | Fetch the authenticated member's ICAIRE tasks and produce fanout-style prompts. | Ready prompts, blocked/waiting tasks, clarification list. |
 
 ## Repository Shape
 
@@ -46,6 +49,9 @@ skills/
     SKILL.md
   icaire-ciso-conduct-security-review/
     SKILL.md
+automations/
+  icaire-daily-update/
+    automation.toml
 ```
 
 The install guide is the source of truth for agent setup.

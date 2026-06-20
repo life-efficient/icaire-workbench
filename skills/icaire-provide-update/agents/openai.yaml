@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE: Provide Update"
+  short_description: "Save ICAIRE progress updates to the brain"
+  default_prompt: "Use $icaire-provide-update to save this ICAIRE progress update to the remote brain with page updates, task creation, and verification."

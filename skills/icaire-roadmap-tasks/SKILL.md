@@ -1,0 +1,58 @@
+---
+name: icaire-roadmap-tasks
+description: Suggest and create ICAIRE roadmap tasks from remote brain progress, member responsibilities, blockers, and open questions. Use when the user asks what tasks should be added next, wants a roadmap-to-task pass, or wants ICAIRE next actions generated from the brain.
+---
+
+# ICAIRE Roadmap Tasks
+
+Use the remote ICAIRE brain to turn current progress and gaps into assignable
+task pages.
+
+## Contract
+
+- Use ICAIRE Cortex MCP for all current context.
+- Prefer direct task creation when a recommendation is concrete, useful, and
+  assignable to an active member.
+- Use `me`, `members/list`, `tasks/list`, `tasks/create`, and `tasks/update`
+  when available; use underscore aliases only if slash tool names fail.
+- Do not assign work to arbitrary `people/*` pages. Assignees must be active
+  members.
+- Keep roadmap reasoning grounded in retrieved ICAIRE pages.
+
+## Workflow
+
+1. Call `me` and `members/list` to identify the requester and active members.
+2. Retrieve current context:
+   - `tasks/list` for existing open, waiting, and blocked tasks
+   - `query` or `search` for initiatives, ops roadmaps, blockers, recent
+     meetings, and inbox questions
+   - direct `read` on the most relevant pages
+3. Identify task candidates:
+   - overdue or blocked follow-ups
+   - unowned open questions that should become work
+   - initiative next steps that are concrete enough to assign
+   - dependencies or risks that need active resolution
+4. Deduplicate against existing task pages.
+5. Create task pages with `tasks/create` when each task has:
+   - a clear title
+   - status, priority, and source links
+   - one or more active member assignees
+   - a body that explains why the task exists and what good completion means
+6. Leave non-actionable or unassignable ideas as recommendations only.
+7. Verify created tasks with `tasks/list` or direct `read`.
+
+## Output
+
+Return:
+
+- `Created Tasks`: task slugs, assignees, priority, and source
+- `Suggested But Not Created`: reason each item was not created
+- `Existing Tasks Considered`: relevant duplicates or blockers
+- `Verification`: checks performed
+
+## Guardrails
+
+- Do not create speculative tasks that are not grounded in the brain.
+- Do not rewrite roadmap or initiative pages unless the user explicitly asks.
+- Do not hide missing ownership; report it.
+- Do not assign everything to `me` unless the brain or user context supports it.
