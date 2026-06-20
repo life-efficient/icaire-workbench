@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Comms Lead: Apply Brand"
+  short_description: "Apply ICAIRE lockups, color, and visual identity guidance to deliverables."
+  default_prompt: "Use $icaire-comms-lead-apply-brand to apply ICAIRE brand assets, lockups, primary color guidance, and visual verification to this deliverable."

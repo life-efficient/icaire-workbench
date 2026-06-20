@@ -22,6 +22,8 @@ deliverable is a polished PDF plus a concise chat summary.
   external UNESCO, SDAIA, ministry, or partner audiences.
 - Produce a visually polished PDF when the user asks for a report unless they
   explicitly request chat-only output.
+- Put the canonical ICAIRE and UNESCO lockups at the top of report PDFs when
+  the repo assets are available.
 - End with the information still needed if the source material is incomplete.
 
 ## Workflow
@@ -67,6 +69,15 @@ and visible leadership-attention items.
 
 ICAIRE's primary brand color is `#4A9549`. Use this as the primary accent color
 for report PDFs and avoid reverting ICAIRE report styling to blue.
+
+Use the repo-owned brand lockups for report headers:
+
+- report-ready lockups: `assets/brand/report/icaire-lockup.png` and
+  `assets/brand/report/unesco-lockup.png`
+- original supplied files: `assets/brand/original/icaire-lockup-original.png`
+  and `assets/brand/original/unesco-lockup-original.png`
+
+Do not use ad hoc downloaded logo files when the repo assets are available.
 
 ### Report JSON Shape
 

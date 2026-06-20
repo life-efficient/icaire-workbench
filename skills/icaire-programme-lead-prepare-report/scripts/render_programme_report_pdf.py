@@ -15,6 +15,7 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import (
     Flowable,
+    Image,
     KeepTogether,
     PageBreak,
     Paragraph,
@@ -26,6 +27,9 @@ from reportlab.platypus import (
 
 
 PAGE_WIDTH, PAGE_HEIGHT = A4
+REPO_ROOT = Path(__file__).resolve().parents[3]
+ICAIRE_LOCKUP = REPO_ROOT / "assets" / "brand" / "report" / "icaire-lockup.png"
+UNESCO_LOCKUP = REPO_ROOT / "assets" / "brand" / "report" / "unesco-lockup.png"
 INK = colors.HexColor("#17202A")
 MUTED = colors.HexColor("#667085")
 LINE = colors.HexColor("#D8DEE8")
@@ -239,6 +243,37 @@ def severity_color(severity: str) -> tuple[colors.Color, colors.Color]:
     return TEAL, PALE_TEAL
 
 
+def lockup_image(path: Path, width: float) -> Image | None:
+    if not path.exists():
+        return None
+    flowable = Image(str(path))
+    ratio = flowable.imageHeight / flowable.imageWidth
+    flowable.drawWidth = width
+    flowable.drawHeight = width * ratio
+    return flowable
+
+
+def brand_lockup_table() -> Table | None:
+    icaire = lockup_image(ICAIRE_LOCKUP, 72 * mm)
+    unesco = lockup_image(UNESCO_LOCKUP, 72 * mm)
+    if icaire is None and unesco is None:
+        return None
+
+    table = Table([[icaire or "", "", unesco or ""]], colWidths=[75 * mm, 13 * mm, 75 * mm], hAlign="LEFT")
+    table.setStyle(
+        TableStyle(
+            [
+                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+            ]
+        )
+    )
+    return table
+
+
 def risk_table(risks: list[Any], styles: dict[str, ParagraphStyle]) -> Table:
     rows = []
     for risk in risks:
@@ -304,6 +339,11 @@ def add_section(story: list[Any], title: str, items: list[Any], styles: dict[str
 def build_story(report: dict[str, Any]) -> list[Any]:
     styles = build_styles()
     story: list[Any] = []
+
+    lockups = brand_lockup_table()
+    if lockups is not None:
+        story.append(lockups)
+        story.append(Spacer(1, 5 * mm))
 
     story.append(para(clean_text(report.get("classification", "Internal")).upper(), styles["eyebrow"]))
     story.append(para(report.get("title", "ICAIRE Programme Report"), styles["title"]))
