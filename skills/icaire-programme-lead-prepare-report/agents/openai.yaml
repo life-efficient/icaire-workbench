@@ -1,4 +1,4 @@
 interface:
   display_name: "ICAIRE Programme Lead: Prepare Report"
-  short_description: "Turn ICAIRE programme updates into structured leadership reports"
-  default_prompt: "Use $icaire-programme-lead-prepare-report to turn these initiative notes, KPI data, risks, and meeting updates into the requested programme report."
+  short_description: "Turn ICAIRE programme updates into polished leadership report PDFs"
+  default_prompt: "Use $icaire-programme-lead-prepare-report to turn these initiative notes, KPI data, risks, and meeting updates into a polished programme report PDF."
