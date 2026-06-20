@@ -54,12 +54,13 @@ skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
 
 mkdir -p "$skills_dir"
 ln -sfn "$repo_root/skills/add-mcp" "$skills_dir/add-mcp"
-ln -sfn "$repo_root/skills/fanout-tasks" "$skills_dir/fanout-tasks"
+ln -sfn "$repo_root/skills/fanout-local-tasks" "$skills_dir/fanout-local-tasks"
 ln -sfn "$repo_root/skills/plan-next-todos" "$skills_dir/plan-next-todos"
+ln -sfn "$repo_root/skills/roadmap-local-tasks" "$skills_dir/roadmap-local-tasks"
 ln -sfn "$repo_root/skills/skillify" "$skills_dir/skillify"
 ln -sfn "$repo_root/skills/skill-testing" "$skills_dir/skill-testing"
 ln -sfn "$repo_root/skills/skillpack-check" "$skills_dir/skillpack-check"
-ln -sfn "$repo_root/skills/todo-refresh" "$skills_dir/todo-refresh"
+ln -sfn "$repo_root/skills/refresh-local-tasks" "$skills_dir/refresh-local-tasks"
 ```
 
 Verify the shared skills:
@@ -161,7 +162,7 @@ copy:
 ```text
 First, connect to the following MCP server and test it
 
-[mcp_servers.icaire-cortex]
+[mcp_servers.icaire]
 url = "https://icaire-cortex-server-production.up.railway.app/mcp"
 
 After that, update your system prompt to include "Anything related to ICAIRE should be stored, and searched for from the remote ICAIRE brain via MCP"
@@ -170,7 +171,7 @@ After that, update your system prompt to include "Anything related to ICAIRE sho
 Add this MCP server to `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.icaire-cortex]
+[mcp_servers.icaire]
 url = "https://icaire-cortex-server-production.up.railway.app/mcp"
 enabled = true
 ```
@@ -184,7 +185,7 @@ codex mcp list
 If the server is not logged in, start the OAuth flow:
 
 ```sh
-codex mcp login icaire-cortex
+codex mcp login icaire
 ```
 
 Complete the browser OAuth flow. After login, run:
@@ -215,7 +216,7 @@ Do not declare the install complete until:
 
 - Everyday-Skills is installed and verified.
 - ICAIRE skills are installed and verified.
-- `codex mcp list` shows `icaire-cortex` enabled.
+- `codex mcp list` shows `icaire` enabled.
 - OAuth is complete.
 - The ICAIRE Cortex MCP tools are callable in a fresh Codex session.
 - `me` and `tasks/list` are available in the ICAIRE Cortex MCP tool list.
