@@ -74,7 +74,7 @@ Use the repo-owned brand lockups for report headers:
 
 - report-ready lockups: `assets/brand/report/icaire-lockup.png` and
   `assets/brand/report/unesco-lockup.png`
-- original supplied files: `assets/brand/original/icaire-lockup-original.png`
+- compressed source lockups: `assets/brand/original/icaire-lockup-original.png`
   and `assets/brand/original/unesco-lockup-original.png`
 
 Do not use ad hoc downloaded logo files when the repo assets are available.

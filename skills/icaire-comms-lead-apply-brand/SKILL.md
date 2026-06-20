@@ -14,7 +14,7 @@ notes, newsletters, social visual briefs, templates, and generated assets.
 - Use ICAIRE's primary brand color `#4A9549` as the main accent unless an
   approved campaign or product-specific design system says otherwise.
 - Use the repo-owned lockups before downloaded or chat-attached files.
-- Preserve original supplied brand files and use cleaned, report-ready copies
+- Keep compressed source copies for reuse and use smaller report-ready copies
   for rendered documents.
 - Include the ICAIRE and UNESCO lockups at the top of formal reports when
   space allows.
@@ -30,8 +30,8 @@ The canonical lockups live in this repo:
 - `assets/brand/report/unesco-lockup.png`
 
 Use `assets/brand/report/` for PDFs and white document backgrounds. Keep
-`assets/brand/original/` as the untouched source-of-record for the supplied
-files.
+`assets/brand/original/` as compressed source copies that are still larger than
+the report-ready versions but do not carry unnecessary downloaded-image weight.
 
 ## Workflow
 
