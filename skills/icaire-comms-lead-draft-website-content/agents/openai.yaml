@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Comms Lead: Draft Website Content"
+  short_description: "Draft ICAIRE website pages, news updates, bios, initiative pages, and activity summaries."
+  default_prompt: "Use $icaire-comms-lead-draft-website-content to draft website-ready ICAIRE copy with title, summary, body text, metadata suggestions, and approval notes."

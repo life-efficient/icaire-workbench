@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Comms Lead: Plan Content"
+  short_description: "Plan ICAIRE website, newsletter, social, event, and partner-channel content."
+  default_prompt: "Use $icaire-comms-lead-plan-content to create a practical ICAIRE content plan with pillars, channel plan, calendar, owners, message angles, and approval path."

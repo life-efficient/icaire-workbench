@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Comms Lead: Draft Announcement"
+  short_description: "Draft official ICAIRE announcements for launches, visits, partnerships, events, reports, and publications."
+  default_prompt: "Use $icaire-comms-lead-draft-announcement to draft this ICAIRE announcement with formal copy, short web version, email version if useful, quote placeholders, and approval note."

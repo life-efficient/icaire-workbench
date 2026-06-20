@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Comms Lead: Review Engagement"
+  short_description: "Review ICAIRE content and social performance and recommend next experiments."
+  default_prompt: "Use $icaire-comms-lead-review-engagement to review this ICAIRE content performance with readout, what worked, what underperformed, recommendations, experiments, and data limits."

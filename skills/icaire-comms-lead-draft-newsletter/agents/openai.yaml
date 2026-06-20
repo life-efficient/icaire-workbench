@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Comms Lead: Draft Newsletter"
+  short_description: "Draft ICAIRE newsletter issues with subject lines, story blocks, links, and calls to action."
+  default_prompt: "Use $icaire-comms-lead-draft-newsletter to draft this ICAIRE newsletter issue with editorial framing, subject lines, summaries, links, calls to action, and approval checklist."

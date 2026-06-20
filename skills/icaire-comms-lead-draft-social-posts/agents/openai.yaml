@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Comms Lead: Draft Social Posts"
+  short_description: "Draft ICAIRE social posts by channel with hooks, hashtags, visual brief, and approval notes."
+  default_prompt: "Use $icaire-comms-lead-draft-social-posts to draft ICAIRE social post options by channel with hooks, copy, hashtags when useful, visual brief, and approval note."
