@@ -23,6 +23,9 @@ credible, and appropriate for the audience.
   sensitivity.
 - Before submission, render the deck visually, review every slide, iterate on
   weak slides, and only then report the deck as ready.
+- Treat spacing and layout as first-order review criteria: look for cramped
+  copy, weak whitespace, near-overlaps, misaligned elements, and text sitting
+  too close to other text or page chrome.
 
 ## Workflow
 
@@ -56,8 +59,11 @@ credible, and appropriate for the audience.
      submission. Inspect the visual output, not just source text or file
      existence.
    - Iterate on any slide with awkward wrapping, clipped text, tiny unreadable
-     copy, duplicate numbering, weak hierarchy, overcrowding, poor alignment, or
-     leftover placeholders.
+     copy, duplicate numbering, weak hierarchy, bad spacing, overcrowding, poor
+     alignment, near-overlaps, or leftover placeholders.
+   - Inspect slides with dense text at full size, not only in a montage. A
+     montage can hide spacing problems such as one line sitting too close to
+     another block of text.
    - Re-render after edits and repeat the visual check until the deck is
      presentable for the stated audience.
 
@@ -91,3 +97,6 @@ Default to this structure unless the user requested another format:
 - Do not rely on a montage alone when it reveals possible clipping, wrapping,
   unreadable text, or weak hierarchy; inspect the affected full-size slides and
   revise them.
+- Do not accept text that technically does not overlap but visually crowds
+  another line, bullet block, footer, chart, or card. Fix the spacing, shorten
+  the copy, move the note into speaker notes, or split the content.
