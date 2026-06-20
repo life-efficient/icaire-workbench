@@ -1,0 +1,85 @@
+---
+name: icaire-ingest-document
+description: Ingest ICAIRE decks, PDFs, reports, policy documents, and source files into durable ICAIRE memory. Use when the user asks to save or process a document into summaries, facts, entities, initiatives, action items, or source notes.
+---
+
+# ICAIRE Ingest: Document
+
+Turn source documents into durable ICAIRE memory while preserving provenance,
+useful facts, extracted entities, initiative links, action items, and source
+notes.
+
+## Contract
+
+- Start from the exact document or source material the user provided, attached,
+  linked, or named.
+- Use appropriate document tooling for PDFs, decks, spreadsheets, images, or
+  text files before summarizing.
+- Use BigBrain or the ICAIRE MCP connector for existing ICAIRE context,
+  duplicate checks, initiative mapping, and page conventions.
+- Prefer the remote ICAIRE MCP connector for remote-brain writes when it is
+  available; use paths relative to the remote `cortex/` root.
+- Keep provenance clear: document title, file name or URL, date, author or
+  publisher when known, and what was actually read.
+- Verify any created or updated memory page by reading it back before claiming
+  ingestion is complete.
+
+## Workflow
+
+1. Identify the source.
+   - Determine document type, title, date, author or owner, source location,
+     user goal, and whether the user expects local or remote ICAIRE memory.
+   - If the document is inaccessible, report the access problem and ask only
+     for the missing file, link, or permission.
+2. Extract content.
+   - Read the whole document when feasible; for long documents, process enough
+     structure to avoid relying on a title or executive summary alone.
+   - Capture headings, key claims, tables, figures, appendices, dates, names,
+     organizations, commitments, and evidence quality.
+3. Check existing memory.
+   - Search BigBrain or ICAIRE MCP for existing source pages, related
+     initiatives, people, organizations, meetings, concepts, or prior versions.
+   - Avoid duplicating an existing source note; update it when the new document
+     is a version or follow-on.
+4. Build durable notes.
+   - Create or update a `sources/*.md` page for the document when it is a
+     durable reference.
+   - Update related initiative, project, concept, person, or organization pages
+     only when the document changes durable context.
+   - Add action items or open questions to the appropriate page or report them
+     as follow-up when the target is unclear.
+5. Preserve source boundaries.
+   - Separate extracted facts from interpretation and ICAIRE implications.
+   - Mark quotes, figures, legal or policy claims, and sensitive partner claims
+     that require review before external use.
+6. Verify the write.
+   - Read created or updated pages directly.
+   - Note skipped pages, failed extraction, unread sections, missing metadata,
+     or follow-up needed for attachments and approvals.
+
+## Output
+
+Return an ingestion report with:
+
+- `Created Or Updated`: source page and any related pages changed.
+- `Document Summary`: concise summary of the source.
+- `Key Facts`: facts that matter for ICAIRE.
+- `Extracted Entities`: people, organizations, initiatives, places, dates, and
+  documents.
+- `Relevant Initiatives`: links or mappings to ICAIRE workstreams.
+- `Action Items`: owner, action, deadline, and source evidence where known.
+- `Source Notes`: provenance, document limits, sensitive claims, and review
+  needs.
+- `Verification`: pages read back or checks performed.
+
+## Guardrails
+
+- Do not summarize a document from its filename or title alone.
+- Do not invent authors, dates, publication status, partner positions, or
+  action owners.
+- Do not merge external source claims into ICAIRE memory as confirmed internal
+  commitments unless the source supports that.
+- Do not over-update people or initiative pages from weak evidence; report the
+  candidate update for review when uncertain.
+- Do not claim full ingestion when only part of a long document was read.
+- Do not ignore document access, OCR, formatting, or extraction failures.

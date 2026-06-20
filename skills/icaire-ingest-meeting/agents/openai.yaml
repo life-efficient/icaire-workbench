@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Ingest: Meeting"
+  short_description: "Convert meeting transcripts and notes into durable ICAIRE memory"
+  default_prompt: "Use $icaire-ingest-meeting to ingest this meeting into ICAIRE memory with a meeting summary, decisions, action items, people updates, initiative updates, open questions, and verification."

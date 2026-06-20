@@ -32,9 +32,9 @@ This repo contains task-specific Codex skills for ICAIRE team workflows. The cat
 | Partnerships / Events | `icaire-partnerships-lead-draft-follow-up` | Draft follow-ups after meetings, visits, or partner conversations. | Thank-you note, recap, action items, next ask, suggested attachments. | Implemented |
 | Partnerships / Events | `icaire-events-lead-draft-invite` | Draft event invites, speaker invitations, ambassador visit invitations, and workshop invitations. | Formal invite, shorter email version, RSVP details, value proposition, logistics placeholders. | Implemented |
 | Partnerships / Events | `icaire-events-lead-prepare-event-brief` | Prepare briefing packs for events and visits. | Agenda, attendee list, purpose, speaker notes, logistics, risks, follow-up plan. | Implemented |
-| Ingest / Knowledge | `icaire-ingest-meeting` | Convert meeting transcripts into durable ICAIRE memory. | Meeting summary, decisions, action items, people updates, initiative updates, open questions. | Planned |
-| Ingest / Knowledge | `icaire-ingest-document` | Ingest decks, PDFs, reports, policy docs, and source files into ICAIRE memory. | Document summary, key facts, extracted entities, relevant initiatives, action items, source notes. | Planned |
-| Ingest / Knowledge | `icaire-ingest-person-profile` | Create or update a person profile from meetings, bios, emails, or public research. | Role, background, strengths, current work, relationship to ICAIRE, follow-up context. | Planned |
+| Ingest / Knowledge | `icaire-ingest-meeting` | Convert meeting transcripts into durable ICAIRE memory. | Meeting summary, decisions, action items, people updates, initiative updates, open questions. | Implemented |
+| Ingest / Knowledge | `icaire-ingest-document` | Ingest decks, PDFs, reports, policy docs, and source files into ICAIRE memory. | Document summary, key facts, extracted entities, relevant initiatives, action items, source notes. | Implemented |
+| Ingest / Knowledge | `icaire-ingest-person-profile` | Create or update a person profile from meetings, bios, emails, or public research. | Role, background, strengths, current work, relationship to ICAIRE, follow-up context. | Implemented |
 
 ## Repository Shape
 

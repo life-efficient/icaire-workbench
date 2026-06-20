@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Ingest: Document"
+  short_description: "Ingest documents into durable ICAIRE memory with provenance"
+  default_prompt: "Use $icaire-ingest-document to ingest this document into ICAIRE memory with a summary, key facts, extracted entities, relevant initiatives, action items, source notes, and verification."

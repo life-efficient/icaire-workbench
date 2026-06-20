@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Ingest: Person Profile"
+  short_description: "Create or update durable ICAIRE person profiles"
+  default_prompt: "Use $icaire-ingest-person-profile to create or update this ICAIRE person profile with role, background, current work, relationship context, follow-up notes, open questions, and verification."
