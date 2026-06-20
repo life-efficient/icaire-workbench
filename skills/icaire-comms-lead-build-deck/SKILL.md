@@ -21,6 +21,8 @@ credible, and appropriate for the audience.
 - Keep slide copy concise and make speaker notes carry nuance where needed.
 - Include a polish pass for narrative flow, executive clarity, and stakeholder
   sensitivity.
+- Before submission, render the deck visually, review every slide, iterate on
+  weak slides, and only then report the deck as ready.
 
 ## Workflow
 
@@ -50,6 +52,14 @@ credible, and appropriate for the audience.
    - Check narrative continuity, terminology, stakeholder sensitivity, and
      unsupported claims.
    - Mark placeholders and approvals needed before external use.
+   - For actual deck files, render every slide or a full contact sheet before
+     submission. Inspect the visual output, not just source text or file
+     existence.
+   - Iterate on any slide with awkward wrapping, clipped text, tiny unreadable
+     copy, duplicate numbering, weak hierarchy, overcrowding, poor alignment, or
+     leftover placeholders.
+   - Re-render after edits and repeat the visual check until the deck is
+     presentable for the stated audience.
 
 ## Output
 
@@ -62,6 +72,8 @@ Default to this structure unless the user requested another format:
 - `Visual Structure`: recommended charts, diagrams, images, or layout cues.
 - `Polish Notes`: tone, flow, and stakeholder-sensitivity improvements.
 - `Missing Inputs`: facts, assets, approvals, or data still needed.
+- For generated deck files, include `Visual QA`: what was rendered, what issues
+  were fixed, and whether any residual visual risks remain.
 
 ## Guardrails
 
@@ -74,3 +86,8 @@ Default to this structure unless the user requested another format:
   the dependency.
 - Do not claim the deck is final when source material, design assets, or
   approvals are missing.
+- Do not submit a generated deck after only checking that the file exists.
+- Do not ignore rendered-slide problems because the text outline is correct.
+- Do not rely on a montage alone when it reveals possible clipping, wrapping,
+  unreadable text, or weak hierarchy; inspect the affected full-size slides and
+  revise them.
