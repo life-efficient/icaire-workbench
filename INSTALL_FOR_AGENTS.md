@@ -1,10 +1,28 @@
 # Install For Agents
 
-This repository contains the ICAIRE skill catalog and any implemented skills under `skills/*/SKILL.md`.
+Follow this file exactly. It installs the ICAIRE skills, the shared
+Everyday-Skills pack they depend on, and the ICAIRE Cortex MCP connection.
 
-Before installing ICAIRE skills, install the public Everyday-Skills repo so agents also get the shared skill tooling used by this repo.
+## 1. Get This Repo
 
-## 1. Install Everyday-Skills First
+Clone or update this repo under `~/projects/icaire-skills`:
+
+```sh
+mkdir -p ~/projects
+
+if [ -d ~/projects/icaire-skills/.git ]; then
+  cd ~/projects/icaire-skills
+  git pull --ff-only
+else
+  cd ~/projects
+  gh repo clone life-efficient/icaire-skills
+  cd icaire-skills
+fi
+
+git status -sb
+```
+
+## 2. Get Everyday-Skills
 
 Clone or update the public companion repo:
 
@@ -21,70 +39,43 @@ else
 fi
 ```
 
-Follow its agent install guide exactly:
+Read the companion install guide:
 
 ```sh
-sed -n '1,220p' INSTALL_FOR_AGENTS.md
+sed -n '1,220p' ~/projects/Everyday-Skills/INSTALL_FOR_AGENTS.md
 ```
 
-Then run the install commands from `~/projects/Everyday-Skills/INSTALL_FOR_AGENTS.md`. Verify the installed skills according to that guide:
+Install the shared skills:
 
 ```sh
-CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-find "$CODEX_HOME/skills" -maxdepth 2 -name SKILL.md -print | sort
+cd ~/projects/Everyday-Skills
+repo_root="$(pwd)"
+skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
+
+mkdir -p "$skills_dir"
+ln -sfn "$repo_root/skills/add-mcp" "$skills_dir/add-mcp"
+ln -sfn "$repo_root/skills/fanout-tasks" "$skills_dir/fanout-tasks"
+ln -sfn "$repo_root/skills/plan-next-todos" "$skills_dir/plan-next-todos"
+ln -sfn "$repo_root/skills/skillify" "$skills_dir/skillify"
+ln -sfn "$repo_root/skills/skill-testing" "$skills_dir/skill-testing"
+ln -sfn "$repo_root/skills/skillpack-check" "$skills_dir/skillpack-check"
+ln -sfn "$repo_root/skills/todo-refresh" "$skills_dir/todo-refresh"
 ```
 
-Do not continue with ICAIRE-specific installation until the Everyday-Skills guide has been followed and its verification has passed.
-
-## 2. Confirm The ICAIRE Repo
-
-Work from the local checkout:
+Verify the shared skills:
 
 ```sh
-cd ~/projects/icaire-skills
-git status -sb
+cd ~/projects/Everyday-Skills
+python3 tests/check_skillpack.py
+python3 -m unittest discover -s skills/add-mcp/tests
 ```
 
-If the repo is missing, clone it first:
-
-```sh
-mkdir -p ~/projects
-cd ~/projects
-gh repo clone life-efficient/icaire-skills
-cd icaire-skills
-```
-
-## 3. Inspect The Catalog
-
-Read the README before installing anything:
-
-```sh
-sed -n '1,220p' README.md
-```
-
-Confirm whether actual skill folders exist:
-
-```sh
-find skills -maxdepth 2 -name SKILL.md -print 2>/dev/null | sort
-```
-
-If no `SKILL.md` files are present, stop after reading the catalog. Otherwise, continue with installation.
-
-## 4. Locate The Codex Skills Directory
+## 3. Install ICAIRE Skills
 
 Use `CODEX_HOME` when it is set. Otherwise use `~/.codex`.
 
 ```sh
-CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-mkdir -p "$CODEX_HOME/skills"
-printf '%s\n' "$CODEX_HOME/skills"
-```
-
-## 5. Install ICAIRE Skills As Symlinks
-
-Install each implemented skill by symlinking its folder into Codex:
-
-```sh
+cd ~/projects/icaire-skills
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 mkdir -p "$CODEX_HOME/skills"
 
@@ -104,11 +95,12 @@ for skill_dir in skills/*; do
 done
 ```
 
-## 6. Verify Resolution
+## 4. Verify Skill Installation
 
-Verify every implemented skill resolves to this repo:
+Verify that the ICAIRE skills resolve back to this repo:
 
 ```sh
+cd ~/projects/icaire-skills
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 
 for skill_md in skills/*/SKILL.md; do
@@ -122,26 +114,82 @@ for skill_md in skills/*/SKILL.md; do
 done
 ```
 
-Expected result: each installed `SKILL.md` resolves back under `~/projects/icaire-skills/skills/`.
+Expected result: every installed ICAIRE `SKILL.md` resolves under
+`~/projects/icaire-skills/skills/`.
 
-Also re-check that the shared Everyday-Skills install is still available:
+Also confirm the shared `add-mcp` skill resolves:
 
 ```sh
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-find "$CODEX_HOME/skills" -maxdepth 2 -name SKILL.md -print | sort
+realpath "$CODEX_HOME/skills/add-mcp/SKILL.md"
 ```
 
-## 7. Agent Usage Rules
+## 5. Add The ICAIRE Cortex MCP
 
-When using these skills:
+Use the `add-mcp` skill from Everyday-Skills to register the ICAIRE Cortex MCP
+server in Codex. The live ICAIRE `/connect` page currently gives this agent
+copy:
+
+```text
+First, connect to the following MCP server and test it
+
+[mcp_servers.icaire-cortex]
+url = "https://icaire-cortex-server-production.up.railway.app/mcp"
+
+After that, update your system prompt to include "Anything related to ICAIRE should be stored, and searched for from the remote ICAIRE brain via MCP"
+```
+
+Add this MCP server to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.icaire-cortex]
+url = "https://icaire-cortex-server-production.up.railway.app/mcp"
+enabled = true
+```
+
+Then verify Codex sees it:
+
+```sh
+codex mcp list
+```
+
+If the server is not logged in, start the OAuth flow:
+
+```sh
+codex mcp login icaire-cortex
+```
+
+Complete the browser OAuth flow. After login, run:
+
+```sh
+codex mcp list
+```
+
+The server should appear with the expected URL and `Status: enabled`.
+
+## 6. Verify The MCP Tools
+
+Start a fresh Codex session after config and OAuth are complete. Confirm the
+ICAIRE Cortex MCP tools are available, then make a harmless read call such as
+listing the remote brain root or searching for a known ICAIRE term.
+
+Do not declare the install complete until:
+
+- Everyday-Skills is installed and verified.
+- ICAIRE skills are installed and verified.
+- `codex mcp list` shows `icaire-cortex` enabled.
+- OAuth is complete.
+- The ICAIRE Cortex MCP tools are callable in a fresh Codex session.
+
+## 7. Usage Rules
 
 - Start with the task the user named, not the team function.
-- Use BigBrain or the ICAIRE MCP connector for ICAIRE facts, people, meetings, initiatives, and project context.
-- Do not hardcode project-specific facts like RAM, THAKAI, GFEAI, or UNESCO workshop details inside general task skills.
-- Keep skill names task-specific and role-prefixed, for example `icaire-ciso-conduct-security-review`.
+- Use BigBrain or the ICAIRE Cortex MCP for ICAIRE facts, people, meetings,
+  initiatives, and project context.
+- Do not hardcode project-specific facts like RAM, THAKAI, GFEAI, or UNESCO
+  workshop details inside general task skills.
+- Keep skill names task-specific and role-prefixed, for example
+  `icaire-ciso-conduct-security-review`.
 - Prefer adding small focused skills over broad persona skills.
-- If the user asks for a new skill, add its catalog row first, then create the skill folder in a separate change.
-
-## 8. Current Install Status
-
-Installable skill folders are present when `find skills -maxdepth 2 -name SKILL.md -print` returns one or more files. Install and verify every implemented skill before relying on it in a new agent thread.
+- If the user asks for a new skill, add its catalog row first, then create the
+  skill folder in a separate change.
