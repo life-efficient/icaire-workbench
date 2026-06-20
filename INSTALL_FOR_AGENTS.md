@@ -2,7 +2,7 @@
 
 This repository contains the ICAIRE skill catalog and any implemented skills under `skills/*/SKILL.md`.
 
-Before installing ICAIRE skills, install the public Everyday-Skills repo so agents also get shared tools such as `/skillify`, `/fanout-tasks`, `/skill-testing`, and `/skillpack-check`.
+Before installing ICAIRE skills, install the public Everyday-Skills repo so agents also get the shared skill tooling used by this repo.
 
 ## 1. Install Everyday-Skills First
 
@@ -27,15 +27,14 @@ Follow its agent install guide exactly:
 sed -n '1,220p' INSTALL_FOR_AGENTS.md
 ```
 
-Then run the install commands from `~/projects/Everyday-Skills/INSTALL_FOR_AGENTS.md`. At minimum, verify that `/skillify` resolves:
+Then run the install commands from `~/projects/Everyday-Skills/INSTALL_FOR_AGENTS.md`. Verify the installed skills according to that guide:
 
 ```sh
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-test -f "$CODEX_HOME/skills/skillify/SKILL.md"
-realpath "$CODEX_HOME/skills/skillify/SKILL.md"
+find "$CODEX_HOME/skills" -maxdepth 2 -name SKILL.md -print | sort
 ```
 
-Do not continue with ICAIRE-specific installation until the Everyday-Skills guide has been followed and `/skillify` is available.
+Do not continue with ICAIRE-specific installation until the Everyday-Skills guide has been followed and its verification has passed.
 
 ## 2. Confirm The ICAIRE Repo
 
@@ -129,8 +128,7 @@ Also re-check that the shared Everyday-Skills install is still available:
 
 ```sh
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-test -f "$CODEX_HOME/skills/skillify/SKILL.md"
-test -f "$CODEX_HOME/skills/fanout-tasks/SKILL.md"
+find "$CODEX_HOME/skills" -maxdepth 2 -name SKILL.md -print | sort
 ```
 
 ## 7. Agent Usage Rules
@@ -139,7 +137,6 @@ When using these skills:
 
 - Start with the task the user named, not the team function.
 - Use BigBrain or the ICAIRE MCP connector for ICAIRE facts, people, meetings, initiatives, and project context.
-- Use `/skillify` from Everyday-Skills when creating or improving skills.
 - Do not hardcode project-specific facts like RAM, THAKAI, GFEAI, or UNESCO workshop details inside general task skills.
 - Keep skill names task-specific and role-prefixed, for example `icaire-ciso-conduct-security-review`.
 - Prefer adding small focused skills over broad persona skills.
