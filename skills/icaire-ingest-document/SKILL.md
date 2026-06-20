@@ -57,16 +57,22 @@ notes.
    - Avoid duplicating an existing source note; update it when the new document
      is a version or follow-on.
 4. Build durable notes.
-   - Choose the destination by role, not file type. Use `sources/` when the
-     document is evidence, imported material, or a provenance record. Use
-     `deliverables/` when an ICAIRE-owned deck, report, PDF, brief, or other
-     artifact is being managed as the output itself.
-   - Create or update a `sources/*.md` page only when the document is a durable
-     reference rather than the canonical ICAIRE deliverable.
+   - Choose the destination by role, not file type. Use `sources/` only for
+     input evidence, imported material, research material, transcripts, source
+     extracts, or raw evidence used by ICAIRE work. Use `reports/` for
+     ICAIRE-produced written reports, status reports, policy briefs, research
+     papers, and PDF-style report outputs. Use `deliverables/` for
+     ICAIRE-produced non-report outputs such as decks, toolkits, workshop
+     packs, declarations, media assets, and course materials.
+   - Create or update a `sources/*.md` page only when the document is an input
+     source rather than produced ICAIRE work.
+   - Create or update a `reports/*.md` page when the produced artifact is a
+     written report, status report, policy brief, research paper, or report
+     PDF, and place the raw file under `reports/.raw/<page-slug>/`.
    - Create or update a `deliverables/*.md` page when someone needs to review,
-     approve, send, publish, present, or maintain the output, and place the
-     raw file under `deliverables/.raw/<page-slug>/` when the file itself is
-     the deliverable.
+     approve, send, publish, present, or maintain a produced non-report output,
+     and place the raw file under `deliverables/.raw/<page-slug>/` when the
+     file itself is the deliverable.
    - Update related initiative, project, concept, person, or organization pages
      only when the document changes durable context.
    - Add action items or open questions to the appropriate page or report them
@@ -86,7 +92,7 @@ notes.
 
 Return an ingestion report with:
 
-- `Created Or Updated`: source, deliverable, and related pages changed.
+- `Created Or Updated`: source, report, deliverable, and related pages changed.
 - `Document Summary`: concise summary of the source.
 - `Key Facts`: facts that matter for ICAIRE.
 - `Extracted Entities`: people, organizations, initiatives, places, dates, and
@@ -110,9 +116,10 @@ Return an ingestion report with:
 - Do not ignore document access, OCR, formatting, or extraction failures.
 - Do not bypass the MCP `filing_rules` tool by guessing from stale local
   conventions or by reading a nonexistent `filing_rules` page.
-- Do not file an ICAIRE-owned deck, report, PDF, or brief under `sources/`
-  merely because it is a document. File it under `sources/` only when the page
-  is preserving evidence or provenance; otherwise use `deliverables/`.
+- Do not file produced ICAIRE work under `sources/` merely because it is a
+  document. File produced report-style outputs under `reports/`; file produced
+  non-report outputs under `deliverables/`; reserve `sources/` for inputs and
+  research evidence.
 - Do not fall back to editing or pushing the backing ICAIRE git repo to upload
   source files unless the user explicitly asks for repository maintenance rather
   than MCP ingestion.
