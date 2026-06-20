@@ -3,7 +3,7 @@
 Copy this into a new agent thread before asking it to install or use this repo:
 
 ```text
-Install the ICAIRE skills by following INSTALL_FOR_AGENTS.md.
+Install the ICAIRE skills by following https://github.com/life-efficient/icaire-skills/blob/main/INSTALL_FOR_AGENTS.md.
 ```
 
 This repo contains task-specific Codex skills for ICAIRE team workflows.
