@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE White Paper: Draft"
+  short_description: "Draft white-paper outlines, sections, and working papers."
+  default_prompt: "Use $icaire-white-paper-draft-paper to draft this ICAIRE white paper from the approved proposal and source material."

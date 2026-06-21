@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE White Paper: Design"
+  short_description: "Format white papers with brand, citation, and visual QA."
+  default_prompt: "Use $icaire-white-paper-design-format to design, format, and visually check this ICAIRE white paper."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE White Paper: Approval"
+  short_description: "Prepare leadership approval packs and decision notes."
+  default_prompt: "Use $icaire-white-paper-coordinate-approval to prepare the approval package and decision note for this ICAIRE white paper."

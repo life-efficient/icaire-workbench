@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE White Paper: Review"
+  short_description: "Review white-paper drafts for evidence, scope, and readiness."
+  default_prompt: "Use $icaire-white-paper-review-content to review this ICAIRE white-paper draft before approval or formatting."

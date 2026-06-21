@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE White Paper: Proposal"
+  short_description: "Draft white-paper proposals for leadership review."
+  default_prompt: "Use $icaire-white-paper-write-proposal to turn this ICAIRE white-paper idea into an approval-ready proposal."

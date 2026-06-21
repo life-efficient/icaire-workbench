@@ -39,6 +39,11 @@ This repo contains task-specific Codex skills for ICAIRE team workflows.
 | Ingest / Knowledge | `icaire-provide-update` | Save dumped ICAIRE progress notes into the remote brain. | Page updates, task pages, open questions, unassigned items, verification report. |
 | Planning / Tasks | `icaire-roadmap-tasks` | Turn remote brain progress, responsibilities, blockers, and questions into assignable task pages. | Created tasks, suggested but uncreated tasks, existing-task review, verification report. |
 | Planning / Tasks | `icaire-whats-next` | Fetch the authenticated member's ICAIRE tasks and produce fanout-style prompts. | Ready prompts, blocked/waiting tasks, clarification list. |
+| White Paper Production | `icaire-white-paper-write-proposal` | Draft ICAIRE white-paper proposals for leadership review while keeping scientific papers out of scope. | Proposal, abstract, scope, evidence plan, approval questions, missing criteria placeholders. |
+| White Paper Production | `icaire-white-paper-coordinate-approval` | Prepare leadership approval packs, decision options, review routing, and follow-up notes for white papers. | Approval package, decision note, risks, approval criteria placeholders, follow-up actions. |
+| White Paper Production | `icaire-white-paper-draft-paper` | Draft ICAIRE white-paper outlines, sections, evidence maps, and working drafts from approved proposals and sources. | Working abstract, outline, draft sections, citation placeholders, review needs. |
+| White Paper Production | `icaire-white-paper-review-content` | Review white-paper drafts for grounding, completeness, scope, citations, grammar, Arabic needs, and readiness. | Review decision, blockers, evidence issues, language issues, formatting readiness. |
+| White Paper Production | `icaire-white-paper-design-format` | Apply white-paper templates, brand, layout, citations, grammar cleanup, Arabic support, and visual QA. | Formatted output, design standard status, citation status, visual QA, remaining placeholders. |
 
 ## Repository Shape
 
