@@ -35,6 +35,10 @@ copyable prompts that can be pasted into fresh agent threads.
 - Each prompt must be a concise fenced text block.
 - Each prompt should name the ICAIRE task, relevant source slug(s), expected
   outcome, and ask the next agent to update the remote brain when done.
+- Each prompt must tell the worker that before marking the task `done` or
+  `archived`, they must either create/link the successor as
+  `Next task: tasks/<slug>` or state
+  `No successor task needed: <reason>` in the completion timeline.
 - Then show `Blocked or waiting` when applicable.
 - Then show `Needs clarification` for tasks too vague to hand off.
 - Do not add generic boilerplate about reading files, preserving local changes,

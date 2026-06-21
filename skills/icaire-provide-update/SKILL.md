@@ -21,6 +21,9 @@ Turn unstructured ICAIRE progress notes into durable remote brain updates.
   expect a page named `filing_rules` to exist.
 - Preserve uncertainty. Separate confirmed progress, inferred implications,
   blockers, open questions, and candidate tasks.
+- Before marking any task `done` or `archived`, either create or link the
+  successor task and use `Next task: tasks/<slug>` in the timeline entry, or
+  state `No successor task needed: <reason>`.
 - Verify every write by reading the changed page or listing the created task.
 
 ## Workflow
@@ -39,6 +42,9 @@ Turn unstructured ICAIRE progress notes into durable remote brain updates.
      call slash-named tools.
    - Assign only active members from `members/list`; use `me` for the current
      authenticated member only when the note clearly assigns the action to them.
+   - When recording completion, create or identify the next concrete task first
+     unless no successor is needed, then include the completion handoff in
+     `tasks/update`.
    - If no active member can be identified, write the item to `inbox/` or report
      it as unassigned instead of assigning it to an arbitrary person page.
 5. Verify persistence with `read`, `list`, or `tasks/list`.

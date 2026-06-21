@@ -22,6 +22,9 @@ task pages.
 - Do not assign work to arbitrary `people/*` pages. Assignees must be active
   members.
 - Keep roadmap reasoning grounded in retrieved ICAIRE pages.
+- Before marking any task `done` or `archived`, either create or link the
+  successor task and use `Next task: tasks/<slug>` in the timeline entry, or
+  state `No successor task needed: <reason>`.
 
 ## Workflow
 
@@ -43,8 +46,11 @@ task pages.
    - status, priority, and source links
    - one or more active member assignees
    - a body that explains why the task exists and what good completion means
-6. Leave non-actionable or unassignable ideas as recommendations only.
-7. Verify created tasks with `tasks/list` or direct `read`.
+6. When closing an existing task, create or identify the next concrete task
+   first unless no successor is needed, then include the completion handoff in
+   `tasks/update`.
+7. Leave non-actionable or unassignable ideas as recommendations only.
+8. Verify created tasks with `tasks/list` or direct `read`.
 
 ## Output
 
