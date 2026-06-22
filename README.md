@@ -20,7 +20,6 @@ These are cross-team skills every ICAIRE team member should have available.
 | --- | --- | --- |
 | `icaire-ingest-meeting` | Convert meeting transcripts into durable ICAIRE memory. | Meeting summary, decisions, action items, people updates, initiative updates, open questions. |
 | `icaire-ingest-document` | Ingest decks, PDFs, reports, policy docs, and source files into ICAIRE memory. | Document summary, key facts, extracted entities, relevant initiatives, action items, source notes. |
-| `icaire-ingest-person-profile` | Create or update a person profile from meetings, bios, emails, or public research. | Role, background, strengths, current work, relationship to ICAIRE, follow-up context. |
 | `icaire-provide-update` | Save dumped ICAIRE progress notes into the remote brain. | Page updates, task pages, open questions, unassigned items, verification report. |
 
 #### Planning / Tasks
