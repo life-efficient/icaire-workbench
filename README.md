@@ -104,6 +104,8 @@ skills/
   icaire-ciso-conduct-security-review/
     SKILL.md
 automations/
+  icaire-check-update/
+    automation.toml
   icaire-prepare-standup/
     automation.toml
   icaire-ingest-granola/

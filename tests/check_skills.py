@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 AUTOMATIONS = ROOT / "automations"
 DEFAULT_AUTOMATIONS = {
+    "icaire-check-update",
     "icaire-prepare-standup",
     "icaire-ingest-granola",
     "icaire-share-updates",
