@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE: Contribute"
+  short_description: "Propose ICAIRE skill changes by pull request"
+  default_prompt: "Use $icaire-contribute to add a new ICAIRE skill or update an existing one and open a pull request."
