@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE: Task Status"
+  short_description: "Summarize your ICAIRE task status"
+  default_prompt: "Use $icaire-task-status to fetch my ICAIRE tasks from the remote brain and summarize my current task status."

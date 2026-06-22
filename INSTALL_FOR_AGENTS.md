@@ -56,52 +56,251 @@ python3 tests/check_skillpack.py
 python3 -m unittest discover -s skills/add-mcp/tests
 ```
 
-## 3. Install ICAIRE Skills
+## 3. Choose And Install ICAIRE Skills
+
+Use `README.md` as the source of truth for the skill catalog. Do not duplicate
+the department list or skill list in this install guide.
+
+Install ICAIRE skills in two passes:
+
+1. Read the `README.md` Skill Catalog.
+2. First run the installer with `ICAIRE_ROLE_SECTIONS` empty. This installs
+   every skill listed under `General Purpose Skills`.
+3. Then ask the user what they do at ICAIRE, what workflows they expect Codex to
+   help with, and whether they cover more than one function.
+4. Match the answer to the relevant subsection headings under
+   `Role Specific Skills` in `README.md`.
+5. If the role match is ambiguous, show the user the role-specific subsection
+   headings from `README.md` and ask which ones to install.
+6. Run the installer again with `ICAIRE_ROLE_SECTIONS` set to the selected
+   README subsection headings. This keeps the general-purpose skills installed
+   and adds only the selected role-specific skills.
+
+Set `ICAIRE_ROLE_SECTIONS` to a comma-separated list of exact role-specific
+subsection headings chosen from the README for the second pass. Leave it empty
+for the first pass, or when the user explicitly wants general-purpose skills
+only.
 
 Use `CODEX_HOME` when it is set. Otherwise use `~/.codex`.
 
 ```sh
 cd ~/projects/icaire-skills
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-mkdir -p "$CODEX_HOME/skills"
+ICAIRE_ROLE_SECTIONS="${ICAIRE_ROLE_SECTIONS:-}"
 
-for skill_dir in skills/*; do
-  test -f "$skill_dir/SKILL.md" || continue
-  skill_name="$(basename "$skill_dir")"
-  target="$CODEX_HOME/skills/$skill_name"
+python3 - <<'PY'
+import os
+import re
+import shutil
+from pathlib import Path
 
-  if [ -e "$target" ] && [ ! -L "$target" ]; then
-    backup="$target.before-icaire-skills-$(date '+%Y%m%d%H%M%S')"
-    mv "$target" "$backup"
-    printf 'Backed up existing non-symlink: %s\n' "$backup"
-  fi
+repo = Path.cwd()
+readme = repo / "README.md"
+skills_root = repo / "skills"
+codex_home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
+target_root = codex_home / "skills"
+target_root.mkdir(parents=True, exist_ok=True)
 
-  ln -sfn "$PWD/$skill_dir" "$target"
-  printf 'Installed %s -> %s\n' "$target" "$PWD/$skill_dir"
-done
+selected_role_sections = {
+    part.strip()
+    for part in os.environ.get("ICAIRE_ROLE_SECTIONS", "").split(",")
+    if part.strip()
+}
+
+lines = readme.read_text().splitlines()
+general_skills = []
+role_sections = {}
+mode = None
+current_role = None
+
+for line in lines:
+    if line == "### General Purpose Skills":
+        mode = "general"
+        current_role = None
+        continue
+    if line == "### Role Specific Skills":
+        mode = "role"
+        current_role = None
+        continue
+    if line.startswith("### ") and line not in {
+        "### General Purpose Skills",
+        "### Role Specific Skills",
+    }:
+        mode = None
+        current_role = None
+        continue
+    if mode == "role" and line.startswith("#### "):
+        current_role = line.removeprefix("#### ").strip()
+        role_sections.setdefault(current_role, [])
+        continue
+
+    match = re.match(r"^\| `([^`]+)` \|", line)
+    if not match:
+        continue
+    skill_name = match.group(1)
+    if mode == "general":
+        general_skills.append(skill_name)
+    elif mode == "role" and current_role:
+        role_sections[current_role].append(skill_name)
+
+unknown_sections = selected_role_sections - set(role_sections)
+if unknown_sections:
+    available = ", ".join(sorted(role_sections))
+    raise SystemExit(
+        "Unknown ICAIRE_ROLE_SECTIONS value(s): "
+        + ", ".join(sorted(unknown_sections))
+        + f"\nAvailable role sections from README.md: {available}"
+    )
+
+selected_skills = set(general_skills)
+for section in selected_role_sections:
+    selected_skills.update(role_sections[section])
+
+if not general_skills:
+    raise SystemExit("No general-purpose skills found in README.md")
+if not selected_skills:
+    raise SystemExit("No ICAIRE skills selected for installation")
+
+repo_skill_names = {
+    path.parent.name
+    for path in skills_root.glob("*/SKILL.md")
+}
+missing = sorted(selected_skills - repo_skill_names)
+if missing:
+    raise SystemExit("README.md lists missing skill directories: " + ", ".join(missing))
+
+for skill_name in sorted(selected_skills):
+    source = skills_root / skill_name
+    target = target_root / skill_name
+
+    if target.exists() or target.is_symlink():
+        if target.is_symlink() and target.resolve().is_relative_to(repo):
+            target.unlink()
+        elif not target.is_symlink():
+            backup = target.with_name(
+                target.name + ".before-icaire-skills-" + __import__("datetime").datetime.now().strftime("%Y%m%d%H%M%S")
+            )
+            shutil.move(str(target), str(backup))
+            print(f"Backed up existing non-symlink: {backup}")
+        else:
+            target.unlink()
+
+    target.symlink_to(source)
+    print(f"Installed {target} -> {source}")
+
+for skill_name in sorted(repo_skill_names - selected_skills):
+    target = target_root / skill_name
+    if target.is_symlink() and target.resolve().is_relative_to(repo):
+        target.unlink()
+        print(f"Removed unselected ICAIRE skill symlink: {target}")
+
+print()
+print("Installed general-purpose skills:")
+for skill_name in sorted(general_skills):
+    print(f"- {skill_name}")
+
+if selected_role_sections:
+    print("Installed role-specific sections:")
+    for section in sorted(selected_role_sections):
+        print(f"- {section}")
+else:
+    print("Installed role-specific sections: none")
+PY
 ```
 
 ## 4. Verify Skill Installation
 
-Verify that the ICAIRE skills resolve back to this repo:
+Verify that the selected ICAIRE skills resolve back to this repo and that no
+unselected ICAIRE skill symlinks remain from an earlier broader install:
 
 ```sh
 cd ~/projects/icaire-skills
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
+ICAIRE_ROLE_SECTIONS="${ICAIRE_ROLE_SECTIONS:-}"
 
-for skill_md in skills/*/SKILL.md; do
-  skill_name="$(basename "$(dirname "$skill_md")")"
-  installed="$CODEX_HOME/skills/$skill_name/SKILL.md"
-  if [ ! -f "$installed" ]; then
-    printf 'Missing: %s\n' "$installed"
-    continue
-  fi
-  printf '%s -> %s\n' "$skill_name" "$(realpath "$installed")"
-done
+python3 - <<'PY'
+import os
+import re
+from pathlib import Path
+
+repo = Path.cwd()
+readme = repo / "README.md"
+skills_root = repo / "skills"
+codex_home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
+target_root = codex_home / "skills"
+selected_role_sections = {
+    part.strip()
+    for part in os.environ.get("ICAIRE_ROLE_SECTIONS", "").split(",")
+    if part.strip()
+}
+
+lines = readme.read_text().splitlines()
+general_skills = []
+role_sections = {}
+mode = None
+current_role = None
+
+for line in lines:
+    if line == "### General Purpose Skills":
+        mode = "general"
+        current_role = None
+        continue
+    if line == "### Role Specific Skills":
+        mode = "role"
+        current_role = None
+        continue
+    if line.startswith("### ") and line not in {
+        "### General Purpose Skills",
+        "### Role Specific Skills",
+    }:
+        mode = None
+        current_role = None
+        continue
+    if mode == "role" and line.startswith("#### "):
+        current_role = line.removeprefix("#### ").strip()
+        role_sections.setdefault(current_role, [])
+        continue
+    match = re.match(r"^\| `([^`]+)` \|", line)
+    if not match:
+        continue
+    if mode == "general":
+        general_skills.append(match.group(1))
+    elif mode == "role" and current_role:
+        role_sections[current_role].append(match.group(1))
+
+selected_skills = set(general_skills)
+for section in selected_role_sections:
+    selected_skills.update(role_sections.get(section, []))
+
+repo_skill_names = {
+    path.parent.name
+    for path in skills_root.glob("*/SKILL.md")
+}
+
+errors = []
+for skill_name in sorted(selected_skills):
+    installed = target_root / skill_name / "SKILL.md"
+    if not installed.exists():
+        errors.append(f"Missing selected skill: {installed}")
+        continue
+    resolved = installed.resolve()
+    print(f"{skill_name} -> {resolved}")
+    if not str(resolved).startswith(str(repo / "skills")):
+        errors.append(f"Selected skill does not resolve to this repo: {skill_name} -> {resolved}")
+
+for skill_name in sorted(repo_skill_names - selected_skills):
+    installed_dir = target_root / skill_name
+    if installed_dir.is_symlink() and installed_dir.resolve().is_relative_to(repo):
+        errors.append(f"Unselected ICAIRE skill is still symlinked: {installed_dir}")
+
+if errors:
+    raise SystemExit("\n".join(errors))
+PY
 ```
 
-Expected result: every installed ICAIRE `SKILL.md` resolves under
-`~/projects/icaire-skills/skills/`.
+Expected result: every selected ICAIRE `SKILL.md` resolves under
+`~/projects/icaire-skills/skills/`, and no unselected ICAIRE skill symlink from
+this repo remains installed.
 
 Also confirm the shared `add-mcp` skill resolves:
 
@@ -220,7 +419,9 @@ a member record before relying on `icaire-whats-next`.
 Do not declare the install complete until:
 
 - Everyday-Skills is installed and verified.
-- ICAIRE skills are installed and verified.
+- General-purpose ICAIRE skills are installed and verified.
+- Role-specific ICAIRE skills are installed only after asking the user what they
+  do and selecting the relevant `README.md` role sections.
 - `codex mcp list` shows `icaire` enabled.
 - OAuth is complete.
 - The ICAIRE Cortex MCP tools are callable in a fresh Codex session.

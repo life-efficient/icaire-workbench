@@ -1,4 +1,0 @@
-interface:
-  display_name: "ICAIRE Policy Brief"
-  short_description: "Draft stakeholder-sensitive policy briefs and recommendations for ICAIRE."
-  default_prompt: "Use $icaire-policy-lead-draft-policy-brief to draft this ICAIRE policy brief."
