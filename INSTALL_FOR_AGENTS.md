@@ -315,6 +315,16 @@ Copy the repo-owned automation templates into the active Codex automation
 directory. These are templates for the installing agent, not Harry-specific
 local automations.
 
+The default ICAIRE automation package contains three morning automations:
+
+- `icaire-prepare-standup`: prepares the member's progress, blockers, and next
+  steps from recent chats and the ICAIRE brain.
+- `icaire-ingest-granola`: uses the member's Granola MCP connection to ingest
+  recent ICAIRE meeting transcripts, checking the brain for duplicate uploads
+  before writing.
+- `icaire-share-updates`: uses `icaire-provide-update` to publish recent
+  ICAIRE-relevant updates from the member's chats into the brain.
+
 ```sh
 cd ~/projects/icaire-skills
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
@@ -330,15 +340,21 @@ for automation_dir in automations/*; do
 done
 ```
 
-Verify the daily update automation file exists:
+Verify the three default morning automation files exist:
 
 ```sh
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-test -f "$CODEX_HOME/automations/icaire-daily-update/automation.toml"
+for automation_id in \
+  icaire-prepare-standup \
+  icaire-ingest-granola \
+  icaire-share-updates
+do
+  test -f "$CODEX_HOME/automations/$automation_id/automation.toml"
+done
 ```
 
-The daily update automation must apply an ICAIRE relevance and sensitivity
-filter before writing to the brain:
+The `icaire-share-updates` automation must apply an ICAIRE relevance and
+sensitivity filter before writing to the brain:
 
 - Skip clearly unrelated personal material, including personal bank statements,
   private personal notes, non-ICAIRE family/admin updates, private commercial
@@ -354,8 +370,23 @@ Confirm the installed automation contains this filter:
 ```sh
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 grep -q "filter out material that is clearly unrelated to ICAIRE" \
-  "$CODEX_HOME/automations/icaire-daily-update/automation.toml"
+  "$CODEX_HOME/automations/icaire-share-updates/automation.toml"
 ```
+
+Confirm the Granola ingestion automation requires duplicate checks before
+writing:
+
+```sh
+CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
+grep -q "check for duplicates before writing" \
+  "$CODEX_HOME/automations/icaire-ingest-granola/automation.toml"
+```
+
+The installing agent must also verify that the user's Granola MCP connector is
+available before declaring `icaire-ingest-granola` ready. If Granola is not
+connected in the user's agent runtime, install the automation but report that
+the Granola connector still needs to be connected before the automation can
+ingest transcripts.
 
 ## 6. Add The ICAIRE Cortex MCP
 
@@ -426,7 +457,11 @@ Do not declare the install complete until:
 - OAuth is complete.
 - The ICAIRE Cortex MCP tools are callable in a fresh Codex session.
 - `me` and `tasks/list` are available in the ICAIRE Cortex MCP tool list.
-- `$CODEX_HOME/automations/icaire-daily-update/automation.toml` exists.
+- The Granola MCP connector is available, or the installer clearly reports that
+  `icaire-ingest-granola` is installed but not ready.
+- `$CODEX_HOME/automations/icaire-prepare-standup/automation.toml` exists.
+- `$CODEX_HOME/automations/icaire-ingest-granola/automation.toml` exists.
+- `$CODEX_HOME/automations/icaire-share-updates/automation.toml` exists.
 
 ## 8. Usage Rules
 

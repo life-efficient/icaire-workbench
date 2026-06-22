@@ -4,6 +4,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
+AUTOMATIONS = ROOT / "automations"
+DEFAULT_AUTOMATIONS = {
+    "icaire-prepare-standup",
+    "icaire-ingest-granola",
+    "icaire-share-updates",
+}
 
 
 def parse_frontmatter(path: Path) -> tuple[list[str], dict[str, str]]:
@@ -61,11 +67,35 @@ def main() -> int:
                 f"{agent_file.relative_to(ROOT)}: default prompt must include ${skill_dir.name}"
             )
 
+    automation_files = sorted(AUTOMATIONS.glob("*/automation.toml"))
+    automation_ids = {path.parent.name for path in automation_files}
+    missing_automations = DEFAULT_AUTOMATIONS - automation_ids
+    if missing_automations:
+        errors.append(
+            "missing default automations: " + ", ".join(sorted(missing_automations))
+        )
+
+    for automation_file in automation_files:
+        text = automation_file.read_text()
+        automation_id = automation_file.parent.name
+        if f'id = "{automation_id}"' not in text:
+            errors.append(
+                f"{automation_file.relative_to(ROOT)}: id must match folder name"
+            )
+        if 'kind = "cron"' not in text:
+            errors.append(f"{automation_file.relative_to(ROOT)}: kind must be cron")
+        if "FREQ=DAILY" not in text:
+            errors.append(f"{automation_file.relative_to(ROOT)}: must run daily")
+        if "BYHOUR=8" not in text:
+            errors.append(f"{automation_file.relative_to(ROOT)}: must run in the morning")
+
     if errors:
         print("\n".join(errors))
         return 1
 
-    print(f"ok: {len(skill_files)} skills validated")
+    print(
+        f"ok: {len(skill_files)} skills and {len(automation_files)} automations validated"
+    )
     return 0
 
 

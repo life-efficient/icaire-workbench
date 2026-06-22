@@ -1,0 +1,12 @@
+version = 1
+id = "icaire-ingest-granola"
+kind = "cron"
+name = "ICAIRE Ingest Granola"
+prompt = "Use the user's Granola MCP connection to find recent ICAIRE-relevant meeting transcripts that have not yet been ingested into the ICAIRE remote brain. Start by checking `me`; if the authenticated user is not an active ICAIRE member, report that membership is required and do not write. Call ICAIRE MCP `filing_rules` before choosing meeting page paths or raw transcript paths; if that tool is unavailable, list/read relevant `FILING.md` files directly and do not expect a page named `filing_rules`. For each candidate Granola transcript, check for duplicates before writing: search/list/read ICAIRE meeting pages and raw transcript storage for matching title, date, attendees, Granola/source id, calendar event id, transcript hash, or strong content overlap. Treat a teammate's already-uploaded transcript as the same meeting and update/link the existing meeting page only if new durable facts are present. Use the `icaire-ingest-meeting` skill contract for extraction and writes. Store only ICAIRE-relevant meeting memory and preserve uncertainty. Verify each write by reading or listing the changed page or raw file. Final report: transcripts checked, skipped non-ICAIRE items, duplicates found, meetings created or updated, open questions, and verification. Do not invent attendees, decisions, owners, deadlines, or meeting dates."
+status = "ACTIVE"
+rrule = "FREQ=DAILY;BYHOUR=8;BYMINUTE=20;BYSECOND=0"
+model = "gpt-5.5"
+reasoning_effort = "medium"
+execution_environment = "local"
+created_at = 1781914800000
+updated_at = 1781914800000
