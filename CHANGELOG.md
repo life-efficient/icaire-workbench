@@ -5,7 +5,7 @@ This repo is moving toward release-based updates for ICAIRE agents.
 Each release entry should include an `Agent update actions` section. Update
 agents must read and apply those actions after pulling the release.
 
-## Unreleased
+## v0.1.0 - 2026-06-23
 
 ### Added
 
