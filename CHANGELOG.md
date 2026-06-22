@@ -12,10 +12,23 @@ agents must read and apply those actions after pulling the release.
 - Added the packaged `icaire-check-update` automation for safe release/update
   checks.
 
+### Changed
+
+- Renamed the report and deck skill display names to `ICAIRE: Make report` and
+  `ICAIRE: Make deck`.
+
+### Removed
+
+- Removed the dedicated person-profile ingestion skill. Agents should use the
+  relevant ingestion/update workflow and follow the live ICAIRE filing rules
+  rather than treating one brain page type as a special workflow.
+
 ### Agent update actions
 
 - Install or refresh the `icaire-check-update` automation from
   `automations/icaire-check-update/automation.toml`.
+- Refresh installed ICAIRE skill symlinks so removed skills disappear and the
+  report/deck display names update.
 - Preserve teammate skill customizations as local commits before updating.
 - Rebase local teammate commits after the upstream release and resolve conflicts
   by keeping both upstream improvements and teammate-specific enhancements when

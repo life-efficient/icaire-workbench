@@ -38,8 +38,8 @@ These are cross-team skills every ICAIRE team member should have available.
 
 | Skill | What it will do | Typical outputs |
 | --- | --- | --- |
-| `icaire-programme-lead-prepare-report` | Turn initiative notes, meeting updates, KPI data, and risks into structured reports for internal and external audiences. | Weekly status report, 100-day progress report, executive update, UNESCO/SDAIA-facing report, missing-info list. |
-| `icaire-comms-lead-build-deck` | Build or improve presentation decks for leadership, partners, workshops, reports, or public events. | Slide outline, slide copy, speaker notes, visual structure, executive polish pass. |
+| `icaire-programme-lead-prepare-report` | Available in Codex as `ICAIRE: Make report`; turns initiative notes, meeting updates, KPI data, and risks into structured reports for internal and external audiences. | Weekly status report, 100-day progress report, executive update, UNESCO/SDAIA-facing report, missing-info list. |
+| `icaire-comms-lead-build-deck` | Available in Codex as `ICAIRE: Make deck`; builds or improves presentation decks for leadership, partners, workshops, reports, or public events. | Slide outline, slide copy, speaker notes, visual structure, executive polish pass. |
 
 ### Role Specific Skills
 
