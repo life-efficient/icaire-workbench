@@ -5,16 +5,18 @@ skill installation to Everyday-Skills, and connects the ICAIRE Cortex MCP.
 
 ## 1. Get This Repo
 
-Clone or update this repo under `~/projects/icaire-skills`:
+Clone or update this repo under `~/projects/ICAIRE/icaire-skills`. If an older
+checkout exists at `~/projects/icaire-skills`, prefer the umbrella path below
+for new installs.
 
 ```sh
-mkdir -p ~/projects
+mkdir -p ~/projects/ICAIRE
 
-if [ -d ~/projects/icaire-skills/.git ]; then
-  cd ~/projects/icaire-skills
+if [ -d ~/projects/ICAIRE/icaire-skills/.git ]; then
+  cd ~/projects/ICAIRE/icaire-skills
   git pull --ff-only
 else
-  cd ~/projects
+  cd ~/projects/ICAIRE
   gh repo clone life-efficient/icaire-skills
   cd icaire-skills
 fi
@@ -84,7 +86,7 @@ only.
 Use `CODEX_HOME` when it is set. Otherwise use `~/.codex`.
 
 ```sh
-cd ~/projects/icaire-skills
+cd ~/projects/ICAIRE/icaire-skills
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 ICAIRE_ROLE_SECTIONS="${ICAIRE_ROLE_SECTIONS:-}"
 
@@ -214,7 +216,7 @@ Verify that the selected ICAIRE skills resolve back to this repo and that no
 unselected ICAIRE skill symlinks remain from an earlier broader install:
 
 ```sh
-cd ~/projects/icaire-skills
+cd ~/projects/ICAIRE/icaire-skills
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 ICAIRE_ROLE_SECTIONS="${ICAIRE_ROLE_SECTIONS:-}"
 
@@ -299,8 +301,8 @@ PY
 ```
 
 Expected result: every selected ICAIRE `SKILL.md` resolves under
-`~/projects/icaire-skills/skills/`, and no unselected ICAIRE skill symlink from
-this repo remains installed.
+`~/projects/ICAIRE/icaire-skills/skills/`, and no unselected ICAIRE skill
+symlink from this repo remains installed.
 
 Also confirm the shared `add-mcp` skill resolves:
 
@@ -315,8 +317,21 @@ Copy the repo-owned automation templates into the active Codex automation
 directory. These are templates for the installing agent, not Harry-specific
 local automations.
 
+The default ICAIRE automation package contains four automations:
+
+- `icaire-check-update`: checks for upstream or release updates, preserves
+  teammate skill customizations, applies changelog agent instructions, refreshes
+  installed ICAIRE skills and automations, and verifies the repo.
+- `icaire-prepare-standup`: prepares the member's progress, blockers, and next
+  steps from recent chats and the ICAIRE brain.
+- `icaire-ingest-granola`: uses the member's Granola MCP connection to ingest
+  recent ICAIRE meeting transcripts, checking the brain for duplicate uploads
+  before writing.
+- `icaire-share-updates`: uses `icaire-provide-update` to publish recent
+  ICAIRE-relevant updates from the member's chats into the brain.
+
 ```sh
-cd ~/projects/icaire-skills
+cd ~/projects/ICAIRE/icaire-skills
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 mkdir -p "$CODEX_HOME/automations"
 
@@ -330,15 +345,22 @@ for automation_dir in automations/*; do
 done
 ```
 
-Verify the daily update automation file exists:
+Verify the four default automation files exist:
 
 ```sh
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-test -f "$CODEX_HOME/automations/icaire-daily-update/automation.toml"
+for automation_id in \
+  icaire-check-update \
+  icaire-prepare-standup \
+  icaire-ingest-granola \
+  icaire-share-updates
+do
+  test -f "$CODEX_HOME/automations/$automation_id/automation.toml"
+done
 ```
 
-The daily update automation must apply an ICAIRE relevance and sensitivity
-filter before writing to the brain:
+The `icaire-share-updates` automation must apply an ICAIRE relevance and
+sensitivity filter before writing to the brain:
 
 - Skip clearly unrelated personal material, including personal bank statements,
   private personal notes, non-ICAIRE family/admin updates, private commercial
@@ -354,10 +376,66 @@ Confirm the installed automation contains this filter:
 ```sh
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 grep -q "filter out material that is clearly unrelated to ICAIRE" \
-  "$CODEX_HOME/automations/icaire-daily-update/automation.toml"
+  "$CODEX_HOME/automations/icaire-share-updates/automation.toml"
 ```
 
-## 6. Add The ICAIRE Cortex MCP
+Confirm the Granola ingestion automation requires duplicate checks before
+writing:
+
+```sh
+CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
+grep -q "check for duplicates before writing" \
+  "$CODEX_HOME/automations/icaire-ingest-granola/automation.toml"
+```
+
+The installing agent must also verify that the user's Granola MCP connector is
+available before declaring `icaire-ingest-granola` ready. If Granola is not
+connected in the user's agent runtime, install the automation but report that
+the Granola connector still needs to be connected before the automation can
+ingest transcripts.
+
+Confirm the update-check automation preserves teammate edits and reads release
+instructions:
+
+```sh
+CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
+grep -q "preserve teammate skill edits" \
+  "$CODEX_HOME/automations/icaire-check-update/automation.toml"
+grep -q "Agent update actions" \
+  "$CODEX_HOME/automations/icaire-check-update/automation.toml"
+```
+
+## 6. Update Policy For Teammate Skill Edits
+
+ICAIRE team members may improve the skills made for their own work. Updates
+must preserve those improvements.
+
+Preferred operating model:
+
+- Team-member skill changes should be committed locally before an update.
+- The update automation should fetch upstream, read `CHANGELOG.md`, and prefer
+  release tags when releases exist.
+- The update automation should rebase local teammate commits after the selected
+  upstream release so local improvements are included after the pull.
+- If a teammate has uncommitted edits, the update automation may create a clear
+  local preservation commit before updating unless the user explicitly says not
+  to commit.
+- If conflicts occur, resolve them only when intent is clear. Keep both upstream
+  improvements and teammate-specific additions where possible. If intent is not
+  clear, stop and report the conflicted files plus the suggested reconciliation.
+- Do not overwrite copied local skills or locally customized automation
+  definitions. Refresh only repo-owned symlinks and repo-owned automation copies,
+  or preserve the local copy first.
+
+Every release entry in `CHANGELOG.md` should include:
+
+```md
+### Agent update actions
+
+- Concrete install, migration, verification, or cleanup steps for agents.
+```
+
+## 7. Add The ICAIRE Cortex MCP
 
 Use the `add-mcp` skill from Everyday-Skills to register the ICAIRE Cortex MCP
 server in Codex. The live ICAIRE `/connect` page currently gives this agent
@@ -400,7 +478,7 @@ codex mcp list
 
 The server should appear with the expected URL and `Status: enabled`.
 
-## 7. Verify The MCP Tools
+## 8. Verify The MCP Tools
 
 Start a fresh Codex session after config and OAuth are complete. Confirm the
 ICAIRE Cortex MCP tools are available, then make a harmless read call such as
@@ -426,9 +504,14 @@ Do not declare the install complete until:
 - OAuth is complete.
 - The ICAIRE Cortex MCP tools are callable in a fresh Codex session.
 - `me` and `tasks/list` are available in the ICAIRE Cortex MCP tool list.
-- `$CODEX_HOME/automations/icaire-daily-update/automation.toml` exists.
+- The Granola MCP connector is available, or the installer clearly reports that
+  `icaire-ingest-granola` is installed but not ready.
+- `$CODEX_HOME/automations/icaire-check-update/automation.toml` exists.
+- `$CODEX_HOME/automations/icaire-prepare-standup/automation.toml` exists.
+- `$CODEX_HOME/automations/icaire-ingest-granola/automation.toml` exists.
+- `$CODEX_HOME/automations/icaire-share-updates/automation.toml` exists.
 
-## 8. Usage Rules
+## 9. Usage Rules
 
 - Start with the task the user named, not the team function.
 - Use BigBrain or the ICAIRE Cortex MCP for ICAIRE facts, people, meetings,

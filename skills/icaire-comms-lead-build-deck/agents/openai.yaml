@@ -1,4 +1,4 @@
 interface:
-  display_name: "ICAIRE Comms Lead: Build Deck"
+  display_name: "ICAIRE: Make deck"
   short_description: "Build or improve ICAIRE decks for leadership, partners, workshops, reports, and events."
   default_prompt: "Use $icaire-comms-lead-build-deck to build or improve this ICAIRE deck with slide outline, slide copy, speaker notes, visual structure, polish notes, and rendered-slide visual QA before submission."

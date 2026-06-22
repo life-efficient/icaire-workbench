@@ -1,0 +1,12 @@
+version = 1
+id = "icaire-check-update"
+kind = "cron"
+name = "ICAIRE Check Update"
+prompt = "Check whether the ICAIRE skills repo has an upstream update and apply it safely. Prefer release-based updates when tags/releases exist: fetch tags, identify the newest reachable release newer than the current checkout, and read `CHANGELOG.md` before changing files. If no release tags exist yet, compare the current branch with its tracked upstream and use the upstream branch as the update source. Before pulling, inspect `git status --short --branch`; preserve teammate skill edits as local work or local commits, and do not discard them. If the worktree is dirty, create a clear local preservation commit for the user's edits before updating, unless the user has explicitly said not to commit. Pull with `git pull --rebase --autostash` or rebase local commits onto the selected release so teammate edits are replayed after upstream changes. If conflicts occur, resolve only when the intent is clear by keeping both upstream improvements and teammate-specific enhancements; otherwise stop and report the exact conflicted files and suggested resolution. After updating, read every relevant `Agent update actions` section in `CHANGELOG.md` and apply it. Refresh installed ICAIRE skills and automations from this repo only when the active install is a repo-owned symlink or repo-owned automation copy; do not overwrite copied local skills or locally customized automation definitions without preserving them first. Run `python3 tests/check_skills.py` and any other relevant repo tests, verify selected installed skills still resolve to this repo, and verify packaged automations are installed. Report update source, previous HEAD, final HEAD, release/tag applied or upstream status, changelog actions applied, teammate edits preserved/replayed, conflicts resolved or blocked, refreshed skills, refreshed automations, and verification results."
+status = "ACTIVE"
+rrule = "FREQ=DAILY;BYHOUR=8;BYMINUTE=50;BYSECOND=0"
+model = "gpt-5.5"
+reasoning_effort = "medium"
+execution_environment = "local"
+created_at = 1782171900000
+updated_at = 1782171900000

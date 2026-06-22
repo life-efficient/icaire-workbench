@@ -20,7 +20,6 @@ These are cross-team skills every ICAIRE team member should have available.
 | --- | --- | --- |
 | `icaire-ingest-meeting` | Convert meeting transcripts into durable ICAIRE memory. | Meeting summary, decisions, action items, people updates, initiative updates, open questions. |
 | `icaire-ingest-document` | Ingest decks, PDFs, reports, policy docs, and source files into ICAIRE memory. | Document summary, key facts, extracted entities, relevant initiatives, action items, source notes. |
-| `icaire-ingest-person-profile` | Create or update a person profile from meetings, bios, emails, or public research. | Role, background, strengths, current work, relationship to ICAIRE, follow-up context. |
 | `icaire-provide-update` | Save dumped ICAIRE progress notes into the remote brain. | Page updates, task pages, open questions, unassigned items, verification report. |
 
 #### Planning / Tasks
@@ -39,8 +38,8 @@ These are cross-team skills every ICAIRE team member should have available.
 
 | Skill | What it will do | Typical outputs |
 | --- | --- | --- |
-| `icaire-programme-lead-prepare-report` | Turn initiative notes, meeting updates, KPI data, and risks into structured reports for internal and external audiences. | Weekly status report, 100-day progress report, executive update, UNESCO/SDAIA-facing report, missing-info list. |
-| `icaire-comms-lead-build-deck` | Build or improve presentation decks for leadership, partners, workshops, reports, or public events. | Slide outline, slide copy, speaker notes, visual structure, executive polish pass. |
+| `icaire-programme-lead-prepare-report` | Available in Codex as `ICAIRE: Make report`; turns initiative notes, meeting updates, KPI data, and risks into structured reports for internal and external audiences. | Weekly status report, 100-day progress report, executive update, UNESCO/SDAIA-facing report, missing-info list. |
+| `icaire-comms-lead-build-deck` | Available in Codex as `ICAIRE: Make deck`; builds or improves presentation decks for leadership, partners, workshops, reports, or public events. | Slide outline, slide copy, speaker notes, visual structure, executive polish pass. |
 
 ### Role Specific Skills
 
@@ -104,7 +103,13 @@ skills/
   icaire-ciso-conduct-security-review/
     SKILL.md
 automations/
-  icaire-daily-update/
+  icaire-check-update/
+    automation.toml
+  icaire-prepare-standup/
+    automation.toml
+  icaire-ingest-granola/
+    automation.toml
+  icaire-share-updates/
     automation.toml
 ```
 
