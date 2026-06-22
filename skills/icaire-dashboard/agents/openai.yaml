@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE: Dashboard"
+  short_description: "Open the remote ICAIRE dashboard"
+  default_prompt: "Use $icaire-dashboard to open the remote ICAIRE dashboard in my browser."
