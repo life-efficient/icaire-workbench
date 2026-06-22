@@ -1,9 +1,9 @@
 ---
-name: icaire-task-status
+name: icaire-status
 description: Fetch the authenticated ICAIRE member's tasks from the remote brain and summarize status across open, waiting, blocked, and recently completed work. Use when the user asks for task status, wants an overview of all their ICAIRE tasks, asks what is blocked, or wants a progress snapshot.
 ---
 
-# ICAIRE Task Status
+# ICAIRE Status
 
 Fetch the current member's ICAIRE tasks from the remote brain and summarize the
 state of their work.
