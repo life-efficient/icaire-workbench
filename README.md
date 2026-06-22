@@ -30,6 +30,7 @@ These are cross-team skills every ICAIRE team member should have available.
 | `icaire-roadmap-tasks` | Turn remote brain progress, responsibilities, blockers, and questions into assignable task pages. | Created tasks, suggested but uncreated tasks, existing-task review, verification report. |
 | `icaire-whats-next` | Fetch the authenticated member's ICAIRE tasks and produce fanout-style prompts. | Ready prompts, blocked/waiting tasks, clarification list. |
 | `icaire-status` | Fetch the authenticated member's ICAIRE tasks and summarize status across open, waiting, blocked, and completed work when requested. | Task counts, ready tasks, blocked items, waiting items, recommended focus. |
+| `icaire-plan-standup` | Prepare a standup run-through from the member's recent completed work, active tasks, blockers, and follow-up context. | Achievements from the last 24 hours, possible mentions, blockers, today's focus, suggested script. |
 | `icaire-skill-catalog` | Show the ICAIRE skills catalog and install additional role-specific skills from this repo later. | Catalog by function, role-specific recommendations, installed skill symlinks, verification report. |
 
 #### Reporting
