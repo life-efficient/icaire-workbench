@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE: Sync Board And Brain"
+  short_description: "Reconcile ICAIRE Board and brain tasks"
+  default_prompt: "Use $sync-board-and-brain to review and reconcile ICAIRE Board tasks, ICAIRE brain tasks, active initiatives, and recent ICAIRE-relevant Codex threads."

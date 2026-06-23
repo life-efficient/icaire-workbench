@@ -317,7 +317,7 @@ Copy the repo-owned automation templates into the active Codex automation
 directory. These are templates for the installing agent, not Harry-specific
 local automations.
 
-The default ICAIRE automation package contains four automations:
+The default ICAIRE automation package contains five automations:
 
 - `icaire-check-update`: checks for upstream or release updates, preserves
   teammate skill customizations, applies changelog agent instructions, refreshes
@@ -329,6 +329,9 @@ The default ICAIRE automation package contains four automations:
   before writing.
 - `icaire-share-updates`: uses `icaire-provide-update` to publish recent
   ICAIRE-relevant updates from the member's chats into the brain.
+- `sync-board-and-brain`: uses the matching skill to review and reconcile
+  ICAIRE Board initiatives/tasks with the remote brain from Board state, brain
+  tasks, and recent ICAIRE-relevant Codex threads.
 
 ```sh
 cd ~/projects/ICAIRE/icaire-skills
@@ -345,7 +348,7 @@ for automation_dir in automations/*; do
 done
 ```
 
-Verify the four default automation files exist:
+Verify the five default automation files exist:
 
 ```sh
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
@@ -353,7 +356,8 @@ for automation_id in \
   icaire-check-update \
   icaire-prepare-standup \
   icaire-ingest-granola \
-  icaire-share-updates
+  icaire-share-updates \
+  sync-board-and-brain
 do
   test -f "$CODEX_HOME/automations/$automation_id/automation.toml"
 done
@@ -403,6 +407,17 @@ grep -q "preserve teammate skill edits" \
   "$CODEX_HOME/automations/icaire-check-update/automation.toml"
 grep -q "Agent update actions" \
   "$CODEX_HOME/automations/icaire-check-update/automation.toml"
+```
+
+Confirm the Board/brain sync automation is review-first and requires the Board
+snapshot tool:
+
+```sh
+CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
+grep -q "review-then-apply" \
+  "$CODEX_HOME/automations/sync-board-and-brain/automation.toml"
+grep -q "board_snapshot" \
+  "$CODEX_HOME/automations/sync-board-and-brain/automation.toml"
 ```
 
 ## 6. Update Policy For Teammate Skill Edits
@@ -510,6 +525,7 @@ Do not declare the install complete until:
 - `$CODEX_HOME/automations/icaire-prepare-standup/automation.toml` exists.
 - `$CODEX_HOME/automations/icaire-ingest-granola/automation.toml` exists.
 - `$CODEX_HOME/automations/icaire-share-updates/automation.toml` exists.
+- `$CODEX_HOME/automations/sync-board-and-brain/automation.toml` exists.
 
 ## 9. Usage Rules
 

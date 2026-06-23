@@ -30,6 +30,7 @@ These are cross-team skills every ICAIRE team member should have available.
 | `icaire-whats-next` | Fetch the authenticated member's ICAIRE tasks and produce fanout-style prompts. | Ready prompts, blocked/waiting tasks, clarification list. |
 | `icaire-status` | Fetch the authenticated member's ICAIRE tasks and summarize status across open, waiting, blocked, and completed work when requested. | Task counts, ready tasks, blocked items, waiting items, recommended focus. |
 | `icaire-plan-standup` | Prepare a standup run-through from the member's recent completed work, active tasks, blockers, and follow-up context. | Achievements from the last 24 hours, possible mentions, blockers, today's focus, suggested script. |
+| `sync-board-and-brain` | Reconcile ICAIRE Board with the remote brain from Board state, brain tasks, and recent ICAIRE-relevant Codex threads. | Proposed Board writes, proposed brain writes, conflicts, skipped items, verification report. |
 | `icaire-dashboard` | Open the remote ICAIRE dashboard in the user's browser. | Browser tab at the auth-gated ICAIRE dashboard, dashboard URL fallback. |
 | `icaire-skill-catalog` | Show the ICAIRE skills catalog and install additional role-specific skills from this repo later. | Catalog by function, role-specific recommendations, installed skill symlinks, verification report. |
 | `icaire-contribute` | Update an existing ICAIRE skill or add a new skill through a validated pull request. | Branch, skill files, README catalog update, validation report, pull request. |
@@ -110,6 +111,8 @@ automations/
   icaire-ingest-granola/
     automation.toml
   icaire-share-updates/
+    automation.toml
+  sync-board-and-brain/
     automation.toml
 ```
 

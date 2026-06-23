@@ -1,0 +1,12 @@
+version = 1
+id = "sync-board-and-brain"
+kind = "cron"
+name = "Sync Board And Brain"
+prompt = "Use the `sync-board-and-brain` skill to reconcile ICAIRE Board and the remote ICAIRE brain for the authenticated ICAIRE member. Start by checking ICAIRE MCP `me`; if the authenticated user is not an active ICAIRE member, report that membership is required and do not write. Call ICAIRE MCP `filing_rules` before choosing brain paths or task placement. Verify ICAIRE Board MCP is reachable with `initialize`, `tools/list`, and `board_snapshot`; if `board_snapshot` is unavailable, report that the Board MCP deployment needs the snapshot tool before reliable sync can run. Scan recent Codex threads, conversations, or session history available to this agent runtime, not just the current thread. Include only ICAIRE-relevant progress, decisions, blockers, open questions, and concrete next actions. Skip unrelated personal, commercial, family/admin, deal, client, or non-ICAIRE material and report skipped categories only. Do not call Granola; the ICAIRE Granola ingestion automation owns meeting transcript ingestion. Treat the ICAIRE brain as the superset and richer context source. Treat ICAIRE Board as the focused execution view for active Board initiatives. Ensure every Board initiative has a matching brain initiative page and every Board task has a matching brain task page. Propose brain-to-Board writes only when a brain task clearly belongs to an existing Board initiative, is already linked to a Board mirror, or the user explicitly accepts it. Reconcile both directions: brain context can improve Board title/description/steps, while Board placement/status/assignee/due/archive state can update brain mirrors. Never delete brain pages; archive mirrors instead, with a completion handoff when required. Use review-then-apply: present proposed Brain writes, Board writes, conflicts, skipped items, and verification plan, then stop unless the invoking user has explicitly asked this run to apply changes. Do not expose or store Board MCP tokens. Final report must include proposed writes, conflicts, skipped categories, required approvals, and any verification already completed."
+status = "ACTIVE"
+rrule = "FREQ=DAILY;BYHOUR=8;BYMINUTE=10;BYSECOND=0"
+model = "gpt-5.5"
+reasoning_effort = "medium"
+execution_environment = "local"
+created_at = 1782250210000
+updated_at = 1782250210000
