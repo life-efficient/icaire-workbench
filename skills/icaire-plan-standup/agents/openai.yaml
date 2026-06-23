@@ -1,4 +1,4 @@
 interface:
   display_name: "ICAIRE: Plan Standup"
   short_description: "Prepare your ICAIRE daily standup rundown"
-  default_prompt: "Use $icaire-plan-standup to summarize what I achieved in the last 24 hours and prepare a concise standup run-through."
+  default_prompt: "Use $icaire-plan-standup to summarize my recent ICAIRE progress from task timeline updates and prepare a concise standup with progress, blockers, and next steps."
