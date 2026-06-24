@@ -18,6 +18,25 @@ agents must read and apply those actions after pulling the release.
 - Install or refresh the `sync-board-and-brain` skill and automation.
 - Confirm the ICAIRE Board MCP deployment exposes `board_snapshot` before using
   the sync workflow for reliable Board/brain reconciliation.
+
+## v0.1.1 - 2026-06-24
+
+### Added
+
+- Added `icaire-fanout-tasks` for copyable handoff prompts from remote ICAIRE
+  task pages.
+
+### Changed
+
+- Changed `icaire-whats-next` to return a short `What's Next` bullet list by
+  default, with fanout prompts handled by `icaire-fanout-tasks`.
+- Updated the skill catalog and OpenAI agent prompts for the split task
+  snapshot/fanout workflow.
+
+### Agent update actions
+
+- Refresh installed ICAIRE skill symlinks so `icaire-fanout-tasks` becomes
+  available and `icaire-whats-next` uses the updated quick-list behavior.
 - Run `python3 tests/check_skills.py` after updating and before reporting
   success.
 

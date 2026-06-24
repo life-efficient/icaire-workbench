@@ -1,4 +1,4 @@
 interface:
   display_name: "ICAIRE: What's Next"
-  short_description: "Show copyable prompts from your ICAIRE tasks"
-  default_prompt: "Use $icaire-whats-next to fetch my remote ICAIRE tasks and return copyable prompts for what to do next."
+  short_description: "Show a quick list of your next ICAIRE tasks"
+  default_prompt: "Use $icaire-whats-next to fetch my remote ICAIRE tasks and return a quick bullet list of what to do next."
