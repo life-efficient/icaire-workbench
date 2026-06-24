@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE: Check Update"
+  short_description: "Update local ICAIRE skills safely"
+  default_prompt: "Use $icaire-check-update to check whether the ICAIRE skills repo has an update, apply it safely, refresh local skills and automations, and verify the install."
