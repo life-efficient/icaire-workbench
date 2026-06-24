@@ -500,15 +500,40 @@ Start a fresh Codex session after config and OAuth are complete. Confirm the
 ICAIRE Cortex MCP tools are available, then make a harmless read call such as
 listing the remote brain root or searching for a known ICAIRE term.
 
-Also confirm the task/member tools are available and callable:
+Codex may expose MCP tools lazily. A partial tool-discovery result is not proof
+that the remote ICAIRE brain failed to serve the missing tools. Before
+diagnosing the remote brain as unhealthy, force targeted discovery for the full
+ICAIRE tool surface and then verify a harmless call.
+
+The full contribution surface expected from ICAIRE Cortex is:
 
 - `me`
 - `members/list` or `members_list`
 - `tasks/list` or `tasks_list`
+- `search`
+- `query`
+- `list`
+- `read`
+- `filing_rules`
+- `list_raw_files`
+- `read_raw_file`
+- `create_page`
+- `create_raw_file`
+- `create_raw_file_with_page`
+- `update_raw_file`
+- `delete_raw_file`
+- `update_page`
 
-Use a harmless call such as `me`, then `tasks/list` with `assignee: me`. If
+Use harmless calls such as `me`, `read` on `index.md`, `query` for a known
+ICAIRE topic such as `GFEAI 2026`, and `tasks/list` with `assignee: me`. If
 `me` does not resolve to an active member, ask the ICAIRE brain admin to create
 a member record before relying on `icaire-whats-next`.
+
+If `codex mcp list` shows `icaire` enabled but a fresh session only exposes a
+subset of the tools above, run targeted tool discovery for names such as
+`mcp__icaire read query create_page update_page me`. Do not report the remote
+brain as missing those tools until targeted discovery and a harmless live call
+both fail.
 
 Do not declare the install complete until:
 
@@ -519,7 +544,8 @@ Do not declare the install complete until:
 - `codex mcp list` shows `icaire` enabled.
 - OAuth is complete.
 - The ICAIRE Cortex MCP tools are callable in a fresh Codex session.
-- `me` and `tasks/list` are available in the ICAIRE Cortex MCP tool list.
+- `me`, `read`, `query`, `list`, `search`, `filing_rules`, and `tasks/list`
+  are available in the ICAIRE Cortex MCP tool list after targeted discovery.
 - The Granola MCP connector is available, or the installer clearly reports that
   `icaire-ingest-granola` is installed but not ready.
 - `$CODEX_HOME/automations/icaire-check-update/automation.toml` exists.
