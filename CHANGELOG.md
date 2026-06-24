@@ -5,6 +5,20 @@ This repo is moving toward release-based updates for ICAIRE agents.
 Each release entry should include an `Agent update actions` section. Update
 agents must read and apply those actions after pulling the release.
 
+## Unreleased
+
+### Added
+
+- Added `sync-board-and-brain` as a general-purpose ICAIRE skill and automation
+  for review-first reconciliation between ICAIRE Board, the remote ICAIRE brain,
+  and recent ICAIRE-relevant Codex threads.
+
+### Agent update actions
+
+- Install or refresh the `sync-board-and-brain` skill and automation.
+- Confirm the ICAIRE Board MCP deployment exposes `board_snapshot` before using
+  the sync workflow for reliable Board/brain reconciliation.
+
 ## v0.1.1 - 2026-06-24
 
 ### Added

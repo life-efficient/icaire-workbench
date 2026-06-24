@@ -10,6 +10,7 @@ DEFAULT_AUTOMATIONS = {
     "icaire-prepare-standup",
     "icaire-ingest-granola",
     "icaire-share-updates",
+    "sync-board-and-brain",
 }
 
 
