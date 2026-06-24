@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE: Fanout Tasks"
+  short_description: "Show copyable prompts from ICAIRE tasks"
+  default_prompt: "Use $icaire-fanout-tasks to fetch my remote ICAIRE tasks and return copyable prompts for what to do next."

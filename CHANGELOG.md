@@ -5,6 +5,27 @@ This repo is moving toward release-based updates for ICAIRE agents.
 Each release entry should include an `Agent update actions` section. Update
 agents must read and apply those actions after pulling the release.
 
+## v0.1.1 - 2026-06-24
+
+### Added
+
+- Added `icaire-fanout-tasks` for copyable handoff prompts from remote ICAIRE
+  task pages.
+
+### Changed
+
+- Changed `icaire-whats-next` to return a short `What's Next` bullet list by
+  default, with fanout prompts handled by `icaire-fanout-tasks`.
+- Updated the skill catalog and OpenAI agent prompts for the split task
+  snapshot/fanout workflow.
+
+### Agent update actions
+
+- Refresh installed ICAIRE skill symlinks so `icaire-fanout-tasks` becomes
+  available and `icaire-whats-next` uses the updated quick-list behavior.
+- Run `python3 tests/check_skills.py` after updating and before reporting
+  success.
+
 ## v0.1.0 - 2026-06-23
 
 ### Added
