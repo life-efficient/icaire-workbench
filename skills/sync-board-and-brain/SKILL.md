@@ -28,6 +28,10 @@ Reconcile the ICAIRE Board execution view with the remote ICAIRE brain.
 - Use review-then-apply. Present proposed brain and Board changes first, then
   apply only after the user confirms or the invoking automation explicitly
   provides approval.
+- Treat Board task content as user-facing execution content, not an audit log.
+  Do not write sync metadata, brain slugs, mirror IDs, or phrases such as
+  "brain sync", "brain mirror", "synced from brain", or "during sync" into
+  Board initiative, milestone, task, step, or description fields.
 
 ## Identity And Scope
 
@@ -61,6 +65,17 @@ Reconcile the ICAIRE Board execution view with the remote ICAIRE brain.
   - Board assignee and due date when they are actively maintained there
 - If Board and brain conflict ambiguously, surface it in the review step. Do not
   silently choose a side.
+- Board descriptions are not update journals. Use Board writes primarily to:
+  - create new Board tasks from new information when they clearly belong on the
+    active Board
+  - update task status, completion, archive state, assignee, due date, milestone,
+    or steps when execution state changed
+  - clarify or rename a task title only when the current title is misleading or
+    incomplete
+  - edit a description only when it materially improves the task itself, such as
+    acceptance criteria, blocker context, or a concise scope clarification
+- Never add a timestamped run note, sync summary, brain mirror reference, brain
+  slug, or machine provenance to Board descriptions or steps.
 - Never delete brain pages. When a Board task is archived or removed, update the
   brain task to `archived` and include:
   `No successor task needed: state mirrored from ICAIRE Board task <id>.`
@@ -98,13 +113,23 @@ Reconcile the ICAIRE Board execution view with the remote ICAIRE brain.
 5. Propose Board writes:
    - New Board tasks only when the brain task belongs to an existing Board
      initiative or is already linked to Board work.
-   - Board task updates when brain context makes title, description, steps, due
-     date, or assignee materially better.
+   - Board task updates when new information changes execution state or makes
+     title, steps, due date, assignee, milestone, completion, archive state, or
+     scope materially clearer.
+   - Prefer adding or updating steps for concrete next actions. Use description
+     edits sparingly and only for durable task context that a teammate should
+     see while doing the work.
    - Board initiative updates only for direct initiative metadata changes.
 6. Review before applying:
    - Show `Brain writes`, `Board writes`, `Conflicts`, `Skipped`, and
      `Needs approval`.
-   - Include IDs/slugs and the reason for each proposed change.
+   - Format `Board writes` as initiative headings with nested milestone, task,
+     and step bullets. For each changed item, show the user-facing field changes
+     only, such as title, status, assignee, due date, milestone, archive state,
+     description, or step text/status.
+   - Include Board IDs and brain slugs outside the proposed Board content as
+     review metadata only. These identifiers must not be written into Board
+     fields.
    - Stop after the review unless the user confirms apply.
 7. Apply and verify:
    - Use ICAIRE MCP writes for brain pages and tasks.
@@ -126,6 +151,24 @@ For review-only runs, return:
 - `Needs Approval`
 - `Verification Needed`
 
+Format `Board Writes Proposed` like:
+
+```text
+### <Initiative title>
+- <Milestone title or "No milestone">
+  - Task: <task title>
+    - Status: <old> -> <new>
+    - Assignee: <old> -> <new>
+    - Due date: <old> -> <new>
+    - Description: <old concise summary> -> <new user-facing description>
+    - Steps:
+      - Add: <step text>
+      - Complete: <step text>
+```
+
+Do not include "brain sync", "brain mirror", mirror slugs, brain slugs, task
+paths, sync timestamps, or other provenance inside the proposed field values.
+
 For apply runs, return:
 
 - `Brain Updated`
@@ -146,3 +189,6 @@ For apply runs, return:
   run.
 - Do not expose or store Board MCP tokens in brain pages, skill files, logs, or
   final reports.
+- Do not use Board descriptions as timeline entries. Durable sync summaries and
+  operational notes belong in brain `ops/` pages when they are worth keeping,
+  not in Board task content.
