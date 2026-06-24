@@ -319,9 +319,10 @@ local automations.
 
 The default ICAIRE automation package contains five automations:
 
-- `icaire-check-update`: checks for upstream or release updates, preserves
-  teammate skill customizations, applies changelog agent instructions, refreshes
-  installed ICAIRE skills and automations, and verifies the repo.
+- `icaire-check-update`: runs the `$icaire-check-update` skill contract on a
+  schedule to check for upstream or release updates, preserve teammate skill
+  customizations, apply changelog agent instructions, refresh installed ICAIRE
+  skills and automations, and verify the repo.
 - `icaire-prepare-standup`: prepares the member's progress, blockers, and next
   steps from recent chats and the ICAIRE brain.
 - `icaire-ingest-granola`: uses the member's Granola MCP connection to ingest
@@ -398,14 +399,14 @@ connected in the user's agent runtime, install the automation but report that
 the Granola connector still needs to be connected before the automation can
 ingest transcripts.
 
-Confirm the update-check automation preserves teammate edits and reads release
-instructions:
+Confirm the update-check automation delegates to the skill contract instead of
+duplicating the release/update process:
 
 ```sh
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-grep -q "preserve teammate skill edits" \
+grep -q "icaire-check-update skill contract" \
   "$CODEX_HOME/automations/icaire-check-update/automation.toml"
-grep -q "Agent update actions" \
+grep -q '\$icaire-check-update' \
   "$CODEX_HOME/automations/icaire-check-update/automation.toml"
 ```
 
