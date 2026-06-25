@@ -1,4 +1,4 @@
 interface:
   display_name: "ICAIRE: Status"
   short_description: "Summarize your ICAIRE task status"
-  default_prompt: "Use $icaire-status to fetch my ICAIRE tasks from the remote brain and summarize my current task status."
+  default_prompt: "Use $icaire-status to fetch my ICAIRE tasks from the remote brain and summarize my current task status. Separate ready tasks from tasks needing input when readiness is available, avoid task slugs unless needed for disambiguation, and include blocking questions for needs-input tasks."

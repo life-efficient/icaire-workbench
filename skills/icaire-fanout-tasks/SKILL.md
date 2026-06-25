@@ -16,6 +16,8 @@ pasted into fresh agent threads.
   membership must be configured before task fanout works.
 - Fetch tasks with `tasks/list`, using `assignee: me` and `status: open` by
   default for personal fanout.
+- When task records include `readiness`, generate handoff prompts only for
+  `readiness: ready` tasks.
 - Prefer slash tool names; use underscore aliases only if needed.
 - Output prompts in chat. Do not write a file unless explicitly asked.
 
@@ -28,41 +30,50 @@ pasted into fresh agent threads.
    - use a specific `people/<slug>` when the user names an assignee
    - use a named priority such as `p0`, `p1`, `p2`, or `p3` when requested
    - use a named status when requested; otherwise use `status: open`
-3. Use the returned task title, body, priority, assignees, source slugs, and
-   slug to create one prompt per ready task.
+3. Use the returned task title, body, priority, assignees, source slugs,
+   readiness, and slug to create one prompt per ready task. Use the slug only
+   for the final full-spec reference inside each prompt.
 4. Read linked `source_slugs` only when the task body is too thin to produce a
    good handoff prompt.
-5. Produce up to 10 prompts, ordered by priority, due date, and task order
+5. Treat `readiness` as authoritative when present. Generate handoff prompts
+   only for `readiness: ready` tasks. Keep `readiness: underspecified` tasks out
+   of prompt blocks and list them separately as needing input. If `readiness` is
+   absent because the remote server has not yet been updated, infer readiness
+   conservatively from the task body and open questions.
+6. Produce up to 10 prompts, ordered by priority, due date, and task order
    returned by the server.
 
 ## Output Requirements
 
 - Start with `Ready tasks`.
+- Include only ready tasks: `readiness: ready` when present, or conservatively
+  inferred ready tasks when readiness is absent.
 - Each ready task must be one concise fenced text prompt block that leads with
   the actual task content, using plain language drawn from the task page rather
   than a slug-heavy reference style.
+- Do not use task slugs as prompt headings or lead text.
+- The first paragraph must be only the task-specific brief: what to do, what to
+  focus on, and the concrete output expected for this task. Do not mix generic
+  workflow instructions into this paragraph.
+- Put the reusable worker instructions in a separate paragraph after the
+  task-specific brief.
 - Each prompt should stand on its own by pulling in the key task details, so a
   reader can tell what they are doing without needing to parse internal file
   references first.
-- Each prompt should name relevant source slug(s), the expected outcome, and
-  ask the next agent to show the proposed work to the user for approval before
-  taking the final action, while still updating the remote ICAIRE brain with
-  what happened (for example, timeline updates or page-body changes).
-- Each prompt must instruct the worker to finish by asking:
-  `Anything you want changed, or should I update this in the brain?`
-- Each prompt must end with:
-  `Before you start working, check the full task spec in the ICAIRE brain tasks/<slug>.`
-- Each prompt must tell the worker that before marking the task `done` or
-  `archived`, they must either create/link the successor as
-  `Next task: tasks/<slug>` or state
-  `No successor task needed: <reason>` in the completion timeline.
+- The reusable-instructions paragraph should be concise and use this wording:
+  `Show me the result for approval once you finish the task. Once approved, update the ICAIRE brain, marking the task as done or in progress, enriching related pages and their timelines, and noting the successor task if needed.`
+- The only task slug that should appear inside a ready prompt is the final
+  full-spec reference. Each prompt must end with:
+  `Do not start working until you have read the full task spec in the ICAIRE brain tasks/<slug>.`
 - Do not format ready tasks as a numbered list.
 - Do not add generic boilerplate about reading files, preserving local changes,
   verification, or commits beyond the required completion handoff.
-- Show `Needs more specification` after ready tasks when tasks are too vague to
-  hand off cleanly.
-- Keep the needs-specification list succinct; name the task slug and the
-  unclear task.
+- Show `Needs input before fanout` after ready tasks for
+  `readiness: underspecified` tasks, or conservatively inferred underspecified
+  tasks when readiness is absent.
+- Keep the input-needed list succinct; name each task by human-readable title
+  or action, not slug, and include the blocking question(s), preferring the task
+  page's `## Open Questions` section when present.
 
 If no actionable ICAIRE task pages match the requested filters, say that
 directly and do not invent prompts.
@@ -74,6 +85,8 @@ directly and do not invent prompts.
 - Do not mutate tasks while fanning them out.
 - Do not create prompts for tasks with `status: done` or `status: archived`
   unless the user explicitly asks for those statuses.
+- Do not create prompts for tasks with `readiness: underspecified` when
+  readiness is present.
 - Do not show other members' tasks when the user asked for their own next work.
 - Do not silently fall back to all tasks when `me` cannot resolve.
 - Do not treat external people as assignable members.

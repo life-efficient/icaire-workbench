@@ -16,6 +16,8 @@ state of their work.
 - Fetch tasks with `tasks/list` using `assignee: me`.
 - Check at least `open`, `waiting`, and `blocked`. Include `done` only when the
   user asks for completed/recently completed work or a full history.
+- When task records include `readiness`, use it to split open tasks into
+  `Ready` and `Needs input`.
 - Prefer slash tool names; use underscore aliases only if needed.
 - Output the status in chat. Do not write a file unless explicitly asked.
 
@@ -33,7 +35,8 @@ state of their work.
 5. For thin or unclear tasks, read linked `source_slugs` only when needed to
    explain the status accurately.
 6. Identify:
-   - ready tasks the user can act on now
+   - ready tasks the user can act on now, using `readiness: ready` when present
+   - tasks needing input, using `readiness: underspecified` when present
    - waiting tasks and what they appear to be waiting for
    - blocked tasks and the blocking condition
    - high-priority items
@@ -45,12 +48,18 @@ state of their work.
 - Include a concise summary count by status.
 - Then show sections in this order:
   - `Ready`
+  - `Needs input`
   - `Waiting`
   - `Blocked`
   - `Done` only when requested
-  - `Needs clarification` when applicable
-- For each task, include title, priority, task slug, and the next visible action
-  or blocking reason.
+  - `Needs clarification` only when readiness is absent and the task is too
+    unclear to classify.
+- For each task, include title or human-readable action, priority when useful,
+  and the next visible action or blocking reason.
+- Do not include task slugs unless the user explicitly asks for paths/slugs or
+  two tasks would otherwise be ambiguous.
+- For `Needs input`, include the blocking question(s), preferring the task
+  page's `## Open Questions` section when present.
 - Keep the report scannable; prefer concise bullets over long task bodies.
 - End with `Recommended focus` listing the top 1-3 tasks to handle next.
 

@@ -19,6 +19,8 @@ offers to fan out prompts if the user wants to start the work.
   explain that ICAIRE membership must be configured before task lookup works.
 - Fetch tasks with `tasks/list` using `assignee: me` and `status: open`; also
   check `blocked` and `waiting` when the user asks for the full picture.
+- When task records include `readiness`, use it to separate immediately
+  actionable tasks from tasks needing input.
 - Prefer slash tool names; use underscore aliases only if needed.
 - Output the snapshot in chat. Do not write a file unless explicitly asked.
 
@@ -29,25 +31,41 @@ offers to fan out prompts if the user wants to start the work.
 3. If there are few or no open tasks, also call `tasks/list` for `blocked` and
    `waiting` and report that separately.
 4. Use the returned title, priority, due date, assignees, source slugs, slug,
-   and body to identify the most useful next work.
+   readiness, and body to identify the most useful next work. Use slugs
+   internally for lookup and continuity, but do not normally show them in the
+   snapshot output.
 5. Prefer tasks that are high priority, unblocked, clearly scoped, and assigned
    to the authenticated member.
-6. Produce up to 8 bullets, ordered by priority, due date, and task order
+6. Treat `readiness` as authoritative when present:
+   - `readiness: ready` means the task can appear in the normal next-work list.
+   - `readiness: underspecified` means the task needs user input before fanout.
+   If `readiness` is absent because the remote server has not yet been updated,
+   use the task body and open questions to infer a conservative split.
+7. Produce up to 8 bullets, ordered by priority, due date, and task order
    returned by the server.
 
 ## Output Requirements
 
 - Start with `What's Next`.
-- Each bullet should include the task slug, priority when present, and a
-  one-sentence description of the concrete next action.
+- Show ready/actionable tasks first.
+- Each bullet should lead with a human-readable task title or action, not the
+  task slug. Include priority only when it helps ranking or urgency.
+- Do not include task slugs unless the user explicitly asks for paths/slugs or
+  two tasks would otherwise be ambiguous.
 - Do not format bullets as copyable prompt blocks.
 - Do not add generic boilerplate about reading files, preserving local changes,
   or committing code unless the task itself requires it.
 - Show `Blocked or waiting` only when applicable.
-- Show `Needs clarification` only when tasks are too vague, blocked, waiting,
-  unassigned, or too broad to treat as immediate next work.
-- Keep clarification bullets succinct; name the task slug and the missing
-  decision or context.
+- After the existing bullet output, append exactly:
+  `I also need your input on a few tasks:`
+- Under that line, show a numbered list of `readiness: underspecified` tasks,
+  or conservatively inferred underspecified tasks when readiness is absent. For
+  each task, include indented bullet questions.
+- Prefer questions from the task page's `## Open Questions` section. If that
+  section is absent or incomplete, add a small number of inferred blocking
+  questions on the spot.
+- Name underspecified tasks by human-readable title or action, not slug, unless
+  the user explicitly asks for paths/slugs.
 - End by asking whether the user wants handoff prompts generated for the ready
   tasks.
 
