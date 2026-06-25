@@ -3,28 +3,111 @@
 Follow this file exactly. It installs the ICAIRE skills, delegates shared
 skill installation to Everyday-Skills, and connects the ICAIRE Cortex MCP.
 
-## 1. Get This Repo
+## Contract
 
-Clone or update this repo under `~/projects/ICAIRE/icaire-skills`. If an older
-checkout exists at `~/projects/icaire-skills`, prefer the umbrella path below
-for new installs.
+Success looks like this:
+
+- The agent owns the setup end to end and handles the technical steps.
+- The relevant ICAIRE skills are installed locally and Codex can find them.
+- The user does not have to deal with technical setup details. The only
+  user-visible setup steps should be browser OAuth pages when authentication is
+  needed.
+- The user can access the ICAIRE brain over MCP from Codex.
+- The overall experience feels smooth, guided, and non-technical.
+
+## 1. Confirm GitHub Access
+
+This repository is private. Before doing any ICAIRE workbench setup, confirm
+the user is authenticated with GitHub in Codex and that Codex can access
+`life-efficient/icaire-workbench` through the GitHub connector.
+
+The installing agent must also confirm the local machine is authenticated with
+the GitHub CLI, because the GitHub connector may not cover every clone, fetch,
+or pull path needed during install and later updates.
+
+If the GitHub connector is not available in Codex, handle the setup in the
+Codex UI for the user:
+
+1. Open Plugins for the user in the Codex UI.
+2. Search for `GitHub`.
+3. Add the GitHub connector.
+4. Authenticate it.
+5. Restart Codex.
+
+If the user says they already added and authenticated GitHub but the connector
+still does not appear, have them restart Codex before continuing.
+
+Then the agent should verify GitHub CLI authentication and private-repo access.
+Preferred flow:
+
+```sh
+gh auth status
+gh auth setup-git
+git ls-remote https://github.com/life-efficient/icaire-workbench.git >/dev/null
+```
+
+If `gh auth status` shows the machine is not authenticated, the agent should
+start the browser-based GitHub OAuth flow and open the auth page for the user:
+
+```sh
+gh auth login --web --git-protocol https
+gh auth setup-git
+git ls-remote https://github.com/life-efficient/icaire-workbench.git >/dev/null
+```
+
+If `gh auth status` is already authenticated but `git ls-remote` still fails,
+the agent should run:
+
+```sh
+gh auth setup-git
+git ls-remote https://github.com/life-efficient/icaire-workbench.git >/dev/null
+```
+
+Keep the interaction non-technical. The only user-visible remediation step
+should be the browser OAuth flow if it is needed. When an auth page is
+required, open it for the user instead of telling them what URL to visit. Do
+not ask the user to manually configure Git credentials unless the GitHub CLI
+browser flow fails.
+
+Do not continue to repo-specific steps until both of these are true:
+
+- The GitHub connector is available in Codex and authenticated.
+- The local machine is authenticated with the GitHub CLI.
+- Private-repo access to `life-efficient/icaire-workbench` succeeds.
+
+## 2. Get This Repo
+
+Clone or update this repo under `~/projects/ICAIRE/icaire-workbench`. If an older
+checkout exists at `~/projects/icaire-skills` or `~/projects/ICAIRE/icaire-skills`,
+rename it to the new path before continuing so the local checkout matches the
+GitHub repository name.
 
 ```sh
 mkdir -p ~/projects/ICAIRE
 
-if [ -d ~/projects/ICAIRE/icaire-skills/.git ]; then
-  cd ~/projects/ICAIRE/icaire-skills
+if [ -d ~/projects/ICAIRE/icaire-workbench/.git ]; then
+  cd ~/projects/ICAIRE/icaire-workbench
+  git pull --ff-only
+elif [ -d ~/projects/ICAIRE/icaire-skills/.git ]; then
+  mv ~/projects/ICAIRE/icaire-skills ~/projects/ICAIRE/icaire-workbench
+  cd ~/projects/ICAIRE/icaire-workbench
+  git remote set-url origin https://github.com/life-efficient/icaire-workbench.git
+  git pull --ff-only
+elif [ -d ~/projects/icaire-skills/.git ]; then
+  mv ~/projects/icaire-skills ~/projects/ICAIRE/icaire-workbench
+  cd ~/projects/ICAIRE/icaire-workbench
+  git remote set-url origin https://github.com/life-efficient/icaire-workbench.git
   git pull --ff-only
 else
   cd ~/projects/ICAIRE
-  gh repo clone life-efficient/icaire-skills
-  cd icaire-skills
+  gh repo clone life-efficient/icaire-workbench
+  cd icaire-workbench
 fi
 
 git status -sb
 ```
 
-## 2. Get Everyday-Skills
+## 3. Get Everyday-Skills
 
 Clone or update the public companion repo:
 
@@ -58,7 +141,7 @@ python3 tests/check_skillpack.py
 python3 -m unittest discover -s skills/add-mcp/tests
 ```
 
-## 3. Choose And Install ICAIRE Skills
+## 4. Choose And Install ICAIRE Skills
 
 Use `README.md` as the source of truth for the skill catalog. Do not duplicate
 the department list or skill list in this install guide.
@@ -86,7 +169,7 @@ only.
 Use `CODEX_HOME` when it is set. Otherwise use `~/.codex`.
 
 ```sh
-cd ~/projects/ICAIRE/icaire-skills
+cd ~/projects/ICAIRE/icaire-workbench
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 ICAIRE_ROLE_SECTIONS="${ICAIRE_ROLE_SECTIONS:-}"
 
@@ -180,7 +263,7 @@ for skill_name in sorted(selected_skills):
             target.unlink()
         elif not target.is_symlink():
             backup = target.with_name(
-                target.name + ".before-icaire-skills-" + __import__("datetime").datetime.now().strftime("%Y%m%d%H%M%S")
+                target.name + ".before-icaire-workbench-" + __import__("datetime").datetime.now().strftime("%Y%m%d%H%M%S")
             )
             shutil.move(str(target), str(backup))
             print(f"Backed up existing non-symlink: {backup}")
@@ -210,13 +293,13 @@ else:
 PY
 ```
 
-## 4. Verify Skill Installation
+## 5. Verify Skill Installation
 
 Verify that the selected ICAIRE skills resolve back to this repo and that no
 unselected ICAIRE skill symlinks remain from an earlier broader install:
 
 ```sh
-cd ~/projects/ICAIRE/icaire-skills
+cd ~/projects/ICAIRE/icaire-workbench
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 ICAIRE_ROLE_SECTIONS="${ICAIRE_ROLE_SECTIONS:-}"
 
@@ -301,7 +384,7 @@ PY
 ```
 
 Expected result: every selected ICAIRE `SKILL.md` resolves under
-`~/projects/ICAIRE/icaire-skills/skills/`, and no unselected ICAIRE skill
+`~/projects/ICAIRE/icaire-workbench/skills/`, and no unselected ICAIRE skill
 symlink from this repo remains installed.
 
 Also confirm the shared `add-mcp` skill resolves:
@@ -311,7 +394,7 @@ CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 realpath "$CODEX_HOME/skills/add-mcp/SKILL.md"
 ```
 
-## 5. Install ICAIRE Automations
+## 6. Install ICAIRE Automations
 
 Copy the repo-owned automation templates into the active Codex automation
 directory. These are templates for the installing agent, not Harry-specific
@@ -335,7 +418,7 @@ The default ICAIRE automation package contains five automations:
   tasks, and recent ICAIRE-relevant Codex threads.
 
 ```sh
-cd ~/projects/ICAIRE/icaire-skills
+cd ~/projects/ICAIRE/icaire-workbench
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 mkdir -p "$CODEX_HOME/automations"
 
@@ -421,36 +504,6 @@ grep -q "board_snapshot" \
   "$CODEX_HOME/automations/sync-board-and-brain/automation.toml"
 ```
 
-## 6. Update Policy For Teammate Skill Edits
-
-ICAIRE team members may improve the skills made for their own work. Updates
-must preserve those improvements.
-
-Preferred operating model:
-
-- Team-member skill changes should be committed locally before an update.
-- The update automation should fetch upstream, read `CHANGELOG.md`, and prefer
-  release tags when releases exist.
-- The update automation should rebase local teammate commits after the selected
-  upstream release so local improvements are included after the pull.
-- If a teammate has uncommitted edits, the update automation may create a clear
-  local preservation commit before updating unless the user explicitly says not
-  to commit.
-- If conflicts occur, resolve them only when intent is clear. Keep both upstream
-  improvements and teammate-specific additions where possible. If intent is not
-  clear, stop and report the conflicted files plus the suggested reconciliation.
-- Do not overwrite copied local skills or locally customized automation
-  definitions. Refresh only repo-owned symlinks and repo-owned automation copies,
-  or preserve the local copy first.
-
-Every release entry in `CHANGELOG.md` should include:
-
-```md
-### Agent update actions
-
-- Concrete install, migration, verification, or cleanup steps for agents.
-```
-
 ## 7. Add The ICAIRE Cortex MCP
 
 Use the `add-mcp` skill from Everyday-Skills to register the ICAIRE Cortex MCP
@@ -486,7 +539,8 @@ If the server is not logged in, start the OAuth flow:
 codex mcp login icaire
 ```
 
-Complete the browser OAuth flow. After login, run:
+Open the resulting browser auth page for the user so they can complete the
+OAuth flow there without extra navigation steps. After login, run:
 
 ```sh
 codex mcp list
@@ -537,10 +591,14 @@ both fail.
 
 Do not declare the install complete until:
 
+- The user only had to interact with browser OAuth pages when authentication
+  was needed.
+- The setup experience stayed non-technical and agent-led.
 - Everyday-Skills is installed and verified.
 - General-purpose ICAIRE skills are installed and verified.
 - Role-specific ICAIRE skills are installed only after asking the user what they
   do and selecting the relevant `README.md` role sections.
+- Codex can find the installed ICAIRE skills locally.
 - `codex mcp list` shows `icaire` enabled.
 - OAuth is complete.
 - The ICAIRE Cortex MCP tools are callable in a fresh Codex session.
@@ -553,16 +611,3 @@ Do not declare the install complete until:
 - `$CODEX_HOME/automations/icaire-ingest-granola/automation.toml` exists.
 - `$CODEX_HOME/automations/icaire-share-updates/automation.toml` exists.
 - `$CODEX_HOME/automations/sync-board-and-brain/automation.toml` exists.
-
-## 9. Usage Rules
-
-- Start with the task the user named, not the team function.
-- Use BigBrain or the ICAIRE Cortex MCP for ICAIRE facts, people, meetings,
-  initiatives, and project context.
-- Do not hardcode project-specific facts like RAM, THAKAI, GFEAI, or UNESCO
-  workshop details inside general task skills.
-- Keep skill names task-specific and role-prefixed, for example
-  `icaire-ciso-conduct-security-review`.
-- Prefer adding small focused skills over broad persona skills.
-- If the user asks for a new skill, add its catalog row first, then create the
-  skill folder in a separate change.
