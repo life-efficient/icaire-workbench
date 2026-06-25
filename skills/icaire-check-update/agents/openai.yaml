@@ -1,4 +1,4 @@
 interface:
   display_name: "ICAIRE: Check Update"
-  short_description: "Update local ICAIRE skills safely"
-  default_prompt: "Use $icaire-check-update to check whether the ICAIRE skills repo has an update, apply it safely, refresh local skills and automations, and verify the install."
+  short_description: "Update the local ICAIRE workbench safely"
+  default_prompt: "Use $icaire-check-update to check whether the ICAIRE workbench repo has an update, apply it safely, refresh local skills and automations, and verify the install."

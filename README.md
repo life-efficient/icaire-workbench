@@ -1,9 +1,9 @@
-# ICAIRE Skills
+# ICAIRE Workbench
 
 Copy this into a new agent thread before asking it to install or use this repo:
 
 ```text
-Install the ICAIRE skills by following https://github.com/life-efficient/icaire-skills/blob/main/INSTALL_FOR_AGENTS.md.
+Install the ICAIRE workbench by following https://github.com/life-efficient/icaire-workbench/blob/main/INSTALL_FOR_AGENTS.md.
 ```
 
 This repo contains task-specific Codex skills for ICAIRE team workflows.
@@ -33,8 +33,8 @@ These are cross-team skills every ICAIRE team member should have available.
 | `icaire-plan-standup` | Prepare a standup run-through from the member's recent completed work, active tasks, blockers, and follow-up context. | Achievements from the last 24 hours, possible mentions, blockers, today's focus, suggested script. |
 | `sync-board-and-brain` | Reconcile ICAIRE Board with the remote brain from Board state, brain tasks, and recent ICAIRE-relevant Codex threads. | Proposed Board writes, proposed brain writes, conflicts, skipped items, verification report. |
 | `icaire-dashboard` | Open the remote ICAIRE dashboard in the user's browser. | Browser tab at the auth-gated ICAIRE dashboard, dashboard URL fallback. |
-| `icaire-skill-catalog` | Show the ICAIRE skills catalog and install additional role-specific skills from this repo later. | Catalog by function, role-specific recommendations, installed skill symlinks, verification report. |
-| `icaire-check-update` | Check for ICAIRE skills repo updates, apply safe release/upstream changes, and refresh local skills and automations. | Update result, refreshed skills, refreshed automations, validation report. |
+| `icaire-skill-catalog` | Show the ICAIRE workbench catalog and install additional role-specific skills from this repo later. | Catalog by function, role-specific recommendations, installed skill symlinks, verification report. |
+| `icaire-check-update` | Check for ICAIRE workbench repo updates, apply safe release/upstream changes, and refresh local skills and automations. | Update result, refreshed skills, refreshed automations, validation report. |
 | `icaire-contribute` | Update an existing ICAIRE skill or add a new skill through a validated pull request. | Branch, skill files, README catalog update, validation report, pull request. |
 
 #### Reporting

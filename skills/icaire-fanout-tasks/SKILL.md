@@ -38,10 +38,20 @@ pasted into fresh agent threads.
 ## Output Requirements
 
 - Start with `Ready tasks`.
-- Each ready task must be one concise fenced text prompt block that names the
-  ICAIRE task slug and describes only the task to do.
+- Each ready task must be one concise fenced text prompt block that leads with
+  the actual task content, using plain language drawn from the task page rather
+  than a slug-heavy reference style.
+- Each prompt should stand on its own by pulling in the key task details, so a
+  reader can tell what they are doing without needing to parse internal file
+  references first.
 - Each prompt should name relevant source slug(s), the expected outcome, and
-  ask the next agent to update the remote ICAIRE brain when done.
+  ask the next agent to show the proposed work to the user for approval before
+  taking the final action, while still updating the remote ICAIRE brain with
+  what happened (for example, timeline updates or page-body changes).
+- Each prompt must instruct the worker to finish by asking:
+  `Anything you want changed, or should I update this in the brain?`
+- Each prompt must end with:
+  `Before you start working, check the full task spec in the ICAIRE brain tasks/<slug>.`
 - Each prompt must tell the worker that before marking the task `done` or
   `archived`, they must either create/link the successor as
   `Next task: tasks/<slug>` or state

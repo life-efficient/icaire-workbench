@@ -1,11 +1,11 @@
 ---
 name: icaire-check-update
-description: Check whether the ICAIRE skills repo has an upstream or release update, pull it in safely, apply required local install changes, and verify the active skills and automations. Use when the user asks to update ICAIRE skills, check for ICAIRE skills updates, keep ICAIRE skills current, or run the packaged update automation.
+description: Check whether the ICAIRE workbench repo has an upstream or release update, pull it in safely, apply required local install changes, and verify the active skills and automations. Use when the user asks to update ICAIRE skills, check for ICAIRE workbench updates, keep ICAIRE skills current, or run the packaged update automation.
 ---
 
 # ICAIRE Check Update
 
-Use this skill to keep the local `icaire-skills` checkout and active Codex
+Use this skill to keep the local `icaire-workbench` checkout and active Codex
 install current without clobbering teammate edits. The job is not complete when
 updates are merely found or listed; apply safe updates, refresh repo-owned local
 skills and automations, and verify the result.
@@ -36,10 +36,13 @@ This skill guarantees:
 
 ## Workflow
 
-1. Resolve the ICAIRE skills repo:
-   - use the current working directory if it is the `icaire-skills` repo
-   - otherwise use `~/projects/ICAIRE/icaire-skills` when it exists
-   - otherwise use `~/projects/icaire-skills` when present
+1. Resolve the ICAIRE workbench repo:
+   - use the current working directory if it is the `icaire-workbench` repo
+   - otherwise use `~/projects/ICAIRE/icaire-workbench` when it exists
+   - otherwise use `~/projects/ICAIRE/icaire-skills` when present and rename it
+     to `~/projects/ICAIRE/icaire-workbench`
+   - otherwise use `~/projects/icaire-skills` when present and rename it to
+     `~/projects/ICAIRE/icaire-workbench`
    - otherwise ask the user for the repo path
 2. Record the starting state:
    - `git status --short --branch`
