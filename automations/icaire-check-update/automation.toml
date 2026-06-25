@@ -2,7 +2,7 @@ version = 1
 id = "icaire-check-update"
 kind = "cron"
 name = "ICAIRE Check Update"
-prompt = "Use the `icaire-check-update` skill contract to check whether the ICAIRE skills repo has an upstream or release update, apply it safely, refresh local ICAIRE skills and automations, and verify the active install. Do not duplicate the update workflow here; follow `$icaire-check-update` as the source of truth. Report update source, previous HEAD, final HEAD, release/tag applied or upstream status, changelog actions applied, teammate edits preserved/replayed, conflicts resolved or blocked, refreshed skills, refreshed automations, and verification results."
+prompt = "Use the `icaire-check-update` skill contract to check whether the ICAIRE workbench repo has an upstream or release update, apply it safely, refresh local ICAIRE skills and automations, and verify the active install. Do not duplicate the update workflow here; follow `$icaire-check-update` as the source of truth. Report update source, previous HEAD, final HEAD, release/tag applied or upstream status, changelog actions applied, teammate edits preserved/replayed, conflicts resolved or blocked, refreshed skills, refreshed automations, and verification results."
 status = "ACTIVE"
 rrule = "FREQ=DAILY;BYHOUR=8;BYMINUTE=50;BYSECOND=0"
 model = "gpt-5.5"

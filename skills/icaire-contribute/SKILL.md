@@ -1,6 +1,6 @@
 ---
 name: icaire-contribute
-description: Help contributors update an existing ICAIRE skill or add a new ICAIRE skill to the icaire-skills repo by preparing a validated branch and pull request. Use when the user wants to contribute to ICAIRE skills, change a skill, create a new skill, update the README catalog, or open a PR for skill repo changes.
+description: Help contributors update an existing ICAIRE skill or add a new ICAIRE skill to the icaire-workbench repo by preparing a validated branch and pull request. Use when the user wants to contribute to ICAIRE skills, change a skill, create a new skill, update the README catalog, or open a PR for skill repo changes.
 ---
 
 # ICAIRE Contribute
@@ -10,8 +10,8 @@ the repo's skill contract.
 
 ## Contract
 
-- Work in the `icaire-skills` repository, preferably
-  `~/projects/ICAIRE/icaire-skills` when it exists.
+- Work in the `icaire-workbench` repository, preferably
+  `~/projects/ICAIRE/icaire-workbench` when it exists.
 - Never push directly to `main`. Use a short branch named
   `contribute/<change-slug>`.
 - Preserve unrelated local changes. If the worktree is dirty, inspect the
@@ -30,8 +30,11 @@ the repo's skill contract.
 ## Workflow
 
 1. Locate and inspect the repo:
-   - Prefer `~/projects/ICAIRE/icaire-skills`.
-   - Otherwise use `~/projects/icaire-skills` when present.
+   - Prefer `~/projects/ICAIRE/icaire-workbench`.
+   - Otherwise use `~/projects/ICAIRE/icaire-skills` when present and rename it
+     to `~/projects/ICAIRE/icaire-workbench`.
+   - Otherwise use `~/projects/icaire-skills` when present and rename it to
+     `~/projects/ICAIRE/icaire-workbench`.
    - Run `git status --short` and identify any unrelated changes.
 2. Sync a contribution base:
    - Confirm the active branch.

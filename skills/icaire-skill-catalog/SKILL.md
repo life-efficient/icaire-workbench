@@ -1,6 +1,6 @@
 ---
 name: icaire-skill-catalog
-description: Show the ICAIRE skills catalog from README.md and install additional role-specific skills from this repo. Use when the user asks what ICAIRE skills exist, wants to see the skills catalog, wants to add more ICAIRE skills later, or wants role-specific skill recommendations.
+description: Show the ICAIRE workbench catalog from README.md and install additional role-specific skills from this repo. Use when the user asks what ICAIRE skills exist, wants to see the skills catalog, wants to add more ICAIRE skills later, or wants role-specific skill recommendations.
 ---
 
 # ICAIRE Skill Catalog
@@ -10,7 +10,7 @@ the initial general-purpose install.
 
 ## Contract
 
-- Treat `README.md` in the ICAIRE skills repo as the source of truth for the
+- Treat `README.md` in the ICAIRE workbench repo as the source of truth for the
   catalog.
 - Do not maintain a separate hardcoded list of departments or skills in this
   skill.
@@ -22,9 +22,12 @@ the initial general-purpose install.
 
 ## Workflow
 
-1. Locate the ICAIRE skills repo:
-   - Prefer `~/projects/ICAIRE/icaire-skills` when it exists.
-   - Otherwise prefer `~/projects/icaire-skills`.
+1. Locate the ICAIRE workbench repo:
+   - Prefer `~/projects/ICAIRE/icaire-workbench` when it exists.
+   - Otherwise use `~/projects/ICAIRE/icaire-skills` when present and rename it
+     to `~/projects/ICAIRE/icaire-workbench`.
+   - Otherwise use `~/projects/icaire-skills` when present and rename it to
+     `~/projects/ICAIRE/icaire-workbench`.
    - If neither exists, ask the user for the repo path or tell them to run
      `INSTALL_FOR_AGENTS.md` first.
 2. Read the repo `README.md`.
@@ -44,7 +47,7 @@ the initial general-purpose install.
    - skill names that will be added
 7. After explicit confirmation, symlink the selected skill directories into
    `$CODEX_HOME/skills`.
-8. Verify every selected installed `SKILL.md` resolves under the ICAIRE skills
+8. Verify every selected installed `SKILL.md` resolves under the ICAIRE workbench
    repo.
 
 ## Install Command
@@ -52,7 +55,7 @@ the initial general-purpose install.
 Use this pattern after the user confirms the role-specific sections to install:
 
 ```sh
-cd ~/projects/ICAIRE/icaire-skills
+cd ~/projects/ICAIRE/icaire-workbench
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 ICAIRE_ROLE_SECTIONS="Comms / Content,Research / Policy"
 

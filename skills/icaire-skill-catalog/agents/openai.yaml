@@ -1,4 +1,4 @@
 interface:
   display_name: "ICAIRE: Skill Catalog"
-  short_description: "Show and install ICAIRE skills from the catalog"
-  default_prompt: "Use $icaire-skill-catalog to show the ICAIRE skills catalog and help me install any additional role-specific skills I need."
+  short_description: "Show and install ICAIRE workbench skills from the catalog"
+  default_prompt: "Use $icaire-skill-catalog to show the ICAIRE workbench catalog and help me install any additional role-specific skills I need."
