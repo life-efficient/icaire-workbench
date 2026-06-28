@@ -400,22 +400,26 @@ Copy the repo-owned automation templates into the active Codex automation
 directory. These are templates for the installing agent, not Harry-specific
 local automations.
 
-The default ICAIRE automation package contains five automations:
+The default ICAIRE automation package contains five morning automations. They
+run in dependency order so recent ICAIRE chat context reaches the brain before
+later jobs read from it:
 
-- `icaire-check-update`: runs the `$icaire-check-update` skill contract on a
-  schedule to check for upstream or release updates, preserve teammate skill
-  customizations, apply changelog agent instructions, refresh installed ICAIRE
-  skills and automations, and verify the repo.
-- `icaire-prepare-standup`: prepares the member's progress, blockers, and next
-  steps from recent chats and the ICAIRE brain.
-- `icaire-ingest-granola`: uses the member's Granola MCP connection to ingest
-  recent ICAIRE meeting transcripts, checking the brain for duplicate uploads
-  before writing.
-- `icaire-share-updates`: uses `icaire-provide-update` to publish recent
-  ICAIRE-relevant updates from the member's chats into the brain.
-- `sync-board-and-brain`: uses the matching skill to review and reconcile
+- `icaire-share-updates`: runs at 08:00 and uses `icaire-provide-update` to
+  publish recent ICAIRE-relevant updates from the member's chats into the
+  brain.
+- `icaire-ingest-granola`: runs at 08:10 and uses the member's Granola MCP
+  connection to ingest recent ICAIRE meeting transcripts, checking the brain for
+  duplicate uploads before writing.
+- `sync-board-and-brain`: runs at 08:20 and uses the matching skill to review
+  and reconcile
   ICAIRE Board initiatives/tasks with the remote brain from Board state, brain
   tasks, and recent ICAIRE-relevant Codex threads.
+- `icaire-prepare-standup`: runs at 08:30 and prepares the member's progress,
+  blockers, and next steps from recent chats and the ICAIRE brain.
+- `icaire-check-update`: runs at 08:50 and uses the `$icaire-check-update`
+  skill contract to check for upstream or release updates, preserve teammate
+  skill customizations, apply changelog agent instructions, refresh installed
+  ICAIRE skills and automations, and verify the repo.
 
 ```sh
 cd ~/projects/ICAIRE/icaire-workbench
@@ -437,11 +441,11 @@ Verify the five default automation files exist:
 ```sh
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 for automation_id in \
-  icaire-check-update \
-  icaire-prepare-standup \
-  icaire-ingest-granola \
   icaire-share-updates \
-  sync-board-and-brain
+  icaire-ingest-granola \
+  sync-board-and-brain \
+  icaire-prepare-standup \
+  icaire-check-update
 do
   test -f "$CODEX_HOME/automations/$automation_id/automation.toml"
 done
@@ -634,8 +638,8 @@ Do not declare the install complete until:
   tool list after targeted discovery.
 - The Granola MCP connector is available, or the installer clearly reports that
   `icaire-ingest-granola` is installed but not ready.
-- `$CODEX_HOME/automations/icaire-check-update/automation.toml` exists.
-- `$CODEX_HOME/automations/icaire-prepare-standup/automation.toml` exists.
-- `$CODEX_HOME/automations/icaire-ingest-granola/automation.toml` exists.
 - `$CODEX_HOME/automations/icaire-share-updates/automation.toml` exists.
+- `$CODEX_HOME/automations/icaire-ingest-granola/automation.toml` exists.
 - `$CODEX_HOME/automations/sync-board-and-brain/automation.toml` exists.
+- `$CODEX_HOME/automations/icaire-prepare-standup/automation.toml` exists.
+- `$CODEX_HOME/automations/icaire-check-update/automation.toml` exists.

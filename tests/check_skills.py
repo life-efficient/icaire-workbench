@@ -12,6 +12,13 @@ DEFAULT_AUTOMATIONS = {
     "icaire-share-updates",
     "sync-board-and-brain",
 }
+AUTOMATION_RRULES = {
+    "icaire-share-updates": "FREQ=DAILY;BYHOUR=8;BYMINUTE=0;BYSECOND=0",
+    "icaire-ingest-granola": "FREQ=DAILY;BYHOUR=8;BYMINUTE=10;BYSECOND=0",
+    "sync-board-and-brain": "FREQ=DAILY;BYHOUR=8;BYMINUTE=20;BYSECOND=0",
+    "icaire-prepare-standup": "FREQ=DAILY;BYHOUR=8;BYMINUTE=30;BYSECOND=0",
+    "icaire-check-update": "FREQ=DAILY;BYHOUR=8;BYMINUTE=50;BYSECOND=0",
+}
 
 
 def parse_frontmatter(path: Path) -> tuple[list[str], dict[str, str]]:
@@ -90,6 +97,11 @@ def main() -> int:
             errors.append(f"{automation_file.relative_to(ROOT)}: must run daily")
         if "BYHOUR=8" not in text:
             errors.append(f"{automation_file.relative_to(ROOT)}: must run in the morning")
+        expected_rrule = AUTOMATION_RRULES.get(automation_id)
+        if expected_rrule and f'rrule = "{expected_rrule}"' not in text:
+            errors.append(
+                f"{automation_file.relative_to(ROOT)}: expected rrule {expected_rrule}"
+            )
 
     if errors:
         print("\n".join(errors))

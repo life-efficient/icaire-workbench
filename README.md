@@ -107,15 +107,15 @@ skills/
   icaire-ciso-conduct-security-review/
     SKILL.md
 automations/
-  icaire-check-update/
-    automation.toml
-  icaire-prepare-standup/
+  icaire-share-updates/
     automation.toml
   icaire-ingest-granola/
     automation.toml
-  icaire-share-updates/
-    automation.toml
   sync-board-and-brain/
+    automation.toml
+  icaire-prepare-standup/
+    automation.toml
+  icaire-check-update/
     automation.toml
 ```
 
