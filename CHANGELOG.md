@@ -7,6 +7,8 @@ agents must read and apply those actions after pulling the release.
 
 ## Unreleased
 
+## v0.1.6 - 2026-06-29
+
 ### Changed
 
 - `icaire-whats-next` now formats the ready task snapshot as a numbered list
@@ -16,6 +18,10 @@ agents must read and apply those actions after pulling the release.
 
 - Refresh installed ICAIRE skill symlinks after pulling this release,
   especially `icaire-whats-next`.
+
+### Verification
+
+- `python3 tests/check_skills.py`
 
 ## v0.1.5 - 2026-06-28
 
