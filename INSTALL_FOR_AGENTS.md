@@ -141,25 +141,25 @@ python3 tests/check_skillpack.py
 python3 -m unittest discover -s skills/add-mcp/tests
 ```
 
-## 4. Choose And Install ICAIRE Skills
+## 4. Install General ICAIRE Skills
 
 Use `README.md` as the source of truth for the skill catalog. Do not duplicate
 the department list or skill list in this install guide.
 
-Install ICAIRE skills in two passes:
+Install ICAIRE skills in two passes, but do the role-specific pass later after
+MCP verification and team onboarding:
 
 1. Read the `README.md` Skill Catalog.
 2. First run the installer with `ICAIRE_ROLE_SECTIONS` empty. This installs
-   every skill listed under `General Purpose Skills`.
-3. Then ask the user what they do at ICAIRE, what workflows they expect Codex to
-   help with, and whether they cover more than one function.
-4. Match the answer to the relevant subsection headings under
-   `Role Specific Skills` in `README.md`.
-5. If the role match is ambiguous, show the user the role-specific subsection
-   headings from `README.md` and ask which ones to install.
-6. Run the installer again with `ICAIRE_ROLE_SECTIONS` set to the selected
-   README subsection headings. This keeps the general-purpose skills installed
-   and adds only the selected role-specific skills.
+   every skill listed under `General Purpose Skills`, including
+   `icaire-team-onboarding`.
+3. Do not ask a separate sector or role-specific skill question yet. The
+   onboarding skill will collect role, reporting, background, and first-task
+   context after MCP verification.
+4. After onboarding, return to this same installer with `ICAIRE_ROLE_SECTIONS`
+   set to the selected README subsection headings. This keeps the
+   general-purpose skills installed and adds only the selected role-specific
+   skills.
 
 Set `ICAIRE_ROLE_SECTIONS` to a comma-separated list of exact role-specific
 subsection headings chosen from the README for the second pass. Leave it empty
@@ -564,6 +564,8 @@ The full contribution surface expected from ICAIRE Cortex is:
 - `me`
 - `members/list` or `members_list`
 - `tasks/list` or `tasks_list`
+- `tasks/create` or `tasks_create`
+- `tasks/update` or `tasks_update`
 - `search`
 - `query`
 - `list`
@@ -585,9 +587,32 @@ a member record before relying on `icaire-whats-next`.
 
 If `codex mcp list` shows `icaire` enabled but a fresh session only exposes a
 subset of the tools above, run targeted tool discovery for names such as
-`mcp__icaire read query create_page update_page me`. Do not report the remote
-brain as missing those tools until targeted discovery and a harmless live call
-both fail.
+`mcp__icaire read query create_page update_page me tasks/create`. Do not report
+the remote brain as missing those tools until targeted discovery and a harmless
+live call both fail.
+
+## 9. Run Team Onboarding And Install Role-Specific Skills
+
+After ICAIRE Cortex MCP verification succeeds, use the `icaire-team-onboarding`
+skill for the newly configured team member. Do this before selecting
+role-specific skills so the install flow does not ask duplicate sector or role
+questions.
+
+Use this prompt in the same agent thread:
+
+```text
+Use $icaire-team-onboarding to onboard me now that ICAIRE workbench installation and ICAIRE Cortex MCP verification are complete.
+```
+
+The onboarding skill must start with `me`; do not continue if the authenticated
+member cannot be resolved. When onboarding completes, use the member's role,
+reporting line, background, workstreams, and first-task answers to choose the
+best matching role-specific subsection headings from `README.md`.
+
+If the role match is ambiguous, show the user the exact role-specific subsection
+headings from `README.md` and ask which ones to install. Then run the installer
+from section 4 again with `ICAIRE_ROLE_SECTIONS` set to the selected exact
+headings, and rerun the verification from section 5.
 
 Do not declare the install complete until:
 
@@ -596,14 +621,17 @@ Do not declare the install complete until:
 - The setup experience stayed non-technical and agent-led.
 - Everyday-Skills is installed and verified.
 - General-purpose ICAIRE skills are installed and verified.
-- Role-specific ICAIRE skills are installed only after asking the user what they
-  do and selecting the relevant `README.md` role sections.
+- `icaire-team-onboarding` has run after ICAIRE Cortex MCP verification for the
+  authenticated active member.
+- Role-specific ICAIRE skills are installed only after onboarding, using the
+  member's answers to select the relevant `README.md` role sections.
 - Codex can find the installed ICAIRE skills locally.
 - `codex mcp list` shows `icaire` enabled.
 - OAuth is complete.
 - The ICAIRE Cortex MCP tools are callable in a fresh Codex session.
-- `me`, `read`, `query`, `list`, `search`, `filing_rules`, and `tasks/list`
-  are available in the ICAIRE Cortex MCP tool list after targeted discovery.
+- `me`, `read`, `query`, `list`, `search`, `filing_rules`, `tasks/list`,
+  `tasks/create`, and `tasks/update` are available in the ICAIRE Cortex MCP
+  tool list after targeted discovery.
 - The Granola MCP connector is available, or the installer clearly reports that
   `icaire-ingest-granola` is installed but not ready.
 - `$CODEX_HOME/automations/icaire-check-update/automation.toml` exists.

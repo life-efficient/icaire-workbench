@@ -27,6 +27,7 @@ These are cross-team skills every ICAIRE team member should have available.
 | Skill | What it will do | Typical outputs |
 | --- | --- | --- |
 | `icaire-roadmap-tasks` | Turn remote brain progress, responsibilities, blockers, and questions into assignable task pages. | Created tasks, suggested but uncreated tasks, existing-task review, verification report. |
+| `icaire-team-onboarding` | Onboard an ICAIRE teammate after setup, update their profile, and capture first tasks. | Profile update, ready or underspecified task pages, setup blockers, verification read-back. |
 | `icaire-whats-next` | Fetch the authenticated member's ICAIRE tasks and summarize the next work as a quick bullet list. | What's next bullets, blocked/waiting tasks, clarification list. |
 | `icaire-fanout-tasks` | Turn ICAIRE task pages into copyable prompts for fresh agent threads. | Ready prompt blocks, needs-specification list. |
 | `icaire-status` | Fetch the authenticated member's ICAIRE tasks and summarize status across open, waiting, blocked, and completed work when requested. | Task counts, ready tasks, blocked items, waiting items, recommended focus. |
