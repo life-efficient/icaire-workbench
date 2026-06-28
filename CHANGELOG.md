@@ -7,6 +7,8 @@ agents must read and apply those actions after pulling the release.
 
 ## Unreleased
 
+## v0.1.3 - 2026-06-28
+
 ### Changed
 
 - Renamed the general-purpose report and deck skills to `icaire-reportify` and
