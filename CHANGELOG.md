@@ -20,6 +20,9 @@ agents must read and apply those actions after pulling the release.
 - Changed the install flow so role-specific skill selection happens after MCP
   verification and `icaire-team-onboarding`, using onboarding answers instead of
   an early duplicate sector/role prompt.
+- Reordered packaged morning automations so `icaire-share-updates` writes recent
+  ICAIRE context to the brain before Granola ingestion, Board/brain sync, and
+  standup preparation run.
 
 ### Agent update actions
 
@@ -30,6 +33,9 @@ agents must read and apply those actions after pulling the release.
 - Install or refresh the `sync-board-and-brain` skill and automation.
 - Confirm the ICAIRE Board MCP deployment exposes `board_snapshot` before using
   the sync workflow for reliable Board/brain reconciliation.
+- Refresh packaged ICAIRE automations so the morning dependency order is
+  `icaire-share-updates`, `icaire-ingest-granola`, `sync-board-and-brain`,
+  `icaire-prepare-standup`, then `icaire-check-update`.
 
 ## v0.1.1 - 2026-06-24
 
