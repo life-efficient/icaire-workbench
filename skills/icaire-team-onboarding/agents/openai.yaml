@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE: Team Onboarding"
+  short_description: "Onboard an ICAIRE teammate and capture their first tasks"
+  default_prompt: "Use $icaire-team-onboarding after ICAIRE workbench installation and MCP verification to onboard the authenticated ICAIRE member, update their profile, and capture any first tasks they know they need to work on."

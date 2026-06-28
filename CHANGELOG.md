@@ -9,12 +9,24 @@ agents must read and apply those actions after pulling the release.
 
 ### Added
 
+- Added `icaire-team-onboarding` as a general-purpose ICAIRE skill for
+  post-install teammate onboarding, profile updates, and first-task capture.
 - Added `sync-board-and-brain` as a general-purpose ICAIRE skill and automation
   for review-first reconciliation between ICAIRE Board, the remote ICAIRE brain,
   and recent ICAIRE-relevant Codex threads.
 
+### Changed
+
+- Changed the install flow so role-specific skill selection happens after MCP
+  verification and `icaire-team-onboarding`, using onboarding answers instead of
+  an early duplicate sector/role prompt.
+
 ### Agent update actions
 
+- Refresh installed ICAIRE skill symlinks so `icaire-team-onboarding` becomes
+  available.
+- During new installs, run `icaire-team-onboarding` after ICAIRE Cortex MCP
+  verification and before selecting role-specific skills.
 - Install or refresh the `sync-board-and-brain` skill and automation.
 - Confirm the ICAIRE Board MCP deployment exposes `board_snapshot` before using
   the sync workflow for reliable Board/brain reconciliation.
