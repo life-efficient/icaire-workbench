@@ -18,8 +18,9 @@ create or initialize a new brain.
   a profile or tasks.
 - Read `filing_rules` before writing.
 - Use `member.person_slug` from `me` as the profile page to update.
-- Prefer slash tool names such as `tasks/create`; use underscore aliases only
-  if needed.
+- Use ICAIRE MCP `read`, `create_page`, or `update_page` for the member profile
+  page. Use `tasks/create` for task pages. Prefer slash tool names; use
+  underscore aliases only if needed.
 - Ask one onboarding question at a time and wait for each answer.
 - Do not mention "ICAIRE brain" in the onboarding questions.
 - Do not invent facts. Preserve uncertainty as notes, open questions, or
@@ -31,8 +32,9 @@ create or initialize a new brain.
 
 1. Call `me` and confirm `member.person_slug` exists.
 2. Call `filing_rules`.
-3. Read the member's `people/*` page when it exists. If it does not exist,
-   prepare to create it from the interview answers.
+3. Use ICAIRE MCP `read` on the member's `people/*` page when it exists. If it
+   does not exist, prepare to create it with `create_page` from the interview
+   answers.
 4. Ask these questions exactly, one at a time:
    1. What's your full name and preferred name?
    2. What's your role at ICAIRE?
@@ -42,7 +44,8 @@ create or initialize a new brain.
       much as you can so I can track these and help you complete them.
 5. Optionally ask this follow-up only when the prior answers show a setup or
    access gap: `Anything missing or blocked in your setup?`
-6. Update or create the member profile page with concise, durable sections for:
+6. Update or create the member profile page through ICAIRE MCP `update_page` or
+   `create_page` with concise, durable sections for:
    - role
    - reporting line
    - background
