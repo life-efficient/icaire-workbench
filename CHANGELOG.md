@@ -7,6 +7,8 @@ agents must read and apply those actions after pulling the release.
 
 ## Unreleased
 
+## v0.1.2 - 2026-06-28
+
 ### Added
 
 - Added `icaire-team-onboarding` as a general-purpose ICAIRE skill for
