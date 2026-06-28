@@ -1,6 +1,6 @@
 ---
 name: icaire-whats-next
-description: Fetch the authenticated ICAIRE member's open tasks from the remote brain and summarize the next work as a short bullet list. Use when the user asks what is next, wants a quick ICAIRE task list, or wants to decide what to work on before optionally fanning out prompts.
+description: Fetch the authenticated ICAIRE member's open tasks from the remote brain and summarize the next work as a short numbered list. Use when the user asks what is next, wants a quick ICAIRE task list, or wants to decide what to work on before optionally fanning out prompts.
 ---
 
 # ICAIRE Whats Next
@@ -41,18 +41,19 @@ offers to fan out prompts if the user wants to start the work.
    - `readiness: underspecified` means the task needs user input before fanout.
    If `readiness` is absent because the remote server has not yet been updated,
    use the task body and open questions to infer a conservative split.
-7. Produce up to 8 bullets, ordered by priority, due date, and task order
+7. Produce up to 8 numbered items, ordered by priority, due date, and task order
    returned by the server.
 
 ## Output Requirements
 
 - Start with `What's Next`.
 - Show ready/actionable tasks first.
-- Each bullet should lead with a human-readable task title or action, not the
+- Format ready/actionable tasks as a numbered list, not bullets.
+- Each numbered item should lead with a human-readable task title or action, not the
   task slug. Include priority only when it helps ranking or urgency.
 - Do not include task slugs unless the user explicitly asks for paths/slugs or
   two tasks would otherwise be ambiguous.
-- Do not format bullets as copyable prompt blocks.
+- Do not format the numbered list as copyable prompt blocks.
 - Do not add generic boilerplate about reading files, preserving local changes,
   or committing code unless the task itself requires it.
 - Show `Blocked or waiting` only when applicable.
