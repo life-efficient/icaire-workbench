@@ -1,20 +1,21 @@
 ---
-name: icaire-programme-lead-prepare-report
-description: Turn ICAIRE initiative notes, meeting updates, KPI data, and risks into polished structured programme reports and PDF deliverables. Use when preparing weekly status reports, 100-day progress reports, executive updates, UNESCO/SDAIA-facing reports, or missing-information lists.
+name: icaire-reportify
+description: Turn ICAIRE notes, updates, evidence, risks, and source material into polished structured reports and PDF deliverables. Use when preparing status reports, executive updates, partner-facing reports, UNESCO/SDAIA-facing reports, policy-style briefs, or missing-information lists.
 ---
 
-# ICAIRE Programme Lead: Prepare Report
+# ICAIRE Reportify
 
-Use this skill to turn scattered ICAIRE programme material into a report that a
-leader can review, send, or use to request missing details. The default
-deliverable is a polished PDF plus a concise chat summary.
+Use this skill to turn scattered ICAIRE material into a report that a leader,
+teammate, partner, or external audience can review, send, or use to request
+missing details. The default deliverable is a polished PDF plus a concise chat
+summary.
 
 ## Contract
 
 - Start from the report audience, date range, and decision or update need.
 - Use BigBrain or the ICAIRE MCP connector for ICAIRE facts, people, meetings,
-  initiatives, and project context when the user has not supplied enough source
-  material.
+  initiatives, source context, and prior language when the user has not supplied
+  enough material.
 - Separate confirmed facts from assumptions, inferred status, and open
   questions.
 - Keep the report format appropriate to the audience: concise for executive
@@ -33,15 +34,15 @@ deliverable is a polished PDF plus a concise chat summary.
 2. Gather the source material the user provided. If key ICAIRE context is
    missing, query BigBrain or the ICAIRE MCP connector before drafting.
 3. Extract initiatives, milestones, KPI or evidence points, decisions, risks,
-   blockers, dependencies, and asks.
-4. Group updates by initiative, workstream, or strategic priority, depending on
-   the report type.
+   blockers, dependencies, asks, source claims, and open questions.
+4. Group material by initiative, workstream, strategic priority, evidence theme,
+   or audience need, depending on the report type.
 5. Draft the report with clear status language: what changed, why it matters,
    what is at risk, and what needs leadership attention.
 6. Add a missing-information section with specific questions, owners, or source
    material needed to complete the report.
 7. Convert the report into the JSON shape below and render the PDF with
-   `scripts/render_programme_report_pdf.py`.
+   `scripts/render_report_pdf.py`.
 8. Render the PDF pages to PNG with Poppler (`pdftoppm`) when available and
    inspect the first page plus any dense pages for spacing, clipping, and
    legibility.
@@ -53,7 +54,7 @@ deliverable is a polished PDF plus a concise chat summary.
 Use the bundled script from this skill directory:
 
 ```sh
-python3 scripts/render_programme_report_pdf.py report.json report.pdf
+python3 scripts/render_report_pdf.py report.json report.pdf
 ```
 
 If the local Python does not have ReportLab, prefer the Codex bundled Python
@@ -63,9 +64,9 @@ runtime when available. If Poppler is available, render for visual inspection:
 pdftoppm -png report.pdf report-page
 ```
 
-The PDF should look like a leadership-ready programme document, not a raw chat
-transcript. Use concise executive language, short sections, strong hierarchy,
-and visible leadership-attention items.
+The PDF should look like a polished ICAIRE report, not a raw chat transcript.
+Use concise executive language, short sections, strong hierarchy, and visible
+attention items.
 
 ICAIRE's primary brand color is `#4A9549`. Use this as the primary accent color
 for report PDFs and avoid reverting ICAIRE report styling to blue.
@@ -84,12 +85,12 @@ not omit `title`, `audience`, `period`, or `executive_summary`.
 
 ```json
 {
-  "title": "ICAIRE Internal Programme Status Report",
+  "title": "ICAIRE Internal Status Report",
   "audience": "Internal leadership",
   "period": "June 17-18, 2026",
   "classification": "Internal",
   "prepared_for": "ICAIRE leadership",
-  "prepared_by": "ICAIRE Programme Lead",
+  "prepared_by": "ICAIRE",
   "executive_summary": [
     "Short paragraph or bullet grounded in source material."
   ],
@@ -102,7 +103,7 @@ not omit `title`, `audience`, `period`, or `executive_summary`.
       "title": "Confirmed Updates",
       "items": [
         {
-          "heading": "Programme reporting",
+          "heading": "Reporting",
           "body": "Confirmed status or update.",
           "status": "confirmed"
         }

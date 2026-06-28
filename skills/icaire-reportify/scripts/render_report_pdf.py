@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render an ICAIRE programme report JSON file as a polished PDF."""
+"""Render an ICAIRE report JSON file as a polished PDF."""
 
 from __future__ import annotations
 
@@ -346,7 +346,7 @@ def build_story(report: dict[str, Any]) -> list[Any]:
         story.append(Spacer(1, 5 * mm))
 
     story.append(para(clean_text(report.get("classification", "Internal")).upper(), styles["eyebrow"]))
-    story.append(para(report.get("title", "ICAIRE Programme Report"), styles["title"]))
+    story.append(para(report.get("title", "ICAIRE Report"), styles["title"]))
 
     meta_bits = [
         ("Audience", report.get("audience")),
@@ -408,7 +408,7 @@ def render(report: dict[str, Any], output_path: Path) -> None:
         rightMargin=18 * mm,
         topMargin=18 * mm,
         bottomMargin=22 * mm,
-        title=clean_text(report.get("title", "ICAIRE Programme Report")),
+        title=clean_text(report.get("title", "ICAIRE Report")),
         author=clean_text(report.get("prepared_by", "ICAIRE")),
     )
     story = build_story(report)
@@ -417,7 +417,7 @@ def render(report: dict[str, Any], output_path: Path) -> None:
 
 def main(argv: list[str]) -> int:
     if len(argv) != 3:
-        print("usage: render_programme_report_pdf.py report.json report.pdf", file=sys.stderr)
+        print("usage: render_report_pdf.py report.json report.pdf", file=sys.stderr)
         return 2
     input_path = Path(argv[1])
     output_path = Path(argv[2])

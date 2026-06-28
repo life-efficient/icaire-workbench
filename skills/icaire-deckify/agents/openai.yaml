@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE: Deckify"
+  short_description: "Build or improve ICAIRE decks with slide copy, polish, and visual QA"
+  default_prompt: "Use $icaire-deckify to build or improve this ICAIRE deck with slide outline, slide copy, speaker notes, visual structure, polish notes, and rendered-slide visual QA before submission."

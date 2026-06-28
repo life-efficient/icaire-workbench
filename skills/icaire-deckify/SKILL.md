@@ -1,9 +1,9 @@
 ---
-name: icaire-comms-lead-build-deck
-description: Build or improve ICAIRE presentation decks for leadership, partners, workshops, reports, and public events. Use when the user asks for a slide outline, slide copy, speaker notes, visual structure, or executive polish pass.
+name: icaire-deckify
+description: Build or improve ICAIRE presentation decks for leadership, partners, workshops, reports, internal working sessions, and public events. Use when the user asks for a slide outline, slide copy, speaker notes, visual structure, deck cleanup, or executive polish pass.
 ---
 
-# ICAIRE Comms Lead: Build Deck
+# ICAIRE Deckify
 
 Create or improve a presentation deck that makes ICAIRE's message clear,
 credible, and appropriate for the audience.

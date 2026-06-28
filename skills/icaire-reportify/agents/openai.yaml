@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE: Reportify"
+  short_description: "Turn ICAIRE material into polished structured reports and PDFs"
+  default_prompt: "Use $icaire-reportify to turn these notes, updates, evidence, risks, and source material into a polished ICAIRE report PDF."

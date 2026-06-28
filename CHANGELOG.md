@@ -7,6 +7,25 @@ agents must read and apply those actions after pulling the release.
 
 ## Unreleased
 
+### Changed
+
+- Renamed the general-purpose report and deck skills to `icaire-reportify` and
+  `icaire-deckify`, with Codex display names `ICAIRE: Reportify` and
+  `ICAIRE: Deckify`.
+- Generalized the report and deck skill contracts so they are not tied to
+  programme-lead or comms-lead roles.
+
+### Agent update actions
+
+- Refresh installed ICAIRE skill symlinks so `icaire-reportify` and
+  `icaire-deckify` become available.
+- Remove stale repo-owned symlinks for `icaire-programme-lead-prepare-report`
+  and `icaire-comms-lead-build-deck`; no backward-compatible aliases are
+  required.
+- Update saved prompts that call `$icaire-programme-lead-prepare-report` or
+  `$icaire-comms-lead-build-deck` to use `$icaire-reportify` or
+  `$icaire-deckify`.
+
 ## v0.1.2 - 2026-06-28
 
 ### Added

@@ -9,17 +9,17 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "skills" / "icaire-programme-lead-prepare-report" / "scripts" / "render_programme_report_pdf.py"
+SCRIPT = ROOT / "skills" / "icaire-reportify" / "scripts" / "render_report_pdf.py"
 ASSETS = ROOT / "assets" / "brand"
 
 
 SAMPLE_REPORT = {
-    "title": "ICAIRE Internal Programme Status Report",
+    "title": "ICAIRE Internal Status Report",
     "audience": "Internal leadership",
     "period": "June 17-18, 2026",
     "classification": "Internal",
     "prepared_for": "ICAIRE leadership",
-    "prepared_by": "ICAIRE Programme Lead",
+    "prepared_by": "ICAIRE",
     "executive_summary": [
         "ICAIRE is operating a 21-initiative portfolio with GFEAI 2026 as the main delivery anchor.",
         "The current leadership need is stronger KPI alignment, dependency tracking, and reporting cadence."
@@ -35,8 +35,8 @@ SAMPLE_REPORT = {
             "title": "Confirmed Updates",
             "items": [
                 {
-                    "heading": "Programme reporting",
-                    "body": "Reporting needs to support internal leadership and external UNESCO/SDAIA audiences.",
+                    "heading": "Reporting",
+                    "body": "Reports need to support internal leadership and external UNESCO/SDAIA audiences.",
                     "status": "confirmed"
                 },
                 {
@@ -56,7 +56,7 @@ SAMPLE_REPORT = {
     ],
     "decisions_needed": [
         "Confirm the reporting cadence and format with Dr. Majid.",
-        "Assign a programme-management owner for dependency tracking."
+        "Assign an owner for dependency tracking."
     ],
     "missing_information": [
         "Confirmed initiative-by-initiative status.",
@@ -73,9 +73,9 @@ SAMPLE_REPORT = {
 
 
 @unittest.skipIf(importlib.util.find_spec("reportlab") is None, "reportlab is not installed")
-class ProgrammeReportPdfTest(unittest.TestCase):
+class ReportifyPdfTest(unittest.TestCase):
     def load_renderer(self):
-        spec = importlib.util.spec_from_file_location("render_programme_report_pdf", SCRIPT)
+        spec = importlib.util.spec_from_file_location("render_report_pdf", SCRIPT)
         self.assertIsNotNone(spec)
         assert spec is not None
         module = importlib.util.module_from_spec(spec)
