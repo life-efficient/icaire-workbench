@@ -96,6 +96,16 @@ These skills are organized by the department or function most likely to use them
 | `icaire-events-lead-draft-invite` | Draft event invites, speaker invitations, ambassador visit invitations, and workshop invitations. | Formal invite, shorter email version, RSVP details, value proposition, logistics placeholders. |
 | `icaire-events-lead-prepare-event-brief` | Prepare briefing packs for events and visits. | Agenda, attendee list, purpose, speaker notes, logistics, risks, follow-up plan. |
 
+#### Abdulaziz / Government Workflow
+
+| Skill | What it will do | Typical outputs |
+| --- | --- | --- |
+| `icaire-abdulaziz-translate` | Translate ICAIRE material between English and Arabic across documents, decks, PDFs, PowerPoint, Word, and web-page copy. | Arabic or English draft, bilingual table, reviewer notes, format limits, approval needs. |
+| `icaire-abdulaziz-formalize-arabic` | Rewrite rough or translated content into formal professional government Arabic while preserving meaning. | Formalized Arabic, meaning-preservation notes, review flags, side-by-side comparison. |
+| `icaire-abdulaziz-draft-speaker-notes` | Draft grounded speaker notes from supplied material for slides, meetings, visits, panels, or briefings. | Speaker notes, key messages, opening and closing points, source basis, review flags. |
+| `icaire-abdulaziz-make-speech` | Draft keynote, opening, closing, or panel-discussion speech content from supplied material. | Draft remarks, panel points, Q&A prep, tone notes, approval flags. |
+| `icaire-abdulaziz-add-signature` | Insert an approved signature asset into Word or PowerPoint files with signer and placement controls. | Edited file or manual insertion instructions, signer, placement, verification, constraints. |
+
 ## Repository Shape
 
 When implemented, each skill should live under `skills/<skill-name>/SKILL.md`.

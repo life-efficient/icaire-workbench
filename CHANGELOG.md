@@ -7,6 +7,32 @@ agents must read and apply those actions after pulling the release.
 
 ## Unreleased
 
+## v0.1.4 - 2026-06-28
+
+### Added
+
+- Added the Abdulaziz / Government Workflow role-specific skill pack:
+  `icaire-abdulaziz-translate`,
+  `icaire-abdulaziz-formalize-arabic`,
+  `icaire-abdulaziz-draft-speaker-notes`,
+  `icaire-abdulaziz-make-speech`, and
+  `icaire-abdulaziz-add-signature`.
+- Added catalog coverage for the new role-specific pack so installers can
+  select the exact README section `Abdulaziz / Government Workflow`.
+
+### Agent update actions
+
+- Refresh installed ICAIRE skill symlinks after pulling this release.
+- To install the Abdulaziz-facing pack, run the role-specific install pass with
+  `ICAIRE_ROLE_SECTIONS="Abdulaziz / Government Workflow"`.
+- Do not store signature assets in the ICAIRE brain; keep
+  `icaire-abdulaziz-add-signature` pointed at approved local assets or approved
+  secure storage only.
+- Treat Arabic output from `icaire-abdulaziz-translate`,
+  `icaire-abdulaziz-formalize-arabic`, and
+  `icaire-abdulaziz-make-speech` as review-ready draft material until a human
+  reviewer approves it for official use.
+
 ## v0.1.3 - 2026-06-28
 
 ### Changed
