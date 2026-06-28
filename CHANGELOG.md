@@ -7,6 +7,39 @@ agents must read and apply those actions after pulling the release.
 
 ## Unreleased
 
+## v0.1.5 - 2026-06-28
+
+### Changed
+
+- Renamed the Abdulaziz-specific skill IDs from v0.1.4 into functional skill
+  IDs:
+  `icaire-translate`,
+  `icaire-secretarial-formalize-arabic`,
+  `icaire-secretarial-draft-speaker-notes`,
+  `icaire-secretarial-make-speech`, and
+  `icaire-secretarial-add-signature`.
+- Moved `icaire-translate` into the general-purpose catalog under
+  `Language / Documents`.
+- Moved formal Arabic polishing, speaker notes, speech drafting, and signature
+  insertion into the role-specific `Secretarial` catalog section.
+
+### Agent update actions
+
+- Refresh installed ICAIRE skill symlinks after pulling this release.
+- Remove stale repo-owned symlinks for `icaire-abdulaziz-translate`,
+  `icaire-abdulaziz-formalize-arabic`,
+  `icaire-abdulaziz-draft-speaker-notes`,
+  `icaire-abdulaziz-make-speech`, and
+  `icaire-abdulaziz-add-signature`; no backward-compatible aliases are
+  required.
+- Use `$icaire-translate` for general English-Arabic and Arabic-English
+  translation work.
+- To install the role-specific secretarial skills, run the role-specific install
+  pass with `ICAIRE_ROLE_SECTIONS="Secretarial"`.
+- Do not store signature assets in the ICAIRE brain; keep
+  `icaire-secretarial-add-signature` pointed at approved local assets or
+  approved secure storage only.
+
 ## v0.1.4 - 2026-06-28
 
 ### Added

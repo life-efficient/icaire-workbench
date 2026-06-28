@@ -1,4 +1,0 @@
-interface:
-  display_name: "ICAIRE: Abdulaziz - Add signature"
-  short_description: "Insert approved signature assets into Word or PowerPoint files"
-  default_prompt: "Use $icaire-abdulaziz-add-signature to insert an approved ICAIRE signature asset into this Word or PowerPoint file, preserving the document and reporting placement, verification, and any human-only government-machine steps."

@@ -1,9 +1,9 @@
 ---
-name: icaire-abdulaziz-add-signature
-description: Insert an approved ICAIRE signature asset into Word or PowerPoint documents. Use when Abdulaziz asks to add a signature block or selected signer image to a document or deck.
+name: icaire-secretarial-add-signature
+description: Insert an approved ICAIRE signature asset into Word or PowerPoint documents. Use when the user asks to add a signature block or selected signer image to a document or deck.
 ---
 
-# ICAIRE Abdulaziz Add Signature
+# ICAIRE Secretarial Add Signature
 
 Insert an approved signature image into a user-supplied Word or PowerPoint
 file while keeping authorization, asset storage, and government-machine
@@ -21,7 +21,7 @@ constraints explicit.
   and supplied asset as the only authorization signal available to the agent.
 - If the source document must stay on a government machine where Codex cannot
   run, prepare exact insertion instructions or a placeholder version for manual
-  completion by Abdulaziz.
+  completion by the requesting teammate.
 - Return an edited copy when file editing is allowed, and state where the
   signature was inserted.
 

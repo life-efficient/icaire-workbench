@@ -1,4 +1,0 @@
-interface:
-  display_name: "ICAIRE: Abdulaziz - Translate"
-  short_description: "Translate ICAIRE documents, decks, PDFs, and web copy between English and Arabic"
-  default_prompt: "Use $icaire-abdulaziz-translate to translate this ICAIRE material between English and Arabic, preserving structure where practical and reporting reviewer notes, format limits, and approval needs."

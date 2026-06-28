@@ -1,9 +1,9 @@
 ---
-name: icaire-abdulaziz-draft-speaker-notes
-description: Draft ICAIRE speaker notes from supplied material for slides, meetings, visits, panels, or briefings. Use when Abdulaziz asks for talking points or presenter notes.
+name: icaire-secretarial-draft-speaker-notes
+description: Draft ICAIRE speaker notes from supplied material for slides, meetings, visits, panels, or briefings. Use when the user asks for talking points or presenter notes.
 ---
 
-# ICAIRE Abdulaziz Draft Speaker Notes
+# ICAIRE Secretarial Draft Speaker Notes
 
 Create clear presenter notes and talking points from supplied ICAIRE source
 material, keeping private delivery notes separate from slide text and public
@@ -19,7 +19,7 @@ claims.
   details.
 - Separate speaker notes from slide copy, email copy, and public-facing text.
 - Treat external-facing notes as review-ready, not final-approved.
-- For government-machine workflows, prepare notes Abdulaziz can transfer
+- For government-machine workflows, prepare notes the user can transfer
   manually.
 
 ## Workflow

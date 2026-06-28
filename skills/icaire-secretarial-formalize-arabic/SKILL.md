@@ -1,9 +1,9 @@
 ---
-name: icaire-abdulaziz-formalize-arabic
-description: Rewrite ICAIRE content into formal professional government Arabic while preserving meaning. Use when Abdulaziz asks to formalize Arabic, polish official Arabic, or make text government-ready.
+name: icaire-secretarial-formalize-arabic
+description: Rewrite ICAIRE content into formal professional government Arabic while preserving meaning. Use when the user asks to formalize Arabic, polish official Arabic, or make text government-ready.
 ---
 
-# ICAIRE Abdulaziz Formalize Arabic
+# ICAIRE Secretarial Formalize Arabic
 
 Rewrite rough Arabic, translated Arabic, or mixed-language source content into
 formal professional government Arabic while preserving the original meaning and

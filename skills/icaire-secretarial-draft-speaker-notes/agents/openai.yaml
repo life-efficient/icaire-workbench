@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE: Secretarial - Speaker notes"
+  short_description: "Draft grounded speaker notes and talking points from supplied material"
+  default_prompt: "Use $icaire-secretarial-draft-speaker-notes to draft grounded ICAIRE speaker notes from the supplied material, separating private delivery notes from public copy and flagging review needs."

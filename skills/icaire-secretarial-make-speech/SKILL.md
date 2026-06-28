@@ -1,9 +1,9 @@
 ---
-name: icaire-abdulaziz-make-speech
-description: Draft ICAIRE keynote, opening, closing, or panel-discussion speech content from supplied material. Use when Abdulaziz asks for speech remarks or panel content.
+name: icaire-secretarial-make-speech
+description: Draft ICAIRE keynote, opening, closing, or panel-discussion speech content from supplied material. Use when the user asks for speech remarks or panel content.
 ---
 
-# ICAIRE Abdulaziz Make Speech
+# ICAIRE Secretarial Make Speech
 
 Turn supplied ICAIRE material into keynote remarks, formal openings, closing
 remarks, or panel-discussion content with clear audience, duration, tone, and
@@ -20,7 +20,7 @@ approval boundaries.
   Q&A preparation.
 - Treat speech content as review-ready draft material unless the user explicitly
   confirms it is final.
-- For government-machine workflows, prepare copy that Abdulaziz can transfer
+- For government-machine workflows, prepare copy that the user can transfer
   manually.
 
 ## Workflow

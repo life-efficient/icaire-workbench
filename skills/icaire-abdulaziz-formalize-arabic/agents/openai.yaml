@@ -1,4 +1,0 @@
-interface:
-  display_name: "ICAIRE: Abdulaziz - Formalize Arabic"
-  short_description: "Polish drafts into formal professional government Arabic"
-  default_prompt: "Use $icaire-abdulaziz-formalize-arabic to formalize this ICAIRE content into professional government Arabic while preserving meaning, names, dates, numbers, and approval boundaries."

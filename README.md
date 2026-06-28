@@ -45,6 +45,12 @@ These are cross-team skills every ICAIRE team member should have available.
 | `icaire-reportify` | Available in Codex as `ICAIRE: Reportify`; turns ICAIRE notes, updates, evidence, risks, and source material into structured reports for internal and external audiences. | Status report, executive update, partner-facing report, UNESCO/SDAIA-facing report, missing-info list, PDF. |
 | `icaire-deckify` | Available in Codex as `ICAIRE: Deckify`; builds or improves presentation decks for leadership, partners, workshops, reports, internal sessions, or public events. | Slide outline, slide copy, speaker notes, visual structure, executive polish pass, visual QA. |
 
+#### Language / Documents
+
+| Skill | What it will do | Typical outputs |
+| --- | --- | --- |
+| `icaire-translate` | Translate ICAIRE material between English and Arabic across documents, decks, PDFs, PowerPoint, Word, and web-page copy. | Arabic or English draft, bilingual table, reviewer notes, format limits, approval needs. |
+
 ### Role Specific Skills
 
 These skills are organized by the department or function most likely to use them.
@@ -96,15 +102,14 @@ These skills are organized by the department or function most likely to use them
 | `icaire-events-lead-draft-invite` | Draft event invites, speaker invitations, ambassador visit invitations, and workshop invitations. | Formal invite, shorter email version, RSVP details, value proposition, logistics placeholders. |
 | `icaire-events-lead-prepare-event-brief` | Prepare briefing packs for events and visits. | Agenda, attendee list, purpose, speaker notes, logistics, risks, follow-up plan. |
 
-#### Abdulaziz / Government Workflow
+#### Secretarial
 
 | Skill | What it will do | Typical outputs |
 | --- | --- | --- |
-| `icaire-abdulaziz-translate` | Translate ICAIRE material between English and Arabic across documents, decks, PDFs, PowerPoint, Word, and web-page copy. | Arabic or English draft, bilingual table, reviewer notes, format limits, approval needs. |
-| `icaire-abdulaziz-formalize-arabic` | Rewrite rough or translated content into formal professional government Arabic while preserving meaning. | Formalized Arabic, meaning-preservation notes, review flags, side-by-side comparison. |
-| `icaire-abdulaziz-draft-speaker-notes` | Draft grounded speaker notes from supplied material for slides, meetings, visits, panels, or briefings. | Speaker notes, key messages, opening and closing points, source basis, review flags. |
-| `icaire-abdulaziz-make-speech` | Draft keynote, opening, closing, or panel-discussion speech content from supplied material. | Draft remarks, panel points, Q&A prep, tone notes, approval flags. |
-| `icaire-abdulaziz-add-signature` | Insert an approved signature asset into Word or PowerPoint files with signer and placement controls. | Edited file or manual insertion instructions, signer, placement, verification, constraints. |
+| `icaire-secretarial-formalize-arabic` | Rewrite rough or translated content into formal professional government Arabic while preserving meaning. | Formalized Arabic, meaning-preservation notes, review flags, side-by-side comparison. |
+| `icaire-secretarial-draft-speaker-notes` | Draft grounded speaker notes from supplied material for slides, meetings, visits, panels, or briefings. | Speaker notes, key messages, opening and closing points, source basis, review flags. |
+| `icaire-secretarial-make-speech` | Draft keynote, opening, closing, or panel-discussion speech content from supplied material. | Draft remarks, panel points, Q&A prep, tone notes, approval flags. |
+| `icaire-secretarial-add-signature` | Insert an approved signature asset into Word or PowerPoint files with signer and placement controls. | Edited file or manual insertion instructions, signer, placement, verification, constraints. |
 
 ## Repository Shape
 

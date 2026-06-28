@@ -1,9 +1,9 @@
 ---
-name: icaire-abdulaziz-translate
-description: Translate ICAIRE material between English and Arabic across documents, decks, PDFs, PowerPoint, Word, and web pages. Use when Abdulaziz asks for English-Arabic or Arabic-English translation.
+name: icaire-translate
+description: Translate ICAIRE material between English and Arabic across documents, decks, PDFs, PowerPoint, Word, and web pages. Use when the user asks for English-Arabic or Arabic-English translation.
 ---
 
-# ICAIRE Abdulaziz Translate
+# ICAIRE Translate
 
 Translate ICAIRE material between English and Arabic, prioritizing
 English-to-Arabic while supporting Arabic-to-English, with explicit handling
@@ -20,7 +20,7 @@ for decks, PDFs, Word files, PowerPoint files, and web-page copy.
 - Treat official Arabic as review-ready draft text requiring human approval
   before external sending or publication.
 - For government-machine material, prepare translation outputs or instructions
-  that Abdulaziz can manually transfer.
+  that the user can manually transfer.
 - Do not publish web-page translations or commit website changes unless the
   user explicitly asks for implementation work in the relevant repo.
 

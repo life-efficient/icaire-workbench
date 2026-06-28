@@ -1,4 +1,0 @@
-interface:
-  display_name: "ICAIRE: Abdulaziz - Make speech"
-  short_description: "Draft keynote, formal remarks, or panel content from ICAIRE material"
-  default_prompt: "Use $icaire-abdulaziz-make-speech to draft ICAIRE speech or panel content from the supplied material, matching audience, duration, language, and approval boundaries."

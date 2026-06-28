@@ -1,4 +1,0 @@
-interface:
-  display_name: "ICAIRE: Abdulaziz - Speaker notes"
-  short_description: "Draft grounded speaker notes and talking points from supplied material"
-  default_prompt: "Use $icaire-abdulaziz-draft-speaker-notes to draft grounded ICAIRE speaker notes from the supplied material, separating private delivery notes from public copy and flagging review needs."
