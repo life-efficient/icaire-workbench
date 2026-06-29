@@ -18,6 +18,8 @@ page edit.
 - Prefer dedicated visibility tools or endpoints over generic page update.
 - Keep internal material private unless the user clearly asks to publish the
   specific page.
+- Keep raw files private unless the user explicitly asks to publish a specific
+  artifact and the connector supports `public_raw_files`.
 - Stop cleanly if ICAIRE does not currently expose a dedicated visibility
   capability in the active connector.
 - Report the final visibility and public URL when one exists.
@@ -42,11 +44,15 @@ page edit.
    state.
 5. If the user only asked to inspect, report the current visibility and public
    URL when available, then stop.
-6. If changing visibility, use the dedicated ICAIRE visibility write tool or
+6. If the user asks to expose a PDF or other raw artifact:
+   - verify the raw path exists with `list_raw_files` or `read_raw_file`
+   - pass only the requested raw paths in `public_raw_files`
+   - do not infer additional attachments from nearby files
+7. If changing visibility, use the dedicated ICAIRE visibility write tool or
    dashboard mutation endpoint.
-7. Verify the result by read-back, tool result, or public URL check when
+8. Verify the result by read-back, tool result, or public URL check when
    available.
-8. Report the page slug/title, previous visibility when known, final visibility,
+9. Report the page slug/title, previous visibility when known, final visibility,
    and public URL when public.
 
 ## If Visibility Tools Are Missing
@@ -77,7 +83,8 @@ the user wants that follow-up.
   explicitly approves a recovery path and understands it bypasses the dedicated
   publication control.
 - Do not publish linked pages, raw files, attachments, task timelines, or
-  dashboard/search surfaces automatically.
+  dashboard/search surfaces automatically. Raw files require an explicit
+  user request and a verified `public_raw_files` result.
 - Do not claim the page is public without a verified final state or public URL.
 
 ## Forward Test Prompts
@@ -94,8 +101,8 @@ For a successful publish:
 
 ```text
 Published `ops/example` publicly: https://.../public/ops/example
-Only the approved page content is public; private linked pages and raw files
-remain private.
+Only the approved page content and explicitly listed raw files are public;
+private linked pages and unlisted raw files remain private.
 ```
 
 For a successful unpublish:
