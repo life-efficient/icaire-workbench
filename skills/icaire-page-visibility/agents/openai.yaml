@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE: Page Visibility"
+  short_description: "Publish, unpublish, or inspect one ICAIRE page"
+  default_prompt: "Use $icaire-page-visibility to inspect or change the public visibility of an ICAIRE remote-brain page."
