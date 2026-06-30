@@ -1,101 +1,132 @@
 ---
 name: icaire-whats-next
-description: Fetch the authenticated ICAIRE member's open tasks from the remote brain and summarize the next work as a short numbered list. Use when the user asks what is next, wants a quick ICAIRE task list, or wants to decide what to work on before optionally fanning out Codex threads with handoff prompts.
+version: 1.0.0
+description: |
+  Provide a concise snapshot of what should be done next from in-progress and
+  open ICAIRE task pages exposed through the ICAIRE Cortex MCP task tools. Use when the user
+  asks what's next, wants a short task snapshot, or wants to decide what to
+  work on before optionally fanning out Codex threads with full handoff prompts.
+triggers:
+  - "what's next"
+  - "what is next"
+  - "what should I do next"
+  - "next ICAIRE tasks"
+  - "snapshot of what needs to be done"
+  - "what needs to be done next"
+tools:
+  - mcp
+mutating: false
 ---
 
-# ICAIRE Whats Next
+# ICAIRE: What's Next
 
-Fetch the current member's ICAIRE tasks from the remote brain and return a
-short, decision-ready snapshot of the next work.
+Use this skill when the user wants a short, decision-ready snapshot of active
+and ready ICAIRE task pages. ICAIRE tasks are page-backed records under
+`tasks/*.md`; do not read or reconstruct old `ops/tasks.md` task lists.
 
-This skill is related to `icaire-fanout-tasks`, but it does not create handoff
-threads by default. It summarizes the next work first, then offers to fan out
-Codex threads if the user wants to start the work.
-
-## Contract
-
-- Use ICAIRE Cortex MCP, not local TODO files.
-- Start with `me`. If the authenticated user is not an active member, stop and
-  explain that ICAIRE membership must be configured before task lookup works.
-- Fetch tasks with `tasks/list` using `assignee: me` and `status: open`; also
-  check `blocked` and `waiting` when the user asks for the full picture.
-- When task records include `readiness` and `execution_mode`, use them to
-  separate immediately actionable tasks, things Codex cannot physically do,
-  and tasks needing input.
-- Prefer slash tool names; use underscore aliases only if needed.
-- Output the snapshot in chat. Do not write a file unless explicitly asked.
+This skill is related to `icaire-fanout-tasks`, but it does not create
+handoff threads by default. It summarizes the next work first, then offers to
+fan out Codex threads if the user wants to start the work.
 
 ## Workflow
 
-1. Call `me` and confirm `member.person_slug` exists.
-2. Call `tasks/list` with `assignee: me` and `status: open`.
-3. If there are few or no open tasks, also call `tasks/list` for `blocked` and
-   `waiting` and report that separately.
-4. Use the returned title, priority, due date, assignees, source slugs, slug,
-   readiness, and body to identify the most useful next work. Use slugs
-   internally for lookup and continuity, but do not normally show them in the
-   snapshot output.
-5. Prefer tasks that are high priority, unblocked, clearly scoped, and assigned
-   to the authenticated member.
-6. Treat `readiness` and `execution_mode` as authoritative when present:
-   - `readiness: ready` with `execution_mode: agent` or `interactive` means
-     the task can appear in the normal next-work list.
-   - `readiness: ready` with `execution_mode: user` means the task requires a
-     real-world or physical action Codex cannot meaningfully perform. Keep it
-     out of the normal next-work list and show it under its own heading.
-   - `readiness: underspecified` means the task needs user input before fanout.
-   - If `execution_mode` is absent because the remote server has not yet been
-     updated, infer conservatively: use `agent` for autonomous implementation
-     or research, `interactive` for review/judgement/approval, and `user` only
-     for actions Codex cannot physically help with.
-   If `readiness` is absent because the remote server has not yet been updated,
-   use the task body and open questions to infer a conservative split.
-7. Produce up to 8 numbered items, ordered by priority, due date, and task order
-   returned by the server.
+Use the ICAIRE Cortex MCP task endpoint as the source of truth:
+
+1. Call `tasks/list` twice by default: first with `status: "in_progress"`,
+   then with `status: "open"`.
+2. If `tasks/list` is not visible, use targeted Codex tool discovery for the
+   ICAIRE `tasks/list` tool before falling back to runtime or code inspection.
+3. Honor scoping in the user's request:
+   - For "my tasks" or "assigned to me", pass `assignee: "me"`.
+   - For "for people/name" or "assigned to people/name", pass that assignee
+     slug.
+   - For a named priority such as `p0`, `p1`, `p2`, or `p3`, pass `priority`.
+   - For a named status, pass that `status`; otherwise use both default calls.
+4. Use the returned task title, body, priority, assignees, source, and slug to
+   identify the most useful next work. Use slugs internally for lookup and
+   continuity, but do not normally show them in the snapshot output.
+5. Prefer `in_progress` tasks first, then high-priority `open` tasks that are
+   clearly scoped and assigned to the requester when the request implies
+   personal focus. Keep `waiting` tasks separate unless the user asks for them.
+6. Treat `readiness` and `execution_mode` as useful hints, then read the task
+   body. If `## Open Questions` contains substantive questions, put the task in
+   the input-needed section even when frontmatter says `readiness: "ready"`,
+   unless the task is clearly an interactive guided session whose purpose is to
+   answer those questions with the user.
+7. Classify the remaining tasks with `readiness` and `execution_mode`:
+   - `readiness: "ready"` plus `execution_mode: "agent"` means the task can
+     appear in the normal next-work numbered list and can be fanned out as an
+     autonomous prompt.
+   - `execution_mode: "user"` means the user must personally do the work, even
+     if the task is otherwise ready. Keep these in a separate user-action
+     section.
+   - `execution_mode: "interactive"` means an agent can help only by walking
+     the user through input, review, or decisions. These still belong in the
+     main next-work numbered list and can be fanned out as guided step-by-step
+     prompts.
+   - `readiness: "underspecified"` means the task needs user input before it
+     should be fanned out or treated as an executable handoff.
+
+Respond in chat with the snapshot. Do not write the result to a file, do not
+return only a file link, and do not make the user open an artifact to see what
+is next.
 
 ## Output Requirements
 
-- Start with `What's Next`.
-- Show ready `agent` and `interactive` tasks first.
-- Format ready `agent` and `interactive` tasks as a numbered list, not bullets.
+Default output is capped at 8 numbered items. Keep the snapshot short:
+
+- Show a `What's Next` section first.
+- This section should contain only tasks with `readiness: "ready"` and
+  `execution_mode: "agent"` or `execution_mode: "interactive"` after the open
+  questions override above.
+- Format ready tasks as a numbered list, not bullets.
 - Each numbered item should lead with a human-readable task title or action, not the
   task slug. Include priority only when it helps ranking or urgency.
-- Do not include task slugs unless the user explicitly asks for paths/slugs or
-  two tasks would otherwise be ambiguous.
+- Do not include task slugs in the `What's Next` numbered list unless the user
+  explicitly asks for paths/slugs or two tasks would otherwise be ambiguous.
 - Do not format the numbered list as copyable prompt blocks.
-- Do not add generic boilerplate about reading files, preserving local changes,
-  or committing code unless the task itself requires it.
-- Show `Blocked or waiting` only when applicable.
-- Only when there are matching ready `execution_mode: user` tasks, append
-  exactly:
+- Do not include boilerplate about reading files, preserving changes,
+  verification, or commits.
+- Only when there are matching `execution_mode: "user"` tasks, append exactly:
   `There are a few things I can't physically help with:`
-- Under that line, show a numbered list of the user-only tasks. Keep each item
-  concise and state the real-world action needed.
-- If there are no matching user-only tasks, omit this heading entirely.
-- Only when there are matching underspecified or input-needed tasks, append
+- Under that line, show a numbered list of user-only tasks with the concrete
+  real-world user action required.
+- If there are no matching user-only tasks, omit this heading entirely and do
+  not mention that no such tasks were found.
+- Only when there are matching `readiness: "underspecified"` tasks, or tasks
+  whose body contains substantive open questions, append
   exactly:
   `I also need your input on a few tasks:`
-- Under that line, show a numbered list of `readiness: underspecified` tasks,
-  or conservatively inferred underspecified tasks when readiness is absent. For
-  each task, include indented bullet questions.
-- If there are no matching underspecified or input-needed tasks, omit this
-  heading entirely and do not mention that no such tasks were found.
+- Under that line, show a numbered list of input-needed tasks. For each task,
+  include indented bullet questions or the missing context required.
+- If there are no matching input-needed tasks, omit the input-needed heading
+  entirely and do not mention that no such tasks were found.
+- Name input-needed tasks by human-readable title or action, not slug, unless
+  the user explicitly asks for paths/slugs.
 - Prefer questions from the task page's `## Open Questions` section. If that
   section is absent or incomplete, add a small number of inferred blocking
   questions on the spot.
-- Name underspecified tasks by human-readable title or action, not slug, unless
-  the user explicitly asks for paths/slugs.
+- Do not include input-needed or user-only tasks in the main `What's Next`
+  numbered list.
 - End by asking whether the user wants Codex threads launched with handoff
-  prompts for the ready `agent` and `interactive` tasks.
+  prompts for the ready agent-executable or interactive tasks.
 
 If the user agrees to launch threads or receive prompts, immediately use the
-`icaire-fanout-tasks` workflow on the same task scope and filters. Do not ask
+ICAIRE Fanout Tasks workflow on the same task scope and filters. Do not ask
 the user to repeat the scope.
 
-## Guardrails
+If no actionable ICAIRE task pages match the requested filters, say that
+directly and offer to run ICAIRE: Roadmap Tasks only if the user wants new
+tasks proposed from current brain evidence.
 
-- Do not invent tasks if `tasks/list` returns none.
-- Do not show other members' tasks when the user asked for their own next work.
-- Do not silently fall back to all tasks when `me` cannot resolve.
-- Do not treat external people as assignable members.
+## Quality Rules
+
+- Treat MCP task data as authoritative for task status and assignees.
+- Do not use local `TODO.md` discovery for this skill.
 - Do not mutate tasks while producing the snapshot.
+- Do not create summaries for tasks with `status: "done"` or
+  `status: "archived"` unless the user explicitly asks for those statuses.
+- Do not promote an underspecified task to the ready list just because it sounds
+  important.
+- Keep each numbered item scoped to one task; put multi-task or ambiguous records in
+  the input-needed list rather than guessing hidden subtasks.

@@ -24,9 +24,8 @@ discovery.
   membership must be configured before task fanout works.
 - Fetch tasks with `tasks/list`, using `assignee: me` and `status: open` by
   default for personal fanout.
-- When task records include `readiness` and `execution_mode`, generate handoff
-  prompts only for `readiness: ready` tasks whose execution mode is `agent` or
-  `interactive`.
+- When task records include `readiness` and `execution_mode`, use them as
+  handoff hints, then read the task body before generating prompts.
 - Prefer slash tool names; use underscore aliases only if needed.
 - Discover and use `codex_app.create_thread` for live fanout when available.
 - Output launched thread IDs or links in chat. Do not write a file unless
@@ -43,11 +42,16 @@ discovery.
    - use a named status when requested; otherwise use `status: open`
 3. Use the returned task title, body, priority, assignees, source slugs,
    readiness, execution mode, and slug to create one prompt per fanout-ready
-   task. Use the slug only for the final full-spec reference inside each
-   prompt.
+   task. The prompt itself must contain the task context needed to begin; do
+   not make the worker fetch or read the task page before starting.
 4. Read linked `source_slugs` only when the task body is too thin to produce a
    good handoff prompt.
-5. Treat `readiness` and `execution_mode` as authoritative when present:
+5. Treat `readiness` and `execution_mode` as useful hints, then read the task
+   body. If `## Open Questions` contains substantive questions, keep the task
+   out of worker prompt blocks and list it as needing input, unless the task is
+   clearly an interactive guided session whose purpose is to answer those
+   questions with the user.
+6. Classify the remaining tasks with `readiness` and `execution_mode`:
    - Generate autonomous handoff prompts for `readiness: ready` tasks with
      `execution_mode: agent`.
    - Generate guided, step-by-step handoff prompts for `readiness: ready` tasks
@@ -62,9 +66,9 @@ discovery.
      for actions Codex cannot physically help with.
    If `readiness` is absent because the remote server has not yet been updated,
    infer readiness conservatively from the task body and open questions.
-6. Produce up to 10 prompts, ordered by priority, due date, and task order
+7. Produce up to 10 prompts, ordered by priority, due date, and task order
    returned by the server.
-7. Discover the Codex thread tools before concluding live fanout is unavailable:
+8. Discover the Codex thread tools before concluding live fanout is unavailable:
    - Call `tool_search` for `create_thread`.
    - Use `codex_app.list_projects` when available to choose an appropriate
      target for each worker thread.
@@ -81,8 +85,9 @@ discovery.
 - When live thread creation succeeds, start with `Launched ICAIRE task threads`.
 - When the user asks for prompts only, or live thread creation is unavailable,
   start with `Ready tasks`.
-- Include only ready `agent` and `interactive` tasks: `readiness: ready` when
-  present, or conservatively inferred ready tasks when readiness is absent.
+- Include only ready `agent` and `interactive` tasks after the open-questions
+  override above: `readiness: ready` when present, or conservatively inferred
+  ready tasks when readiness is absent.
 - Each ready task must be one concise fenced text prompt block that leads with
   the actual task content, using plain language drawn from the task page rather
   than a slug-heavy reference style.
@@ -94,7 +99,7 @@ discovery.
   task-specific brief.
 - Each prompt should stand on its own by pulling in the key task details, so a
   reader can tell what they are doing without needing to parse internal file
-  references first.
+  references first or find the task in the brain before beginning.
 - The reusable-instructions paragraph should be concise and use this wording:
   `Show me the result for approval once you finish the task. Once approved, update the ICAIRE brain, marking the task as done or in progress, enriching related pages and their timelines, and noting the successor task if needed.`
 - For `execution_mode: interactive` tasks, the prompt must ask Codex to work
@@ -105,9 +110,9 @@ discovery.
   Also keep the guided-session instruction before the reusable-instructions
   paragraph:
   `Walk me through this step by step, pausing when you need my judgement, review, preference, or approval.`
-- The only task slug that should appear inside a ready prompt is the final
-  full-spec reference. Each prompt must end with:
-  `Do not start working until you have read the full task spec in the ICAIRE brain tasks/<slug>.`
+- Include the source task slug only as a compact completion/update reference,
+  for example `Source task: tasks/<slug>`. Do not instruct the worker to read,
+  open, find, or fetch the task from the brain before starting.
 - Do not format ready tasks as a numbered list.
 - Do not add generic boilerplate about reading files, preserving local changes,
   verification, or commits beyond the required completion handoff.
@@ -119,7 +124,7 @@ discovery.
 - Show `Things Codex can't physically help with` after ready prompt blocks for
   `execution_mode: user` tasks. Keep the list succinct; name each task by
   human-readable title or action, not slug.
-- Show `Needs input before fanout` after ready tasks for
+- Show `Needs input before fanout` after ready tasks for input-needed tasks,
   `readiness: underspecified` tasks, or conservatively inferred underspecified
   tasks when readiness is absent.
 - Keep the input-needed list succinct; name each task by human-readable title
@@ -145,8 +150,8 @@ Then provide the shortest useful set of copyable worker prompts.
   is not.
 - Do not create prompts for tasks with `status: done` or `status: archived`
   unless the user explicitly asks for those statuses.
-- Do not create prompts for tasks with `readiness: underspecified` when
-  readiness is present.
+- Do not create prompts for input-needed tasks or tasks with
+  `readiness: underspecified` when readiness is present.
 - Do not create prompts for tasks with `execution_mode: user`.
 - Do not show other members' tasks when the user asked for their own next work.
 - Do not silently fall back to all tasks when `me` cannot resolve.
