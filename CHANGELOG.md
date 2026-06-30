@@ -7,6 +7,35 @@ agents must read and apply those actions after pulling the release.
 
 ## Unreleased
 
+## v0.1.8 - 2026-06-30
+
+### Changed
+
+- `icaire-fanout-tasks` now launches separate Codex threads with
+  self-contained ICAIRE task handoff prompts by default when
+  `codex_app.create_thread` is available, instead of only returning copyable
+  prompt blocks.
+- `icaire-fanout-tasks` keeps the previous ICAIRE worker prompt structure as
+  the prompt passed into each new thread, and prepends interactive tasks with:
+  `I need to get this done, and I want you to walk me through it step by step.`
+- `icaire-whats-next` now offers to launch Codex threads with handoff prompts
+  when the user wants to fan out ready `agent` or `interactive` ICAIRE tasks.
+
+### Agent update actions
+
+- Pull this release and refresh installed ICAIRE skill symlinks, especially
+  `icaire-whats-next` and `icaire-fanout-tasks`.
+- Verify `icaire-fanout-tasks` discovers `codex_app.create_thread` before
+  falling back to copyable prompts.
+- Continue using BigBrain `v0.8.1` or later for hosted ICAIRE Cortex
+  deployments so the BigBrain and ICAIRE fanout skills share the same thread
+  launch behavior.
+- Run `python3 tests/check_skills.py`.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+
 ## v0.1.7 - 2026-07-01
 
 ### Changed

@@ -1,6 +1,6 @@
 ---
 name: icaire-whats-next
-description: Fetch the authenticated ICAIRE member's open tasks from the remote brain and summarize the next work as a short numbered list. Use when the user asks what is next, wants a quick ICAIRE task list, or wants to decide what to work on before optionally fanning out prompts.
+description: Fetch the authenticated ICAIRE member's open tasks from the remote brain and summarize the next work as a short numbered list. Use when the user asks what is next, wants a quick ICAIRE task list, or wants to decide what to work on before optionally fanning out Codex threads with handoff prompts.
 ---
 
 # ICAIRE Whats Next
@@ -8,9 +8,9 @@ description: Fetch the authenticated ICAIRE member's open tasks from the remote 
 Fetch the current member's ICAIRE tasks from the remote brain and return a
 short, decision-ready snapshot of the next work.
 
-This skill is related to `icaire-fanout-tasks`, but it does not produce
-copyable handoff prompts by default. It summarizes the next work first, then
-offers to fan out prompts if the user wants to start the work.
+This skill is related to `icaire-fanout-tasks`, but it does not create handoff
+threads by default. It summarizes the next work first, then offers to fan out
+Codex threads if the user wants to start the work.
 
 ## Contract
 
@@ -85,12 +85,12 @@ offers to fan out prompts if the user wants to start the work.
   questions on the spot.
 - Name underspecified tasks by human-readable title or action, not slug, unless
   the user explicitly asks for paths/slugs.
-- End by asking whether the user wants handoff prompts generated for the ready
-  `agent` and `interactive` tasks.
+- End by asking whether the user wants Codex threads launched with handoff
+  prompts for the ready `agent` and `interactive` tasks.
 
-If the user agrees to receive prompts, immediately use the `icaire-fanout-tasks`
-workflow on the same task scope and filters. Do not ask the user to repeat the
-scope.
+If the user agrees to launch threads or receive prompts, immediately use the
+`icaire-fanout-tasks` workflow on the same task scope and filters. Do not ask
+the user to repeat the scope.
 
 ## Guardrails
 

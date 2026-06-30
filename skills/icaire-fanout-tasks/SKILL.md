@@ -1,12 +1,20 @@
 ---
 name: icaire-fanout-tasks
-description: Fetch ICAIRE task pages from the remote brain and turn them into copyable handoff prompts. Use when the user wants ICAIRE task prompts, daily kickoff prompts, one prompt per assigned ICAIRE task, or prompts filtered by task assignee, status, or priority.
+description: Fetch ICAIRE task pages from the remote brain and fan them out into separate Codex threads using handoff prompts. Use when the user wants ICAIRE task threads, daily kickoff threads, one thread per assigned ICAIRE task, or prompts filtered by task assignee, status, or priority.
 ---
 
 # ICAIRE Fanout Tasks
 
-Fetch ICAIRE tasks from the remote brain and return copyable prompts that can be
-pasted into fresh agent threads.
+Fetch ICAIRE tasks from the remote brain and create fresh Codex threads with
+self-contained handoff prompts.
+
+By default, create one new Codex thread per fanout-ready task when the Codex app
+thread tools are available. The generated worker prompt remains the same kind
+of self-contained prompt this skill previously returned in chat; the difference
+is that the prompt is passed directly to `codex_app.create_thread`. Only return
+copyable prompts instead of creating threads when the user explicitly asks for
+prompts only, or when live thread creation is unavailable after targeted tool
+discovery.
 
 ## Contract
 
@@ -20,7 +28,9 @@ pasted into fresh agent threads.
   prompts only for `readiness: ready` tasks whose execution mode is `agent` or
   `interactive`.
 - Prefer slash tool names; use underscore aliases only if needed.
-- Output prompts in chat. Do not write a file unless explicitly asked.
+- Discover and use `codex_app.create_thread` for live fanout when available.
+- Output launched thread IDs or links in chat. Do not write a file unless
+  explicitly asked.
 
 ## Workflow
 
@@ -54,10 +64,23 @@ pasted into fresh agent threads.
    infer readiness conservatively from the task body and open questions.
 6. Produce up to 10 prompts, ordered by priority, due date, and task order
    returned by the server.
+7. Discover the Codex thread tools before concluding live fanout is unavailable:
+   - Call `tool_search` for `create_thread`.
+   - Use `codex_app.list_projects` when available to choose an appropriate
+     target for each worker thread.
+   - Use `codex_app.create_thread` for each ready task, passing the generated
+     handoff prompt as the new thread's initial prompt.
+   - Use a repo project target with a local or worktree environment when the
+     task clearly belongs to a known local project.
+   - Use `target: { "type": "projectless" }` for general ICAIRE work or tasks
+     that do not clearly belong to one code repository.
+   - Preserve returned thread IDs or links so they can be reported.
 
 ## Output Requirements
 
-- Start with `Ready tasks`.
+- When live thread creation succeeds, start with `Launched ICAIRE task threads`.
+- When the user asks for prompts only, or live thread creation is unavailable,
+  start with `Ready tasks`.
 - Include only ready `agent` and `interactive` tasks: `readiness: ready` when
   present, or conservatively inferred ready tasks when readiness is absent.
 - Each ready task must be one concise fenced text prompt block that leads with
@@ -76,8 +99,11 @@ pasted into fresh agent threads.
   `Show me the result for approval once you finish the task. Once approved, update the ICAIRE brain, marking the task as done or in progress, enriching related pages and their timelines, and noting the successor task if needed.`
 - For `execution_mode: interactive` tasks, the prompt must ask Codex to work
   with the user step by step, pause at judgement or approval points, and avoid
-  making the final decision for the user. Use this additional sentence before
-  the reusable-instructions paragraph:
+  making the final decision for the user. Prepend this sentence before the
+  task-specific brief:
+  `I need to get this done, and I want you to walk me through it step by step.`
+  Also keep the guided-session instruction before the reusable-instructions
+  paragraph:
   `Walk me through this step by step, pausing when you need my judgement, review, preference, or approval.`
 - The only task slug that should appear inside a ready prompt is the final
   full-spec reference. Each prompt must end with:
@@ -85,6 +111,11 @@ pasted into fresh agent threads.
 - Do not format ready tasks as a numbered list.
 - Do not add generic boilerplate about reading files, preserving local changes,
   verification, or commits beyond the required completion handoff.
+- When live thread creation succeeds, do not print the full worker prompts by
+  default. Instead, show a concise launched-thread list with each task title,
+  execution mode, and returned thread ID or link.
+- When the user explicitly asks for copyable prompts only, or live thread
+  creation is unavailable, print the prompt blocks instead of thread IDs.
 - Show `Things Codex can't physically help with` after ready prompt blocks for
   `execution_mode: user` tasks. Keep the list succinct; name each task by
   human-readable title or action, not slug.
@@ -98,11 +129,20 @@ pasted into fresh agent threads.
 If no actionable ICAIRE task pages match the requested filters, say that
 directly and do not invent prompts.
 
+If live thread creation is unavailable after targeted `create_thread`
+discovery, output exactly:
+
+`Parallel execution unavailable here.`
+
+Then provide the shortest useful set of copyable worker prompts.
+
 ## Guardrails
 
 - Treat MCP task data as authoritative for task status and assignees.
 - Do not use local TODO files for this skill.
 - Do not mutate tasks while fanning them out.
+- Creating Codex threads is allowed by this skill; mutating ICAIRE task pages
+  is not.
 - Do not create prompts for tasks with `status: done` or `status: archived`
   unless the user explicitly asks for those statuses.
 - Do not create prompts for tasks with `readiness: underspecified` when
@@ -111,3 +151,5 @@ directly and do not invent prompts.
 - Do not show other members' tasks when the user asked for their own next work.
 - Do not silently fall back to all tasks when `me` cannot resolve.
 - Do not treat external people as assignable members.
+- Do not claim fanout ran unless `codex_app.create_thread` succeeded for the
+  relevant workers.
