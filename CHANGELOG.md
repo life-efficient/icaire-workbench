@@ -7,6 +7,38 @@ agents must read and apply those actions after pulling the release.
 
 ## Unreleased
 
+## v0.1.7 - 2026-07-01
+
+### Changed
+
+- `icaire-whats-next` now follows the BigBrain task `execution_mode` schema:
+  ready `agent` and `interactive` tasks appear in the main numbered next-work
+  list, ready `user` tasks appear under
+  `There are a few things I can't physically help with:`, and underspecified
+  tasks appear under `I also need your input on a few tasks:` only when such
+  tasks exist.
+- `icaire-fanout-tasks` now fans out ready `agent` and `interactive` tasks,
+  excludes `user` tasks from prompt blocks, and creates guided step-by-step
+  prompts for `interactive` tasks.
+- ICAIRE task skill default prompts now mention `execution_mode` handling so
+  newly installed agents follow the same task split as BigBrain `v0.8.0`.
+
+### Agent update actions
+
+- Pull this release and refresh installed ICAIRE skill symlinks, especially
+  `icaire-whats-next` and `icaire-fanout-tasks`.
+- Verify ICAIRE Cortex `tasks/list` returns `execution_mode` values before
+  relying on the task split.
+- Use BigBrain `v0.8.0` or later for hosted ICAIRE Cortex deployments so task
+  records include `execution_mode`.
+- Treat missing `execution_mode` as backward-compatible, but classify tasks
+  conservatively: `agent` for autonomous work, `interactive` for judgement or
+  review, and `user` only for actions Codex cannot physically help with.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+
 ## v0.1.6 - 2026-06-29
 
 ### Changed

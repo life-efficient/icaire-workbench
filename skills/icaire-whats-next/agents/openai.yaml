@@ -1,4 +1,4 @@
 interface:
   display_name: "ICAIRE: What's Next"
   short_description: "Show a quick numbered list of your next ICAIRE tasks"
-  default_prompt: "Use $icaire-whats-next to fetch my remote ICAIRE tasks and return a quick numbered What's Next list using human-readable task titles/actions rather than slugs. Separate ready tasks from tasks needing input when readiness is available. Append 'I also need your input on a few tasks:' with blocking questions only when underspecified/input-needed tasks exist; otherwise omit that section entirely. Offer to fan out prompts for ready tasks."
+  default_prompt: "Use $icaire-whats-next to fetch my remote ICAIRE tasks and return a quick numbered What's Next list using human-readable task titles/actions rather than slugs. Put ready agent and interactive tasks in the main numbered list. If ready user-only tasks exist, put them under 'There are a few things I can't physically help with:'. Append 'I also need your input on a few tasks:' with blocking questions only when underspecified/input-needed tasks exist; otherwise omit that section entirely. Offer to fan out prompts for ready agent and interactive tasks."
