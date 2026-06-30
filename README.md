@@ -28,8 +28,8 @@ These are cross-team skills every ICAIRE team member should have available.
 | --- | --- | --- |
 | `icaire-roadmap-tasks` | Turn remote brain progress, responsibilities, blockers, and questions into assignable task pages. | Created tasks, suggested but uncreated tasks, existing-task review, verification report. |
 | `icaire-team-onboarding` | Onboard an ICAIRE teammate after setup, update their profile, and capture first tasks. | Profile update, ready or underspecified task pages, setup blockers, verification read-back. |
-| `icaire-whats-next` | Fetch the authenticated member's ICAIRE tasks and summarize the next work as a quick bullet list. | What's next bullets, blocked/waiting tasks, clarification list. |
-| `icaire-fanout-tasks` | Turn ICAIRE task pages into copyable prompts for fresh agent threads. | Ready prompt blocks, needs-specification list. |
+| `icaire-whats-next` | Fetch the authenticated member's ICAIRE tasks and summarize the next work as a numbered list split by execution mode. | Ready agent/interactive work, user-only actions, blocked/waiting tasks, clarification list. |
+| `icaire-fanout-tasks` | Launch Codex threads from ICAIRE task pages using self-contained handoff prompts. | Launched threads, user-only actions, needs-specification list. |
 | `icaire-status` | Fetch the authenticated member's ICAIRE tasks and summarize status across open, waiting, blocked, and completed work when requested. | Task counts, ready tasks, blocked items, waiting items, recommended focus. |
 | `icaire-plan-standup` | Prepare a standup run-through from the member's recent completed work, active tasks, blockers, and follow-up context. | Achievements from the last 24 hours, possible mentions, blockers, today's focus, suggested script. |
 | `sync-board-and-brain` | Reconcile ICAIRE Board with the remote brain from Board state, brain tasks, and recent ICAIRE-relevant Codex threads. | Proposed Board writes, proposed brain writes, conflicts, skipped items, verification report. |
