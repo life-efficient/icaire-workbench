@@ -57,11 +57,14 @@ offers to fan out prompts if the user wants to start the work.
 - Do not add generic boilerplate about reading files, preserving local changes,
   or committing code unless the task itself requires it.
 - Show `Blocked or waiting` only when applicable.
-- After the existing bullet output, append exactly:
+- Only when there are matching underspecified or input-needed tasks, append
+  exactly:
   `I also need your input on a few tasks:`
 - Under that line, show a numbered list of `readiness: underspecified` tasks,
   or conservatively inferred underspecified tasks when readiness is absent. For
   each task, include indented bullet questions.
+- If there are no matching underspecified or input-needed tasks, omit this
+  heading entirely and do not mention that no such tasks were found.
 - Prefer questions from the task page's `## Open Questions` section. If that
   section is absent or incomplete, add a small number of inferred blocking
   questions on the spot.
