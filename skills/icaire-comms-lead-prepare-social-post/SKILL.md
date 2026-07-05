@@ -61,8 +61,16 @@ links, or sensitivities are not fully supplied.
 5. Produce media.
    - For static visuals, create the requested social format and visually inspect
      the result.
-   - For motion variants, create a short MP4 from the approved static design or
-     a motion design brief. Preserve aspect ratio and QR readability.
+   - For motion variants, use Remotion. Create or reuse a Remotion composition
+     with frame-driven animation, render a still for review, then render the
+     final MP4 from the composition.
+   - Use ffmpeg only as a support tool for inspection, compression checks, or
+     format conversion after the Remotion render. Do not create ICAIRE social
+     motion graphics with an ffmpeg-only zoom/fade pipeline.
+   - Keep source compositions, assets, and render instructions in this skill
+     pack under `assets/remotion/` when the motion graphic should be reusable.
+     Do not put Remotion source or motion plans in the ICAIRE Educate app. The
+     app should receive rendered MP4s and database migrations only.
    - Keep generated videos practical for social upload: H.264 MP4, common social
      dimensions, and modest file size unless the user requests otherwise.
 6. Prepare seed-ready fields when needed.

@@ -63,7 +63,12 @@ ICAIRE Cortex or BigBrain before drafting.
    - Use explicit display order, with the static image first when it is the
      review anchor and the motion version second unless the user prefers video
      first.
-   - For motion graphics, keep the same CTA and QR target as the static design.
+   - For motion graphics, use `icaire-comms-lead-prepare-social-post` and its
+     Remotion workflow for every item. Keep the same CTA and QR target as the
+     static design.
+   - Do not batch-create social motion graphics through ffmpeg-only image
+     transforms. Remotion compositions are the source of truth; rendered MP4s
+     are the distribution output.
 6. Seed or implement.
    - For ICAIRE Educate outreach, seed campaign items into
      `outreach_campaign_items` and media into `outreach_campaign_media`.
