@@ -91,6 +91,8 @@ These skills are organized by the department or function most likely to use them
 | `icaire-comms-lead-draft-website-content` | Draft website pages, news updates, activity summaries, bios, initiative pages, and announcements. | Page copy, news item, activity summary, bio, initiative description, approval note. |
 | `icaire-comms-lead-draft-newsletter` | Draft newsletter issues with clear editorial framing and actionable links. | Subject lines, headlines, summaries, links, calls to action, issue structure. |
 | `icaire-comms-lead-draft-social-posts` | Draft social posts by channel and audience. | Post copy, hook options, hashtags when useful, visual brief, approval note. |
+| `icaire-comms-lead-prepare-social-post` | Prepare one complete social post package with copy, media, QR/link checks, and seed-ready metadata. | Post body, caption, description text, visual or video asset notes, QR validation, seed fields. |
+| `icaire-comms-lead-prepare-social-post-campaign` | Prepare multi-item social campaigns with planned dates, ordering, media variants, and seed-ready outreach records. | Campaign map, timeline, item list, media package, seed plan, verification notes. |
 | `icaire-comms-lead-draft-announcement` | Draft official announcements for launches, visits, partnerships, events, reports, and publications. | Formal announcement, short web version, email version, quote placeholders, approval note. |
 | `icaire-comms-lead-review-engagement` | Review content and social performance with emphasis on engagement, learning, and next experiments. | Performance readout, what worked, what underperformed, likely causes, recommendations, experiment ideas. |
 
