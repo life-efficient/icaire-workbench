@@ -67,8 +67,8 @@ links, or sensitivities are not fully supplied.
    - Use ffmpeg only as a support tool for inspection, compression checks, or
      format conversion after the Remotion render. Do not create ICAIRE social
      motion graphics with an ffmpeg-only zoom/fade pipeline.
-   - Keep source compositions, assets, and render instructions in this skill
-     pack under `assets/remotion/` when the motion graphic should be reusable.
+   - Keep reusable render instructions in the skill pack, but do not commit
+     generated media, QR codes, Remotion working packages, or other assets.
      Do not put Remotion source or motion plans in the ICAIRE Educate app. The
      app should receive rendered MP4s and database migrations only.
    - Keep generated videos practical for social upload: H.264 MP4, common social

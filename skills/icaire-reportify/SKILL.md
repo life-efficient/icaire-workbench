@@ -71,12 +71,12 @@ attention items.
 ICAIRE's primary brand color is `#4A9549`. Use this as the primary accent color
 for report PDFs and avoid reverting ICAIRE report styling to blue.
 
-Use the repo-owned brand lockups for report headers:
+Use local untracked brand lockups for report headers when available:
 
 - report-ready lockups: `assets/brand/report/icaire-lockup.png` and
   `assets/brand/report/unesco-lockup.png`
 
-Do not use ad hoc downloaded logo files when the repo assets are available.
+Do not commit logo files or ad hoc downloaded assets to the skills repo.
 
 ### Report JSON Shape
 

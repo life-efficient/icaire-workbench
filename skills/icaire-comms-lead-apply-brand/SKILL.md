@@ -13,8 +13,9 @@ notes, newsletters, social visual briefs, templates, and generated assets.
 
 - Use ICAIRE's primary brand color `#4A9549` as the main accent unless an
   approved campaign or product-specific design system says otherwise.
-- Use the repo-owned lockups before downloaded or chat-attached files.
-- Use the canonical report-ready lockups for rendered documents.
+- Use approved local lockups before downloaded or chat-attached files.
+- Use the report-ready lockups for rendered documents when they are available
+  as local untracked assets.
 - Include the ICAIRE and UNESCO lockups at the top of formal reports when
   space allows.
 - For decks or other designed outputs with colored, gradient, or image
@@ -24,9 +25,10 @@ notes, newsletters, social visual briefs, templates, and generated assets.
   artifact builder instead of accepting the boxed logo.
 - Verify rendered outputs visually before treating them as ready.
 
-## Canonical Assets
+## Local Assets
 
-The canonical lockups live in this repo:
+The report-ready lockups should be available locally when a report or deck needs
+them, but they are not git-tracked assets:
 
 - `assets/brand/report/icaire-lockup.png`
 - `assets/brand/report/unesco-lockup.png`
@@ -35,9 +37,9 @@ Use `assets/brand/report/` for PDFs and white document backgrounds. For
 non-white deck backgrounds, check the alpha channel before embedding these
 assets; if needed, create temporary transparent copies in the artifact
 workspace, or add a deliberate background color treatment behind the image that
-matches the slide design, and use that in the generated output. Do not keep
-duplicate downloaded originals in the repo unless there is a specific design or
-licensing reason to preserve a larger source asset.
+matches the slide design, and use that in the generated output. Do not commit
+downloaded originals, generated media, QR codes, or other binary assets to the
+skills repo.
 
 ## Workflow
 

@@ -42,15 +42,16 @@ credible, and appropriate for the audience.
   a branded but still quiet executive look. Use full-strength green sparingly
   for slim banners, rules, or emphasis, and keep title-slide gradients soft
   enough that all text remains high contrast.
-- When available, use the report-ready ICAIRE and UNESCO lockups from
-  `../../assets/brand/report/` on title slides. Place them as restrained
+- When available as local untracked assets, use the report-ready ICAIRE and
+  UNESCO lockups from `../../assets/brand/report/` on title slides. Place them as restrained
   co-branding near the top of the title slide, commonly above the main title,
   preserve aspect ratio, and keep them clear of headers, banners, and title
   text. On colored, gradient, or image backgrounds, the deck builder must
   prepare logo/image assets explicitly: use alpha-enabled PNGs, generate
   transparent working copies, or place images on an intentional background
   color/panel that matches the slide design. Never rely on accidental white
-  pixels from the source image.
+  pixels from the source image. Do not commit deck assets, lockups, generated
+  images, or other binary media to the skills repo.
 
 ## Workflow
 

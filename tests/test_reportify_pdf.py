@@ -83,15 +83,14 @@ class ReportifyPdfTest(unittest.TestCase):
         spec.loader.exec_module(module)
         return module
 
-    def test_brand_assets_exist(self) -> None:
+    def test_brand_assets_are_optional_untracked_inputs(self) -> None:
         expected = [
             ASSETS / "report" / "icaire-lockup.png",
             ASSETS / "report" / "unesco-lockup.png",
         ]
         for path in expected:
             with self.subTest(path=path):
-                self.assertTrue(path.exists())
-                self.assertGreater(path.stat().st_size, 10_000)
+                self.assertFalse(path.exists())
 
     def test_renderer_uses_icaire_brand_green(self) -> None:
         module = self.load_renderer()
@@ -103,7 +102,7 @@ class ReportifyPdfTest(unittest.TestCase):
 
         self.assertEqual(module.ICAIRE_LOCKUP, ASSETS / "report" / "icaire-lockup.png")
         self.assertEqual(module.UNESCO_LOCKUP, ASSETS / "report" / "unesco-lockup.png")
-        self.assertIsNotNone(module.brand_lockup_table())
+        self.assertIsNone(module.brand_lockup_table())
 
     def test_renderer_creates_pdf(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
