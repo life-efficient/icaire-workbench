@@ -31,8 +31,7 @@ This skill guarantees:
   installed copies.
 - Do not overwrite copied local skills or locally customized automation
   definitions without preserving them first.
-- Run the repo validator and verify the active local install before reporting
-  success.
+- Run the repo validator with active-install checks before reporting success.
 
 ## Workflow
 
@@ -99,11 +98,13 @@ This skill guarantees:
     - remove stale repo-owned skills or automations when instructed
     - run required verification commands
 11. Verify:
-    - run `python3 tests/check_skills.py`
+    - run `python3 tests/check_skills.py --active-install`
     - confirm `icaire-check-update` resolves in the active local skills root
       when this skill is present in the selected install set
-    - confirm every packaged automation file exists in the active automation
-      root
+    - confirm every packaged automation file exists under the active automation
+      root and matches the packaged template
+    - treat missing, stale, mismatched, or misplaced active install files as a
+      failed update until they are refreshed or explicitly reported as blocked
     - inspect `git status --short --branch` after the update
 
 ## Guardrails
@@ -114,6 +115,9 @@ This skill guarantees:
   upstream/release comparison proved it was already current.
 - Do not overwrite copied local skills or customized automations without
   preserving them first.
+- Do not treat repo-template validation as active install validation. Codex can
+  only use skills and automations under `${CODEX_HOME:-$HOME/.codex}`, so verify
+  that root explicitly.
 - Do not skip `CHANGELOG.md`; release entries are the source of truth for local
   install update actions.
 - Do not run local BigBrain indexing, sync, or health checks against the ICAIRE

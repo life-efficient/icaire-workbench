@@ -436,7 +436,8 @@ for automation_dir in automations/*; do
 done
 ```
 
-Verify the five default automation files exist:
+Verify the five default automation files exist in the active Codex automation
+root:
 
 ```sh
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
@@ -449,6 +450,16 @@ for automation_id in \
 do
   test -f "$CODEX_HOME/automations/$automation_id/automation.toml"
 done
+```
+
+Then run the active-install validator. This checks that selected ICAIRE skills
+resolve from the active Codex skills root back into this checkout, and that
+packaged automation files under the active Codex automation root match the
+templates in this repo:
+
+```sh
+CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
+python3 tests/check_skills.py --active-install
 ```
 
 The `icaire-share-updates` automation must apply an ICAIRE relevance and
@@ -643,3 +654,5 @@ Do not declare the install complete until:
 - `$CODEX_HOME/automations/sync-board-and-brain/automation.toml` exists.
 - `$CODEX_HOME/automations/icaire-prepare-standup/automation.toml` exists.
 - `$CODEX_HOME/automations/icaire-check-update/automation.toml` exists.
+- `python3 tests/check_skills.py --active-install` passes, proving the active
+  Codex skills and automations resolve from the correct local roots.

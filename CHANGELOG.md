@@ -7,6 +7,29 @@ agents must read and apply those actions after pulling the release.
 
 ## Unreleased
 
+### Changed
+
+- `tests/check_skills.py` now supports `--active-install` to verify selected
+  ICAIRE skills resolve from `${CODEX_HOME:-~/.codex}/skills` back into this
+  checkout and packaged automation files under
+  `${CODEX_HOME:-~/.codex}/automations` match the repo templates.
+- `icaire-check-update` now requires active-install validation before reporting
+  success, so the update check cannot pass by validating repo template files
+  only.
+
+### Agent update actions
+
+- After pulling this change, refresh installed ICAIRE skill symlinks and
+  packaged automations.
+- Run `python3 tests/check_skills.py --active-install` before reporting update
+  success.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+- `python3 tests/check_skills.py --active-install` with a temporary Codex home
+  populated from this checkout.
+
 ## v0.1.8 - 2026-06-30
 
 ### Changed
