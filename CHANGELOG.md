@@ -9,6 +9,14 @@ agents must read and apply those actions after pulling the release.
 
 ### Changed
 
+### Agent update actions
+
+### Verification
+
+## v0.1.9 - 2026-07-06
+
+### Changed
+
 - `tests/check_skills.py` now supports `--active-install` to verify selected
   ICAIRE skills resolve from `${CODEX_HOME:-~/.codex}/skills` back into this
   checkout and packaged automation files under
