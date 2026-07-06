@@ -16,17 +16,25 @@ agents must read and apply those actions after pulling the release.
 - `icaire-check-update` now requires active-install validation before reporting
   success, so the update check cannot pass by validating repo template files
   only.
+- `icaire-whats-next` now makes the follow-up contract explicit: when the user
+  answers input-needed questions or adds context after a snapshot, that input
+  is for clarifying or enriching the task record, not permission to start
+  executing the task in the same thread.
 
 ### Agent update actions
 
 - After pulling this change, refresh installed ICAIRE skill symlinks and
   packaged automations.
+- Keep execution in separate fanout threads or explicit execution requests; do
+  not work on tasks in the same thread just because the user answered
+  `What's Next` clarification questions.
 - Run `python3 tests/check_skills.py --active-install` before reporting update
   success.
 
 ### Verification
 
 - `python3 tests/check_skills.py`
+- `python3 -m unittest tests/test_whats_next_skill_sync.py`
 - `python3 tests/check_skills.py --active-install` with a temporary Codex home
   populated from this checkout.
 
