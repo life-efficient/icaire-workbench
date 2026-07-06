@@ -1,6 +1,6 @@
 # ICAIRE Workbench
 
-Copy this into a new agent thread before asking it to install or use this repo:
+Copy this into your agent (Codex/Claude Code)
 
 ```text
 Install the ICAIRE workbench by following https://github.com/life-efficient/icaire-workbench/blob/main/INSTALL_FOR_AGENTS.md.
