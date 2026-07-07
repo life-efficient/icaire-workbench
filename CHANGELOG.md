@@ -13,6 +13,33 @@ agents must read and apply those actions after pulling the release.
 
 ### Verification
 
+## v0.1.10 - 2026-07-07
+
+### Changed
+
+- `icaire-fanout-tasks` now mirrors the BigBrain fanout scope contract: it
+  resolves the currently discussed task scope first, avoids broad queue fanout
+  unless explicitly requested, and launches Codex threads by default when
+  `codex_app.create_thread` is available.
+- `icaire-fanout-tasks` now treats copyable prompt blocks as a fallback only
+  when explicitly requested or when live thread creation is unavailable after
+  targeted tool discovery.
+- The `ICAIRE: Fanout Tasks` agent metadata now advertises thread launch as
+  the default behavior instead of prompt-only output.
+
+### Agent update actions
+
+- Pull this release and refresh installed ICAIRE skill symlinks, especially
+  `icaire-fanout-tasks`.
+- Verify `$icaire-fanout-tasks` resolves current-conversation task scope before
+  listing broad ICAIRE task queues.
+- Verify fanout attempts `codex_app.create_thread` before falling back to
+  copyable prompts.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+
 ## v0.1.9 - 2026-07-06
 
 ### Changed
