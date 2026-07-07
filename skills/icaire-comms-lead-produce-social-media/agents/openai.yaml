@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Comms Lead: Produce Social Media"
+  short_description: "Produce ICAIRE static infographics and Remotion motion graphics."
+  default_prompt: "Use $icaire-comms-lead-produce-social-media to create ICAIRE social campaign media as static infographic images and Remotion-rendered motion graphics, then verify and seed the media records."
