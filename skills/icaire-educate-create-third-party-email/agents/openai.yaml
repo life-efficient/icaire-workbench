@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Educate: Create Third-Party Email"
+  short_description: "Create partner forwarding email items."
+  default_prompt: "Use $icaire-educate-create-third-party-email to create partner-ready third_party_email campaign items for an ICAIRE Educate programme through the Educate MCP."

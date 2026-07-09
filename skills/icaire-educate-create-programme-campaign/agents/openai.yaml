@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Educate: Create Programme Campaign"
+  short_description: "Route full Educate campaign creation."
+  default_prompt: "Use $icaire-educate-create-programme-campaign to create a complete ICAIRE Educate programme campaign with emails, partner copy, social posts, media, MCP writes, and read-back verification."

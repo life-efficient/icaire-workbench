@@ -91,9 +91,14 @@ These skills are organized by the department or function most likely to use them
 | `icaire-comms-lead-draft-website-content` | Draft website pages, news updates, activity summaries, bios, initiative pages, and announcements. | Page copy, news item, activity summary, bio, initiative description, approval note. |
 | `icaire-comms-lead-draft-newsletter` | Draft newsletter issues with clear editorial framing and actionable links. | Subject lines, headlines, summaries, links, calls to action, issue structure. |
 | `icaire-comms-lead-draft-social-posts` | Draft social posts by channel and audience. | Post copy, hook options, hashtags when useful, visual brief, approval note. |
-| `icaire-comms-lead-prepare-social-post` | Prepare one complete social post package with copy, media, QR/link checks, and seed-ready metadata. | Post body, caption, description text, visual or video asset notes, QR validation, seed fields. |
-| `icaire-comms-lead-prepare-social-post-campaign` | Prepare multi-item social campaigns with planned dates, ordering, media variants, and seed-ready outreach records. | Campaign map, timeline, item list, media package, seed plan, verification notes. |
-| `icaire-comms-lead-produce-social-media` | Produce ICAIRE campaign media as static infographic images and Remotion motion graphics. | PNG/MP4 assets, QR validation, media seed rows, visual verification notes. |
+| `icaire-educate-create-programme-campaign` | Route a complete ICAIRE Educate programme campaign through the Educate MCP. | Campaign map, timeline, first-party emails, third-party emails, social posts, media, MCP read-back verification. |
+| `icaire-educate-create-campaign-email` | Apply the shared ICAIRE Educate email format for first-party and third-party campaign emails. | Subject, preview text, body markdown, CTA URL, logo/header note, ICAIRE signoff. |
+| `icaire-educate-create-first-party-email` | Create ICAIRE-owned Educate `sendable_email` campaign items. | Announcement and reminder emails, send dates, filters, MCP item verification. |
+| `icaire-educate-create-third-party-email` | Create partner-ready Educate `third_party_email` forwarding copy. | Partner-specific subject, forwarding angle, body markdown, no recipient variables, MCP item verification. |
+| `icaire-educate-find-campaign-partners` | Research and brief partners for ICAIRE Educate forwarding campaigns. | Recommended partners, relevance, audience fit, forwarding ask, third-party email angles. |
+| `icaire-educate-create-social-post` | Create complete Educate `social_post` campaign items. | Post body, caption, CTA, infographic, motion graphic, media upload, MCP read-back verification. |
+| `icaire-educate-create-social-infographic` | Create static ICAIRE Educate social campaign visuals. | Image asset, dimensions, CTA URL, QR verification, visual inspection. |
+| `icaire-educate-create-social-motion-graphic` | Create animated ICAIRE Educate social campaign assets. | MP4 asset, immediate CTA/QR visibility, gradual element reveals, frame inspection. |
 | `icaire-comms-lead-draft-announcement` | Draft official announcements for launches, visits, partnerships, events, reports, and publications. | Formal announcement, short web version, email version, quote placeholders, approval note. |
 | `icaire-comms-lead-review-engagement` | Review content and social performance with emphasis on engagement, learning, and next experiments. | Performance readout, what worked, what underperformed, likely causes, recommendations, experiment ideas. |
 

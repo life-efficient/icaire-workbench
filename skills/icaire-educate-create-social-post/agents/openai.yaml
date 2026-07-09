@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Educate: Create Social Post"
+  short_description: "Create complete Educate social posts."
+  default_prompt: "Use $icaire-educate-create-social-post to create a complete ICAIRE Educate social_post item with text, CTA, media, MCP upload, and read-back verification."

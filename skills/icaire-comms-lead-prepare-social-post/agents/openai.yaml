@@ -1,4 +1,0 @@
-interface:
-  display_name: "ICAIRE Comms Lead: Prepare Social Post"
-  short_description: "Prepare complete ICAIRE social post assets."
-  default_prompt: "Use $icaire-comms-lead-prepare-social-post to prepare one complete ICAIRE social post with copy, caption, visual or video media, QR/link validation, and seed-ready metadata."

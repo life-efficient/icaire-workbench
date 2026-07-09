@@ -1,4 +1,0 @@
-interface:
-  display_name: "ICAIRE Comms Lead: Prepare Social Post Campaign"
-  short_description: "Prepare multi-post ICAIRE social campaigns."
-  default_prompt: "Use $icaire-comms-lead-prepare-social-post-campaign to prepare a complete ICAIRE social campaign with planned posts, media variants, QR/link checks, and seed-ready ordering."
