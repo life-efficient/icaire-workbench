@@ -13,6 +13,43 @@ agents must read and apply those actions after pulling the release.
 
 ### Verification
 
+## v0.1.11 - 2026-07-09
+
+### Changed
+
+- Added an ICAIRE Educate campaign skill pack under `Comms` for MCP-backed
+  programme campaign creation, first-party emails, third-party partner emails,
+  partner discovery, social posts, static infographics, and motion graphics.
+- Replaced the older generic social post campaign/media skills with
+  Educate-specific skills that use the ICAIRE Educate MCP as the default
+  campaign, campaign-item, and media write path instead of SQL seed migrations.
+- Updated Educate campaign skill agent display names to use the `Comms:`
+  department prefix.
+
+### Agent update actions
+
+- Pull this release and refresh installed ICAIRE skill symlinks so the removed
+  `icaire-comms-lead-prepare-social-post`,
+  `icaire-comms-lead-prepare-social-post-campaign`, and
+  `icaire-comms-lead-produce-social-media` skills disappear.
+- Install or refresh the new Comms / ICAIRE Educate skills:
+  `icaire-educate-create-programme-campaign`,
+  `icaire-educate-create-campaign-email`,
+  `icaire-educate-create-first-party-email`,
+  `icaire-educate-create-third-party-email`,
+  `icaire-educate-find-campaign-partners`,
+  `icaire-educate-create-social-post`,
+  `icaire-educate-create-social-infographic`, and
+  `icaire-educate-create-social-motion-graphic`.
+- Verify Educate campaign work uses the ICAIRE Educate MCP write/read-back path
+  before falling back to migrations or manual SQL.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+- `python3 tests/test_whats_next_skill_sync.py`
+- `python3 tests/test_reportify_pdf.py` with optional PDF dependency skips
+
 ## v0.1.10 - 2026-07-07
 
 ### Changed
