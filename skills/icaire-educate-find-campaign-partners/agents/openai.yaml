@@ -1,4 +1,4 @@
 interface:
-  display_name: "ICAIRE Educate: Find Campaign Partners"
+  display_name: "Comms: ICAIRE Educate: Find Campaign Partners"
   short_description: "Research partners for Educate campaigns."
   default_prompt: "Use $icaire-educate-find-campaign-partners to identify relevant partner organisations and forwarding angles for an ICAIRE Educate campaign."

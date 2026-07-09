@@ -82,7 +82,7 @@ These skills are organized by the department or function most likely to use them
 | `icaire-cto-write-product-requirements` | Turn a product idea into clear requirements for technical delivery. | Users, use cases, user stories, acceptance criteria, non-functional requirements, release checklist. |
 | `icaire-ciso-conduct-security-review` | Review software, vendors, access, data handling, hosting, and deployment risk. | Security risk register, severity ratings, affected system, evidence, recommended fixes, go/no-go notes. |
 
-#### Comms / Content
+#### Comms
 
 | Skill | What it will do | Typical outputs |
 | --- | --- | --- |

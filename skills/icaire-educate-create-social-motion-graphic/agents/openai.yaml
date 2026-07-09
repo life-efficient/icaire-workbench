@@ -1,4 +1,4 @@
 interface:
-  display_name: "ICAIRE Educate: Create Social Motion Graphic"
+  display_name: "Comms: ICAIRE Educate: Create Social Motion Graphic"
   short_description: "Create animated Educate social assets."
   default_prompt: "Use $icaire-educate-create-social-motion-graphic to create an ICAIRE Educate MP4 with immediate CTA and QR visibility, gradual element reveals, and frame inspection."

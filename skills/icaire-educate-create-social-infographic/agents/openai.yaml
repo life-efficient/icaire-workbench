@@ -1,4 +1,4 @@
 interface:
-  display_name: "ICAIRE Educate: Create Social Infographic"
+  display_name: "Comms: ICAIRE Educate: Create Social Infographic"
   short_description: "Create static Educate campaign visuals."
   default_prompt: "Use $icaire-educate-create-social-infographic to create a branded ICAIRE Educate social image with CTA, registration QR where relevant, and visual inspection."
