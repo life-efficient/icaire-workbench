@@ -9,9 +9,18 @@ agents must read and apply those actions after pulling the release.
 
 ### Changed
 
+- Added `icaire-educate-review-social-posts` for step-by-step human review of
+  current ICAIRE Educate `social_post` campaign items, showing each post and
+  media before collecting approval or feedback.
+
 ### Agent update actions
 
+- Refresh installed ICAIRE skill symlinks so the new
+  `icaire-educate-review-social-posts` Comms skill is available.
+
 ### Verification
+
+- `python3 tests/check_skills.py`
 
 ## v0.1.11 - 2026-07-09
 

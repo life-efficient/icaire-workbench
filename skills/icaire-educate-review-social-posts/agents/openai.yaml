@@ -1,0 +1,4 @@
+interface:
+  display_name: "Comms: ICAIRE Educate: Review Social Posts"
+  short_description: "Review Educate social posts step by step."
+  default_prompt: "Use $icaire-educate-review-social-posts to walk me through the current ICAIRE Educate social posts one by one for review and feedback."

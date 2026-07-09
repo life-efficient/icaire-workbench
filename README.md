@@ -97,6 +97,7 @@ These skills are organized by the department or function most likely to use them
 | `icaire-educate-create-third-party-email` | Create partner-ready Educate `third_party_email` forwarding copy. | Partner-specific subject, forwarding angle, body markdown, no recipient variables, MCP item verification. |
 | `icaire-educate-find-campaign-partners` | Research and brief partners for ICAIRE Educate forwarding campaigns. | Recommended partners, relevance, audience fit, forwarding ask, third-party email angles. |
 | `icaire-educate-create-social-post` | Create complete Educate `social_post` campaign items. | Post body, caption, CTA, infographic, motion graphic, media upload, MCP read-back verification. |
+| `icaire-educate-review-social-posts` | Review current Educate `social_post` items one by one with user feedback before advancing. | Inline post and media review, approvals, requested edits, MCP read-back status, final review summary. |
 | `icaire-educate-create-social-infographic` | Create static ICAIRE Educate social campaign visuals. | Image asset, dimensions, CTA URL, QR verification, visual inspection. |
 | `icaire-educate-create-social-motion-graphic` | Create animated ICAIRE Educate social campaign assets. | MP4 asset, immediate CTA/QR visibility, gradual element reveals, frame inspection. |
 | `icaire-comms-lead-draft-announcement` | Draft official announcements for launches, visits, partnerships, events, reports, and publications. | Formal announcement, short web version, email version, quote placeholders, approval note. |
