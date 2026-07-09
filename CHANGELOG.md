@@ -9,6 +9,14 @@ agents must read and apply those actions after pulling the release.
 
 ### Changed
 
+### Agent update actions
+
+### Verification
+
+## v0.1.12 - 2026-07-09
+
+### Changed
+
 - Added `icaire-educate-review-social-posts` for step-by-step human review of
   current ICAIRE Educate `social_post` campaign items, showing each post and
   media before collecting approval or feedback.
