@@ -17,7 +17,7 @@ unless the user explicitly requests app/schema fallback work.
   `list_outreach_campaign_items`, `create_outreach_campaign_item`,
   `update_outreach_campaign_item`, and `upload_outreach_campaign_media`.
 - If the expected MCP tools appear missing or partially loaded, use the
-  `bigbrain-find-missing-tools` skill before concluding they are unavailable.
+  `find-missing-tools` skill before concluding they are unavailable.
 - Read the programme, cohort, workshop, registration page, or campaign facts
   from ICAIRE Educate MCP and ICAIRE context before drafting.
 - Confirm the registration URL before generating QR codes or final CTAs.

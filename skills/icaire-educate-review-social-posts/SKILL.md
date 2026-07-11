@@ -17,7 +17,7 @@ at a time. The core behavior is interactive review, not batch summarization.
   `update_outreach_campaign_item`, and media download or signed-url access when
   available.
 - If expected MCP tools are missing or only partly visible, use
-  `bigbrain-find-missing-tools` before concluding they are unavailable.
+  `find-missing-tools` before concluding they are unavailable.
 - If the user does not specify a campaign, list candidate campaigns with counts
   of `social_post` items and ask which campaign to review.
 
