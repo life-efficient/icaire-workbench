@@ -50,7 +50,8 @@ For each post:
    - if media cannot be displayed, provide the exact media names and access
      blocker
 4. Give a short review note covering CTA clarity, QR visibility, text/media
-   fit, factual risks, and obvious visual issues.
+   fit, factual risks, unnecessary operational detail, and obvious visual
+   issues.
 5. Stop and ask for the user's decision before moving on.
 
 Use a simple decision prompt:
@@ -88,6 +89,9 @@ Check each post for:
 - static and motion media present when expected
 - motion graphic CTA and QR visible immediately when relevant
 - text content present alongside visual media
+- audience-facing copy stays focused on the value, event essentials, and CTA;
+  remove seat-cap, equipment, charging, Wi-Fi, and similar logistical notes
+  unless they are essential to the specific post or explicitly requested
 - no unsupported partner, UNESCO, SDAIA, certificate, capacity, or endorsement
   claims
 - no obvious typography, cropping, contrast, or logo distortion issues
