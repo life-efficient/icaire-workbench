@@ -1,12 +1,12 @@
 # ICAIRE Workbench
 
-Copy this into your agent (Codex/Claude Code)
+Copy this into Claude Code
 
 ```text
 Install the ICAIRE workbench by following https://github.com/life-efficient/icaire-workbench/blob/main/INSTALL_FOR_AGENTS.md.
 ```
 
-This repo contains task-specific Codex skills for ICAIRE team workflows.
+This repo contains task-specific agent skills for ICAIRE team workflows.
 
 ## Skill Catalog
 
@@ -29,10 +29,10 @@ These are cross-team skills every ICAIRE team member should have available.
 | `icaire-roadmap-tasks` | Turn remote brain progress, responsibilities, blockers, and questions into assignable task pages. | Created tasks, suggested but uncreated tasks, existing-task review, verification report. |
 | `icaire-team-onboarding` | Onboard an ICAIRE teammate after setup, update their profile, and capture first tasks. | Profile update, ready or underspecified task pages, setup blockers, verification read-back. |
 | `icaire-whats-next` | Fetch the authenticated member's ICAIRE tasks and summarize the next work as a numbered list split by execution mode. | Ready agent/interactive work, user-only actions, blocked/waiting tasks, clarification list. |
-| `icaire-fanout-tasks` | Launch Codex threads from ICAIRE task pages using self-contained handoff prompts. | Launched threads, user-only actions, needs-specification list. |
+| `icaire-fanout-tasks` | Launch agent work sessions from ICAIRE task pages using self-contained handoff prompts. | Launched sessions, user-only actions, needs-specification list. |
 | `icaire-status` | Fetch the authenticated member's ICAIRE tasks and summarize status across open, waiting, blocked, and completed work when requested. | Task counts, ready tasks, blocked items, waiting items, recommended focus. |
 | `icaire-plan-standup` | Prepare a standup run-through from the member's recent completed work, active tasks, blockers, and follow-up context. | Achievements from the last 24 hours, possible mentions, blockers, today's focus, suggested script. |
-| `sync-board-and-brain` | Reconcile ICAIRE Board with the remote brain from Board state, brain tasks, and recent ICAIRE-relevant Codex threads. | Proposed Board writes, proposed brain writes, conflicts, skipped items, verification report. |
+| `sync-board-and-brain` | Reconcile ICAIRE Board with the remote brain from Board state, brain tasks, and recent ICAIRE-relevant agent sessions. | Proposed Board writes, proposed brain writes, conflicts, skipped items, verification report. |
 | `icaire-page-visibility` | Inspect or change public visibility for one ICAIRE remote-brain page when a dedicated visibility capability is available. | Final visibility, public URL when published, or exact missing capability if publication tooling is unavailable. |
 | `icaire-dashboard` | Open the remote ICAIRE dashboard in the user's browser. | Browser tab at the auth-gated ICAIRE dashboard, dashboard URL fallback. |
 | `icaire-skill-catalog` | Show the ICAIRE workbench catalog and install additional role-specific skills from this repo later. | Catalog by function, role-specific recommendations, installed skill symlinks, verification report. |
@@ -43,8 +43,8 @@ These are cross-team skills every ICAIRE team member should have available.
 
 | Skill | What it will do | Typical outputs |
 | --- | --- | --- |
-| `icaire-reportify` | Available in Codex as `ICAIRE: Reportify`; turns ICAIRE notes, updates, evidence, risks, and source material into structured reports for internal and external audiences. | Status report, executive update, partner-facing report, UNESCO/SDAIA-facing report, missing-info list, PDF. |
-| `icaire-deckify` | Available in Codex as `ICAIRE: Deckify`; builds or improves presentation decks for leadership, partners, workshops, reports, internal sessions, or public events. | Slide outline, slide copy, speaker notes, visual structure, executive polish pass, visual QA. |
+| `icaire-reportify` | Turns ICAIRE notes, updates, evidence, risks, and source material into structured reports for internal and external audiences. | Status report, executive update, partner-facing report, UNESCO/SDAIA-facing report, missing-info list, PDF. |
+| `icaire-deckify` | Builds or improves presentation decks for leadership, partners, workshops, reports, internal sessions, or public events. | Slide outline, slide copy, speaker notes, visual structure, executive polish pass, visual QA. |
 
 #### Language / Documents
 
