@@ -1,6 +1,6 @@
 ---
 name: icaire-educate-review-social-posts
-description: Run a step-by-step human review of current ICAIRE Educate social_post campaign items, showing each post and its media one at a time, collecting user approval or feedback before moving to the next post, and applying requested changes through the ICAIRE Educate MCP. Use when the user asks to review current social posts, walk through social campaign posts, approve campaign visuals, inspect Educate social_post items, or give feedback on planned ICAIRE Educate posts.
+description: Run a step-by-step human review of current ICAIRE Educate social_post campaign items, showing each post with every attached media item, including both static images and motion graphics, collecting user approval or feedback before moving to the next post, and applying requested changes through the ICAIRE Educate MCP. Use when the user asks to review current social posts, walk through social campaign posts, approve campaign visuals, inspect Educate social_post items, or give feedback on planned ICAIRE Educate posts.
 ---
 
 # ICAIRE Educate: Review Social Posts
@@ -23,10 +23,11 @@ at a time. The core behavior is interactive review, not batch summarization.
 
 ## Review Setup
 
-1. Fetch the selected campaign with `social_post` items and media.
+1. Fetch the selected campaign with `social_post` items and the complete media
+   collection attached to each item. Do not stop after the first media result.
 2. Sort by `publish_date` first, then `sequence_order`, then creation time.
 3. Build a compact review queue with item name, status, platform, date, caption,
-   body, and media.
+   body, and a complete media inventory for that item.
 4. Do not rewrite, update, publish, archive, or delete anything before the user
    reviews the relevant item and asks for that change.
 
@@ -43,12 +44,21 @@ For each post:
    - caption
    - post body
    - CTA URL or QR target if known
-3. Display the media inline whenever possible:
+3. Display **every media item attached to the post** inline whenever possible:
+   - always show both the static image and the motion graphic when both exist
+   - show all variants and attachments, not only the first result, thumbnail,
+     preview, or a single representative asset
+   - label each asset with its exact media name and type so the user can review
+     the static and motion versions separately
    - use signed image/video URLs directly when available
    - use local downloaded files with absolute paths when the app requires local
      display
-   - if media cannot be displayed, provide the exact media names and access
-     blocker
+   - for motion graphics, embed or link the playable video rather than showing
+     only its poster frame or thumbnail
+   - if any media item cannot be displayed, still show every displayable item
+     and provide the exact name, type, and access blocker for each missing item
+   - if only one media type is attached, explicitly state which expected static
+     image or motion graphic is missing
 4. Give a short review note covering CTA clarity, QR visibility, text/media
    fit, factual risks, and obvious visual issues.
 5. Stop and ask for the user's decision before moving on.
