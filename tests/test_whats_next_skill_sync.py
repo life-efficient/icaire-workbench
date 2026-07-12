@@ -12,8 +12,11 @@ BIGBRAIN_AGENT = BIGBRAIN_ROOT / "skills" / "bigbrain-whats-next" / "agents" / "
 
 
 SHARED_SKILL_SEMANTICS = [
-    "Call `tasks/list` twice by default: first with `status: \"in_progress\"`",
-    "For \"my tasks\" or \"assigned to me\", pass `assignee: \"me\"`.",
+    "Call `tasks/list` twice by default, scoped to the authenticated member:",
+    "`status: \"in_progress\", assignee: \"me\"`",
+    "For a generic request such as \"what's next\"",
+    "Omit `assignee` only when the user explicitly asks for all-team",
+    "Never issue an unscoped `tasks/list` call by default.",
     "Treat `readiness` and `execution_mode` as useful hints, then read the task",
     "If `## Open Questions` contains substantive questions",
     "unless the task is clearly an interactive guided session whose purpose is to",
@@ -25,6 +28,8 @@ SHARED_SKILL_SEMANTICS = [
 ]
 
 SHARED_AGENT_SEMANTICS = [
+    "always passing assignee=me by default",
+    "Omit the assignee filter only when the user explicitly requests an all-team view",
     "Treat readiness and execution_mode as hints, then read each task body",
     "if Open Questions contains substantive questions",
     "even if frontmatter says ready",
