@@ -13,6 +13,27 @@ agents must read and apply those actions after pulling the release.
 
 ### Verification
 
+## v0.1.13 - 2026-07-12
+
+### Changed
+
+- Updated `icaire-educate-review-social-posts` to display every media attachment
+  for each reviewed post, including both static images and playable motion
+  graphics, instead of selecting only one representative asset.
+- Added explicit media labels and missing-media reporting so agents identify
+  unavailable static or motion assets without hiding the remaining visuals.
+
+### Agent update actions
+
+- Pull this release and refresh installed ICAIRE skill symlinks so
+  `icaire-educate-review-social-posts` uses the complete-media review contract.
+- When reviewing an ICAIRE Educate social post, show every attached asset and
+  verify both the static image and motion graphic are present when expected.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+
 ## v0.1.12 - 2026-07-09
 
 ### Changed
