@@ -13,6 +13,27 @@ agents must read and apply those actions after pulling the release.
 
 ### Verification
 
+## v0.1.14 - 2026-07-15
+
+### Added
+
+- Added `icaire-educate-publish-zoom-recording` as a guarded recovery workflow
+  for finding the correct Zoom recording, publishing it without learner
+  authentication or on-demand registration, and attaching it to the matching
+  ICAIRE Educate live session.
+
+### Agent update actions
+
+- Pull this release and refresh installed ICAIRE skill symlinks so
+  `icaire-educate-publish-zoom-recording` is available.
+- Ensure the Zoom MCP is configured for recording discovery and the ICAIRE
+  Educate MCP exposes the protected `publish_zoom_recording` operation.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+- `python3 /Users/hq/.codex/skills/.system/skill-creator/scripts/quick_validate.py skills/icaire-educate-publish-zoom-recording`
+
 ## v0.1.13 - 2026-07-12
 
 ### Changed
