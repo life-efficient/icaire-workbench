@@ -1,0 +1,4 @@
+interface:
+  display_name: "Educate: Publish Zoom Recording"
+  short_description: "Publish a Zoom recording to an Educate session."
+  default_prompt: "Use $icaire-educate-publish-zoom-recording to recover and publish the correct Zoom cloud recording for an ICAIRE Educate live session."
