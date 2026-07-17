@@ -13,6 +13,31 @@ agents must read and apply those actions after pulling the release.
 
 ### Verification
 
+## v0.1.16 - 2026-07-17
+
+### Changed
+
+- Updated `icaire-learn-reply-to-forum-posts` so its default queue excludes
+  instructor, administrator, and OAuth-resolved active-identity prompts while
+  retaining learner threads that have only peer replies.
+- Clarified that staff-authored prompts are included only for explicit
+  engagement, moderation, or staff-prompt review requests, reducing unnecessary
+  retrieval and drafting work.
+
+### Agent update actions
+
+- Pull this release and refresh installed ICAIRE skill symlinks so
+  `icaire-learn-reply-to-forum-posts` uses the learner-only default queue.
+- When retrieving unanswered discussions, exclude staff-authored top-level
+  prompts using explicit author roles and OAuth-resolved identity; do not infer
+  staff identity from names or writing style.
+- Keep learner-authored threads queued until an instructor or administrator has
+  replied, even when another learner has already responded.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+
 ## v0.1.15 - 2026-07-17
 
 ### Added
