@@ -13,6 +13,30 @@ agents must read and apply those actions after pulling the release.
 
 ### Verification
 
+## v0.1.15 - 2026-07-17
+
+### Added
+
+- Added `icaire-learn-reply-to-forum-posts`, an ICAIRE Educate MCP-backed
+  workflow for retrieving learner discussion threads, drafting batches of
+  varied instructor responses, obtaining exact human approval, and sending
+  only approved replies with post-send verification.
+
+### Agent update actions
+
+- Pull this release and refresh installed ICAIRE skill symlinks so
+  `icaire-learn-reply-to-forum-posts` is available to Abdullah and other
+  ICAIRE agents.
+- Ensure the ICAIRE Educate MCP is connected through OAuth and exposes
+  `list_cohorts`, `list_cohort_forum_posts`, and
+  `reply_to_cohort_forum_post` for identity-resolved forum work.
+- Keep the human approval gate: review the complete reply batch and send only
+  the exact drafts explicitly approved by the user.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+
 ## v0.1.14 - 2026-07-15
 
 ### Added
