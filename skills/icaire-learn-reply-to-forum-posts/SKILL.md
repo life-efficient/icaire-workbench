@@ -17,6 +17,10 @@ threads with a hard human approval gate before every write.
   `reply_to_cohort_forum_post`; use `find-missing-tools` when the tool surface
   is incomplete.
 - Default to at most 10 unanswered top-level threads, oldest first.
+- Exclude top-level posts authored by an instructor, administrator, or the
+  OAuth-resolved active identity from the default reply queue.
+- Keep learner-authored threads in the queue when peers have replied but no
+  instructor or administrator has replied.
 - Draft genuinely varied responses rather than copying repeated wording
   verbatim across learners.
 - When explaining where to find something, include a Markdown link to the
@@ -32,10 +36,23 @@ threads with a hard human approval gate before every write.
    - resolve the requested cohort; if none was named and several are relevant,
      show the choices and ask which one to use
    - call `list_cohort_forum_posts` with `unanswered_only: true` by default
+   - use a supported server-side author filter when available to exclude
+     top-level posts by instructors, administrators, or the OAuth-resolved
+     active identity; otherwise filter them locally before loading full detail
+   - treat staff-authored top-level posts as prompts to monitor, not learner
+     messages needing instructor replies; include them only when the user asks
+     to review staff prompts, engagement, moderation, or replies to them
+   - preserve learner-authored threads when learner peers have replied; for
+     this queue, a thread is answered only after an instructor or administrator
+     response, not merely because any reply exists
+   - determine staff authorship from explicit author role and OAuth-resolved
+     identity, never from writing style or a guessed name
    - select at most 10 top-level threads and sort them oldest first
    - include answered threads only when requested and label them as follow-ups
    - keep exact post IDs internally, but show stable labels such as `R1`, `R2`
-   - Anti-patterns: mixing cohorts without consent, replying to nested IDs,
+   - Anti-patterns: mixing cohorts without consent, queueing our own admin
+     prompt, treating a peer reply as an instructor answer, guessing identity,
+     loading full staff threads only to discard them, replying to nested IDs,
      silently including answered threads, bypassing the MCP
 2. Draft distinct replies:
    - read each full thread, including replies, author role, timestamps, and
@@ -80,6 +97,9 @@ threads with a hard human approval gate before every write.
 ## Anti-Patterns
 
 - Sending anything before explicit approval of the exact displayed draft.
+- Queueing an instructor's or administrator's own discussion prompt as a
+  learner message needing a reply.
+- Removing a learner thread solely because another learner replied.
 - Replying to a nested reply ID or starting a new discussion instead.
 - Reusing identical prose across multiple learners.
 - Claiming success without MCP read-back verification.
@@ -87,7 +107,7 @@ threads with a hard human approval gate before every write.
 
 ## Output
 
-Before approval, report the cohort and queue scope, numbered full drafts,
+Before approval, report the cohort and learner-only queue scope, numbered full drafts,
 missing context or private follow-ups, confirmation that nothing was sent, and
 the available approval choices.
 
