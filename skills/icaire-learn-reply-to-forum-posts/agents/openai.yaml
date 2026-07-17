@@ -1,0 +1,4 @@
+interface:
+  display_name: "Educate: Reply to Forum Posts"
+  short_description: "Draft and approve forum reply batches."
+  default_prompt: "Use $icaire-learn-reply-to-forum-posts to draft replies to unanswered ICAIRE Educate forum posts for my approval."
