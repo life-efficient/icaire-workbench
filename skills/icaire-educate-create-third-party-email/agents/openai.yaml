@@ -1,4 +1,4 @@
 interface:
   display_name: "Comms: ICAIRE Educate: Create Third-Party Email"
-  short_description: "Create partner forwarding email items."
-  default_prompt: "Use $icaire-educate-create-third-party-email to create partner-ready third_party_email campaign items for an ICAIRE Educate programme through the Educate MCP."
+  short_description: "Create partner emails with optional tracked links."
+  default_prompt: "Use $icaire-educate-create-third-party-email to create a partner-ready third_party_email through the Educate MCP, allowing no link when none is needed and verifying each included link renders as a clickable HTTP(S) anchor eligible for click tracking."

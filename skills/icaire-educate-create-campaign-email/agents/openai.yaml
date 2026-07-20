@@ -1,4 +1,4 @@
 interface:
   display_name: "Comms: ICAIRE Educate: Create Campaign Email"
-  short_description: "Shared Educate campaign email format."
-  default_prompt: "Use $icaire-educate-create-campaign-email to draft an ICAIRE Educate campaign email with logo/header guidance, a clear CTA, and ICAIRE signoff."
+  short_description: "Draft Educate emails with optional tracked links."
+  default_prompt: "Use $icaire-educate-create-campaign-email to draft an ICAIRE Educate campaign email, allowing no link when none is needed and verifying that every included link renders as a valid clickable HTTP(S) link eligible for click tracking."

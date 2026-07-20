@@ -1,4 +1,4 @@
 interface:
   display_name: "Comms: ICAIRE Educate: Create First-Party Email"
-  short_description: "Create ICAIRE sendable campaign emails."
-  default_prompt: "Use $icaire-educate-create-first-party-email to create ICAIRE Educate sendable_email campaign items for announcements and reminders through the Educate MCP."
+  short_description: "Create sendable emails with optional tracked links."
+  default_prompt: "Use $icaire-educate-create-first-party-email to create an ICAIRE Educate sendable_email through the Educate MCP, allowing no link when none is needed and verifying each included link renders as a clickable HTTP(S) anchor eligible for click tracking."
