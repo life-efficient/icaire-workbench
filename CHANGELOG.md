@@ -13,6 +13,33 @@ agents must read and apply those actions after pulling the release.
 
 ### Verification
 
+## v0.1.17 - 2026-07-20
+
+### Fixed
+
+- Restored Codex as the recommended, first-class ICAIRE workbench runtime while
+  retaining Claude Code as a separately documented supported alternative.
+- Added prominent Claude Code warnings for manual MCP registration, its
+  separate `~/.claude/skills` directory, and the additional native-Windows Git
+  Bash setup.
+- Replaced the Claude-only install regression test with dual-runtime checks
+  that protect the Codex recommendation and the required Claude caveats.
+
+### Agent update actions
+
+- Pull this release before running a new ICAIRE workbench installation and use
+  the Codex path by default unless the user explicitly chooses Claude Code.
+- For Codex, install skills under `${CODEX_HOME:-~/.codex}/skills` and let
+  Codex register, authenticate, and verify the ICAIRE Cortex MCP server.
+- For Claude Code, install skills separately under `~/.claude/skills` and tell
+  the user that MCP registration and authentication require the explicitly
+  marked manual steps; on native Windows, also apply the Git Bash warning.
+
+### Verification
+
+- `python3 -m unittest tests.test_install_guide`
+- `python3 tests/check_skills.py`
+
 ## v0.1.16 - 2026-07-17
 
 ### Changed
