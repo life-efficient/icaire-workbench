@@ -1,12 +1,14 @@
 # ICAIRE Workbench
 
-Copy this into Claude Code
+Copy this into Codex (recommended) or Claude Code
 
 ```text
 Install the ICAIRE workbench by following https://github.com/life-efficient/icaire-workbench/blob/main/INSTALL_FOR_AGENTS.md.
 ```
 
-This repo contains task-specific agent skills for ICAIRE team workflows.
+This repo contains task-specific agent skills for ICAIRE team workflows. Codex
+is the recommended, first-class setup; Claude Code is also supported with the
+additional manual steps called out in the install guide.
 
 ## Skill Catalog
 

@@ -2,24 +2,48 @@
 
 Follow this file exactly. Own the setup end to end, run the technical steps for
 the user, and keep the interaction non-technical. The user should only need to
-approve operating-system prompts and complete browser authentication.
+approve operating-system prompts, complete browser authentication, and perform
+the explicitly marked Claude Code steps.
 
-## 1. Confirm the runtime
+## 1. Choose and confirm the runtime
 
-This installer requires **Claude Code**, the terminal-based coding agent. The
-Claude website, Claude desktop app, or a normal Claude chat is not sufficient
-because this setup needs terminal access, local skills, and MCP configuration.
+The ICAIRE workbench supports **Codex and Claude Code**.
+**Codex is the recommended, first-class setup** because it can install and verify the ICAIRE
+MCP server from the working session and uses the workbench's primary skill and
+automation paths.
 
-Before changing the machine, run:
+Claude Code is supported as a separate alternative. A normal Claude browser
+chat or the Claude desktop app is not sufficient because this setup needs
+terminal access, local skills, and MCP configuration.
+
+> [!WARNING]
+> **Claude Code requires extra manual setup.** Claude Code cannot install its
+> own MCP servers from the agent session, so the user must complete the manual
+> MCP registration and authentication steps in section 6. Claude Code also
+> uses a different skills directory: `~/.claude/skills` instead of Codex's
+> `${CODEX_HOME:-~/.codex}/skills`.
+
+Confirm exactly one supported runtime before changing the machine:
+
+### Codex (recommended)
+
+```sh
+codex --version
+```
+
+Also confirm the current Codex session can run shell commands and read local
+files.
+
+### Claude Code (alternative)
 
 ```sh
 claude --version
 claude doctor
 ```
 
-Also confirm that the current session can run shell commands and read local
-files. If either command is unavailable, stop and help the user install or open
-Claude Code. Do not continue from a normal Claude chat.
+Confirm that the current session can run shell commands and read local files.
+If either command is unavailable, stop and help the user install or open Claude
+Code. Do not continue from a normal Claude chat.
 
 ## 2. Detect the operating system and install prerequisites
 
@@ -28,8 +52,7 @@ CLI manually when the package manager can do it.
 
 ### Windows
 
-Claude Code on native Windows requires Git for Windows and uses Git Bash. From
-PowerShell, check and install Git for Windows and GitHub CLI:
+From PowerShell, check and install Git for Windows and GitHub CLI:
 
 ```powershell
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
@@ -42,8 +65,13 @@ if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
 ```
 
 If either package was installed, close and reopen the terminal so `PATH` is
-refreshed. Continue in Git Bash, not Command Prompt. If Claude Code cannot find
-Git Bash automatically, set its path in PowerShell before restarting it:
+refreshed.
+
+> [!WARNING]
+> **Claude Code on native Windows needs additional setup.** Continue in Git
+> Bash, not Command Prompt. If Claude Code cannot find Git Bash, set
+> `CLAUDE_CODE_GIT_BASH_PATH` manually in PowerShell before restarting Claude
+> Code.
 
 ```powershell
 $env:CLAUDE_CODE_GIT_BASH_PATH="C:\Program Files\Git\bin\bash.exe"
@@ -54,18 +82,19 @@ $env:CLAUDE_CODE_GIT_BASH_PATH="C:\Program Files\Git\bin\bash.exe"
 )
 ```
 
-In the reopened Git Bash session, verify:
+Verify Git and GitHub CLI in the reopened terminal. Also verify the selected
+agent runtime:
 
 ```sh
 git --version
 gh --version
-claude --version
+codex --version   # Codex setup
+claude --version  # Claude Code setup
 ```
 
-If `winget` is unavailable, open the official Git for Windows and GitHub CLI
-install pages for the user, let them complete those installers, then reopen Git
-Bash and rerun the verification commands. Do not proceed until all three
-commands work.
+Only run the line for the selected runtime. If `winget` is unavailable, open
+the official Git for Windows and GitHub CLI install pages for the user, let
+them complete those installers, then reopen the terminal and verify again.
 
 ### macOS
 
@@ -74,7 +103,6 @@ command -v git >/dev/null || xcode-select --install
 command -v gh >/dev/null || brew install gh
 git --version
 gh --version
-claude --version
 ```
 
 ### Linux or WSL
@@ -85,7 +113,6 @@ then verify:
 ```sh
 git --version
 gh --version
-claude --version
 ```
 
 ## 3. Authenticate GitHub with the device flow
@@ -149,8 +176,57 @@ git status -sb
 
 ## 5. Install the skills
 
-Claude Code discovers personal skills under `~/.claude/skills`. Copy the
-workbench skills there so the same method works on Windows, macOS, and Linux:
+Clone or update the public companion skill pack first:
+
+```sh
+mkdir -p ~/projects
+if [ -d ~/projects/Everyday-Skills/.git ]; then
+  cd ~/projects/Everyday-Skills
+  git pull --ff-only
+else
+  cd ~/projects
+  gh repo clone life-efficient/Everyday-Skills
+fi
+```
+
+Read `~/projects/Everyday-Skills/INSTALL_FOR_AGENTS.md` and apply the path for
+the selected runtime. Do not silently apply instructions for another runtime.
+
+### Codex (recommended)
+
+Codex discovers personal skills under `${CODEX_HOME:-~/.codex}/skills`.
+Install the ICAIRE skills there:
+
+```sh
+cd ~/projects/ICAIRE/icaire-workbench
+CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
+mkdir -p "$CODEX_HOME/skills"
+
+for skill_dir in skills/*; do
+  test -f "$skill_dir/SKILL.md" || continue
+  skill_name="$(basename "$skill_dir")"
+  target="$CODEX_HOME/skills/$skill_name"
+  rm -rf "$target"
+  cp -R "$skill_dir" "$target"
+  printf 'Installed %s\n' "$skill_name"
+done
+```
+
+Verify:
+
+```sh
+CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
+test -f "$CODEX_HOME/skills/icaire-team-onboarding/SKILL.md"
+test -f "$CODEX_HOME/skills/icaire-whats-next/SKILL.md"
+test -f "$CODEX_HOME/skills/icaire-check-update/SKILL.md"
+```
+
+### Claude Code (alternative)
+
+> [!WARNING]
+> Claude Code does not read Codex's skill directory. Install the same skills
+> separately under `~/.claude/skills`; placing them only under `~/.codex/skills`
+> will leave them unavailable in Claude Code.
 
 ```sh
 cd ~/projects/ICAIRE/icaire-workbench
@@ -166,24 +242,7 @@ for skill_dir in skills/*; do
 done
 ```
 
-Clone or update the public companion skill pack and follow its installer too:
-
-```sh
-mkdir -p ~/projects
-if [ -d ~/projects/Everyday-Skills/.git ]; then
-  cd ~/projects/Everyday-Skills
-  git pull --ff-only
-else
-  cd ~/projects
-  gh repo clone life-efficient/Everyday-Skills
-fi
-```
-
-Read `~/projects/Everyday-Skills/INSTALL_FOR_AGENTS.md` and apply the Claude
-Code path from that guide. Do not silently apply instructions for another
-runtime.
-
-Verify the ICAIRE skills:
+Verify:
 
 ```sh
 test -f ~/.claude/skills/icaire-team-onboarding/SKILL.md
@@ -193,8 +252,29 @@ test -f ~/.claude/skills/icaire-check-update/SKILL.md
 
 ## 6. Add the ICAIRE Cortex MCP server
 
-Register the remote server at user scope so it is available in future Claude
-Code sessions:
+### Codex (recommended)
+
+Let Codex own registration, authentication, and verification:
+
+```sh
+codex mcp add icaire \
+  --url https://icaire-cortex-server-production.up.railway.app/mcp
+codex mcp login icaire
+codex mcp get icaire
+codex mcp list
+```
+
+Open the resulting OAuth page for the user, let them approve access, then
+return to Codex and confirm the server is enabled. Start a fresh Codex session
+after authentication so the full tool surface is available.
+
+### Claude Code (alternative; manual)
+
+> [!WARNING]
+> Claude Code cannot install its own MCP servers from the agent session. The
+> user must manually run the following commands, then use Claude Code's `/mcp`
+> menu to finish authentication. This is an extra setup step that is not
+> required in the recommended Codex flow.
 
 ```sh
 claude mcp add --transport http --scope user icaire \
@@ -206,20 +286,13 @@ claude mcp list
 Open the `/mcp` menu in Claude Code, select `icaire`, and start authentication.
 Open the resulting OAuth link for the user. If the browser does not open
 automatically, clearly provide the link and any one-time code shown by the
-flow. Let the user approve access, then return to Claude Code and confirm the
-server is connected.
-
-Start a fresh Claude Code session after authentication and run:
-
-```sh
-claude mcp get icaire
-claude mcp list
-```
+flow. After approval, start a fresh Claude Code session and rerun
+`claude mcp get icaire` and `claude mcp list`.
 
 ## 7. Verify ICAIRE access
 
-In the fresh session, confirm the ICAIRE MCP tools are available. Make harmless
-read calls in this order:
+In a fresh session for the selected runtime, confirm the ICAIRE MCP tools are
+available. Make harmless read calls in this order:
 
 1. `me`
 2. `read` for `index.md`
@@ -243,11 +316,14 @@ answers to recommend the most relevant role-specific skills from `README.md`.
 
 The installation is complete only when:
 
-- the session is confirmed to be Claude Code, not a normal Claude chat;
-- Windows users have working Git for Windows, Git Bash, and GitHub CLI;
+- the session is confirmed to be Codex or Claude Code, not a normal Claude
+  chat;
+- Windows users have working Git for Windows and GitHub CLI, plus Git Bash when
+  using Claude Code;
 - GitHub device OAuth and private-repository access are verified;
-- the ICAIRE and Everyday Skills packs are installed;
-- `claude mcp list` shows the `icaire` server;
-- ICAIRE MCP OAuth is complete in `/mcp`;
+- the ICAIRE and Everyday Skills packs are installed in the selected runtime's
+  correct skills directory;
+- the selected runtime shows the `icaire` MCP server;
+- ICAIRE MCP OAuth is complete;
 - the harmless MCP read checks succeed in a fresh session; and
 - team onboarding has run for an active ICAIRE member.
