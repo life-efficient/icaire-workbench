@@ -9,9 +9,19 @@ agents must read and apply those actions after pulling the release.
 
 ### Changed
 
+- Retired the repo-owned `icaire-ingest-granola` scheduler. Granola discovery
+  now belongs to the single machine-wide BigBrain router; ICAIRE continues to
+  own its destination profile, filing rules, and meeting-ingest policy.
+
 ### Agent update actions
 
+- Remove the active `icaire-ingest-granola` automation and keep any rollback
+  copy outside the live Codex automation root. Do not restore it during future
+  workbench updates.
+
 ### Verification
+
+- `python3 tests/check_skills.py`
 
 ## v0.1.14 - 2026-07-15
 

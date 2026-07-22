@@ -13,13 +13,11 @@ README = ROOT / "README.md"
 DEFAULT_AUTOMATIONS = {
     "icaire-check-update",
     "icaire-prepare-standup",
-    "icaire-ingest-granola",
     "icaire-share-updates",
     "sync-board-and-brain",
 }
 AUTOMATION_RRULES = {
     "icaire-share-updates": "FREQ=DAILY;BYHOUR=8;BYMINUTE=0;BYSECOND=0",
-    "icaire-ingest-granola": "FREQ=DAILY;BYHOUR=8;BYMINUTE=10;BYSECOND=0",
     "sync-board-and-brain": "FREQ=DAILY;BYHOUR=8;BYMINUTE=20;BYSECOND=0",
     "icaire-prepare-standup": "FREQ=DAILY;BYHOUR=8;BYMINUTE=30;BYSECOND=0",
     "icaire-check-update": "FREQ=DAILY;BYHOUR=8;BYMINUTE=50;BYSECOND=0",

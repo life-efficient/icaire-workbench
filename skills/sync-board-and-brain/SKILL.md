@@ -23,8 +23,9 @@ Reconcile the ICAIRE Board execution view with the remote ICAIRE brain.
 - Scan recent Codex threads available to this agent runtime, not only the
   current thread. Include only ICAIRE-relevant progress, decisions, blockers,
   open questions, and concrete next actions.
-- Do not call Granola from this workflow. Granola ingestion belongs to the
-  dedicated ICAIRE Granola automation.
+- Do not call Granola from this workflow. Granola discovery belongs to the
+  single machine-wide BigBrain router; this workbench owns ICAIRE destination
+  policy, not another scheduler.
 - Use review-then-apply. Present proposed brain and Board changes first, then
   apply only after the user confirms or the invoking automation explicitly
   provides approval.

@@ -91,11 +91,15 @@ This skill guarantees:
      `${CODEX_HOME:-$HOME/.codex}/automations/<automation-id>/automation.toml`
    - refresh repo-owned installed copies
    - preserve locally customized automation definitions before replacing them
+   - never restore `icaire-ingest-granola`; Granola discovery is owned by the
+     single machine-wide BigBrain router and ICAIRE contributes only its
+     approved destination profile and ingestion policy
 10. Apply every relevant changelog `Agent update actions` item:
     - install newly added skills
     - refresh changed skills
     - install or refresh added automations
     - remove stale repo-owned skills or automations when instructed
+    - keep rollback copies outside the live Codex automation root
     - run required verification commands
 11. Verify:
     - run `python3 tests/check_skills.py --active-install`

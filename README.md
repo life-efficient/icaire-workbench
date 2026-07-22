@@ -135,8 +135,6 @@ skills/
 automations/
   icaire-share-updates/
     automation.toml
-  icaire-ingest-granola/
-    automation.toml
   sync-board-and-brain/
     automation.toml
   icaire-prepare-standup/
@@ -146,3 +144,7 @@ automations/
 ```
 
 The install guide is the source of truth for agent setup.
+
+Granola discovery is intentionally not packaged here. One machine-wide
+BigBrain router discovers each meeting once and applies ICAIRE's approved brain
+profile and ingestion policy when ICAIRE is the destination.
