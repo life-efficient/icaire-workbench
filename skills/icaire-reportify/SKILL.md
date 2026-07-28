@@ -1,163 +1,162 @@
 ---
 name: icaire-reportify
-description: Turn ICAIRE notes, updates, evidence, risks, and source material into polished structured reports and PDF deliverables. Use when preparing status reports, executive updates, partner-facing reports, UNESCO/SDAIA-facing reports, policy-style briefs, or missing-information lists.
+description: Turn ICAIRE evidence and source material into audience-fit reports and visually integrated PDF deliverables. Use when preparing analyses, executive updates, decision briefs, operational handoffs, partner reports, policy briefs, or missing-information reports.
 ---
 
 # ICAIRE Reportify
 
-Use this skill to turn scattered ICAIRE material into a report that a leader,
-teammate, partner, or external audience can review, send, or use to request
-missing details. The default deliverable is a polished PDF plus a concise chat
-summary.
+Design and render an evidence-led ICAIRE report whose structure follows the reader's decision, not a fixed template.
 
-## Contract
+## Contract Checklist
 
-- Start from the report audience, date range, and decision or update need.
-- Use BigBrain or the ICAIRE MCP connector for ICAIRE facts, people, meetings,
-  initiatives, source context, and prior language when the user has not supplied
-  enough material.
-- Separate confirmed facts from assumptions, inferred status, and open
-  questions.
-- Keep the report format appropriate to the audience: concise for executive
-  readers, more detailed for operational handoff, and carefully worded for
-  external UNESCO, SDAIA, ministry, or partner audiences.
-- Produce a visually polished PDF when the user asks for a report unless they
-  explicitly request chat-only output.
-- Put the canonical ICAIRE and UNESCO lockups at the top of report PDFs when
-  the repo assets are available.
-- End with the information still needed if the source material is incomplete.
+- Identify the audience, reporting period, decision need, and confidentiality before choosing a structure.
+- Choose a report archetype as a starting point, then change it when the evidence requires a different reading order.
+- Separate confirmed facts from assumptions, inference, causal claims, risks, and open questions.
+- Place every useful visualization next to the claim it supports, with an analytical caption.
+- Treat figures the user identifies as essential as required report content.
+- Prefer the ordered-block JSON model for new reports; preserve legacy JSON only when maintaining an existing report.
+- Render a polished PDF, inspect the first page plus every dense or figure page, and fix clipping, illegibility, or orphaned captions.
+- Use the ICAIRE green `#4A9549` and local untracked ICAIRE/UNESCO lockups when available.
+- End with specific source limits or missing information when the evidence is incomplete.
 
 ## Workflow
 
-1. Identify the requested report type, audience, reporting period, and expected
-   level of detail.
-2. Gather the source material the user provided. If key ICAIRE context is
-   missing, query BigBrain or the ICAIRE MCP connector before drafting.
-3. Extract initiatives, milestones, KPI or evidence points, decisions, risks,
-   blockers, dependencies, asks, source claims, and open questions.
-4. Group material by initiative, workstream, strategic priority, evidence theme,
-   or audience need, depending on the report type.
-5. Draft the report with clear status language: what changed, why it matters,
-   what is at risk, and what needs leadership attention.
-6. Add a missing-information section with specific questions, owners, or source
-   material needed to complete the report.
-7. Convert the report into the JSON shape below and render the PDF with
-   `scripts/render_report_pdf.py`.
-8. Render the PDF pages to PNG with Poppler (`pdftoppm`) when available and
-   inspect the first page plus any dense pages for spacing, clipping, and
-   legibility.
-9. Verify that every sensitive claim is supported by provided material or
-   retrieved ICAIRE context, and mark anything uncertain.
+1. Define the report job:
+   - capture audience, period, confidentiality, decision or update need, expected depth, and required deliverables
+   - select an initial archetype: `analysis`, `executive_update`, `decision_brief`, `operational_handoff`, `external_brief`, or `custom`
+   - treat the archetype as a design prompt, not a mandatory section list
+   - Anti-patterns: defaulting every report to executive summary and risks, choosing structure before the decision need, treating an archetype as a locked template
+2. Gather and verify evidence:
+   - use material supplied by the user, then BigBrain or the ICAIRE connector when ICAIRE facts, meetings, initiatives, or prior language are missing
+   - extract claims, metrics, uncertainty, milestones, decisions, risks, dependencies, asks, and source limits
+   - distinguish operational source data from dashboard summaries and retrieve the authoritative record when feasible
+   - Anti-patterns: inventing KPI values or approvals, treating a dashboard as ground truth without reconciliation, hiding source gaps
+3. Select the story and visual evidence:
+   - decide the smallest set of claims the reader must understand
+   - choose tables or figures only when they materially clarify a comparison, sequence, distribution, uncertainty, or decision
+   - place each figure immediately after the claim or question it answers
+   - write captions that state the takeaway, measure, window, and important uncertainty rather than merely naming the chart
+   - Anti-patterns: adding decorative charts, putting all figures in an appendix by default, separating a figure from its interpretation, omitting a user-required visualization
+4. Storyboard ordered blocks:
+   - arrange headings, paragraphs, bullets, figures, tables, callouts, rules, spacers, and page breaks in reader order
+   - use callouts for a central finding, risk, decision, or causal boundary
+   - allow a figure to lead a section when it is the clearest entry point
+   - Anti-patterns: translating evidence into the legacy schema before storyboarding, forcing empty sections, duplicating the same claim across summary and body
+5. Draft with calibrated status language:
+   - explain what changed, why it matters, what remains uncertain, and what action follows
+   - use effect sizes and uncertainty for analytical claims when the data supports them
+   - call observed post-treatment movement an association or post-intervention progression unless a valid comparison identifies causal lift
+   - Anti-patterns: implying causality without a control, burying material risks, using external-facing certainty for internal unknowns
+6. Encode the preferred ordered-block JSON:
+   - keep `title`, `audience`, `period`, and classification metadata at the top level
+   - set `schema_version: 2`, an optional `archetype`, optional `highlights`, and an ordered `blocks` array
+   - use relative figure paths when the images travel with the report JSON; they resolve from the JSON file directory
+   - if `blocks` is present it is authoritative; do not also populate legacy body fields
+   - Anti-patterns: mixing ordered blocks with legacy sections, using unresolved image paths, shrinking figures below legibility to avoid a page break
+7. Render and inspect:
+   - run `python3 scripts/render_report_pdf.py report.json report.pdf`
+   - use the Codex bundled Python runtime when local ReportLab is unavailable
+   - render pages to PNG with Poppler when available
+   - inspect the first page, every figure page, and dense pages for image scale, caption proximity, page breaks, spacing, clipping, and legibility
+   - Anti-patterns: delivering without opening the PDF, checking only the first page, accepting an orphaned caption or distorted figure
+8. Verify and deliver:
+   - reconcile headline values with the source data and confirm sensitive claims are supported
+   - verify every required figure appears in the final PDF at readable size
+   - report the PDF path, included figures, concise findings, source limits, and visual-verification result
+   - Anti-patterns: claiming final when evidence is incomplete, reporting a source image as included without checking the PDF, omitting remaining decision gaps
 
-## PDF Rendering
+## Preferred JSON v2
 
-Use the bundled script from this skill directory:
+Ordered blocks provide the report's reading order:
+
+```json
+{
+  "schema_version": 2,
+  "archetype": "analysis",
+  "title": "Applied Ethical AI Quiz Reminder Experiment",
+  "audience": "ICAIRE Educate leadership",
+  "period": "First 24 hours",
+  "classification": "Internal",
+  "prepared_for": "ICAIRE Educate",
+  "prepared_by": "ICAIRE",
+  "highlights": [
+    {"label": "Progressed", "value": "49 (12.9%)"}
+  ],
+  "blocks": [
+    {"type": "heading", "text": "What happened", "level": 2},
+    {"type": "paragraph", "text": "A concise evidence-grounded finding."},
+    {
+      "type": "figure",
+      "path": "stage-conversion.png",
+      "caption": "Figure 1. Progression was highest among learners already near completion; lines show 95% intervals.",
+      "width_mm": 160,
+      "max_height_mm": 180,
+      "page_break_before": false,
+      "keep_with_caption": true
+    },
+    {
+      "type": "table",
+      "headers": ["Stage", "Delivered", "Progressed"],
+      "rows": [["0 passed", "297", "7.4%"]],
+      "column_widths_mm": [70, 40, 53]
+    },
+    {
+      "type": "callout",
+      "tone": "teal",
+      "heading": "Causal boundary",
+      "body": "This is observed progression, not incremental lift."
+    },
+    {"type": "page_break"},
+    {"type": "bullets", "items": ["Decision or next action."]},
+    {"type": "rule"},
+    {"type": "spacer", "height_mm": 4}
+  ]
+}
+```
+
+Supported ordered block types are `heading`, `paragraph`, `bullets`, `figure`, `table`, `callout`, `page_break`, `rule`, and `spacer`. Figure paths may be absolute or relative to the report JSON. Images preserve aspect ratio and scale down to the requested maximum; they are never cropped.
+
+## Legacy v1 Compatibility
+
+When `blocks` is absent, the renderer continues to accept `executive_summary`, `sections`, `risks`, `decisions_needed`, `missing_information`, `assumptions`, and `sources` in the established order. Use this only for existing reports that depend on that structure.
+
+## Brand And Rendering
+
+- Primary accent: `#4A9549`.
+- Optional untracked lockups:
+  - `assets/brand/report/icaire-lockup.png`
+  - `assets/brand/report/unesco-lockup.png`
+- Render command:
 
 ```sh
 python3 scripts/render_report_pdf.py report.json report.pdf
 ```
 
-If the local Python does not have ReportLab, prefer the Codex bundled Python
-runtime when available. If Poppler is available, render for visual inspection:
+- Visual inspection when Poppler is available:
 
 ```sh
 pdftoppm -png report.pdf report-page
 ```
 
-The PDF should look like a polished ICAIRE report, not a raw chat transcript.
-Use concise executive language, short sections, strong hierarchy, and visible
-attention items.
+## Anti-Patterns
 
-ICAIRE's primary brand color is `#4A9549`. Use this as the primary accent color
-for report PDFs and avoid reverting ICAIRE report styling to blue.
+- Using the same Executive Summary, Risks, Decisions, and Missing Information sequence for every report.
+- Treating report structure as data entry rather than information design.
+- Placing all visualizations at the end when they explain earlier claims.
+- Omitting a user-required figure or replacing it with prose.
+- Mixing legacy body fields with ordered blocks and duplicating content.
+- Distorting, cropping, or over-shrinking a figure.
+- Inventing facts, dates, owners, approvals, partner positions, or KPI values.
+- Hiding causal, measurement, or data-quality limitations.
+- Delivering a PDF without visual verification.
 
-Use local untracked brand lockups for report headers when available:
-
-- report-ready lockups: `assets/brand/report/icaire-lockup.png` and
-  `assets/brand/report/unesco-lockup.png`
-
-Do not commit logo files or ad hoc downloaded assets to the skills repo.
-
-### Report JSON Shape
-
-The renderer accepts this shape. Fields may be omitted when not relevant, but do
-not omit `title`, `audience`, `period`, or `executive_summary`.
-
-```json
-{
-  "title": "ICAIRE Internal Status Report",
-  "audience": "Internal leadership",
-  "period": "June 17-18, 2026",
-  "classification": "Internal",
-  "prepared_for": "ICAIRE leadership",
-  "prepared_by": "ICAIRE",
-  "executive_summary": [
-    "Short paragraph or bullet grounded in source material."
-  ],
-  "highlights": [
-    {"label": "Portfolio", "value": "21 initiatives"},
-    {"label": "Anchor", "value": "GFEAI 2026"}
-  ],
-  "sections": [
-    {
-      "title": "Confirmed Updates",
-      "items": [
-        {
-          "heading": "Reporting",
-          "body": "Confirmed status or update.",
-          "status": "confirmed"
-        }
-      ]
-    }
-  ],
-  "risks": [
-    {"title": "KPI alignment", "severity": "high", "body": "Risk detail."}
-  ],
-  "decisions_needed": [
-    "Decision or leadership ask."
-  ],
-  "missing_information": [
-    "Specific source material, owner, date, KPI, or decision still needed."
-  ],
-  "assumptions": [
-    "Assumption or source limit."
-  ],
-  "sources": [
-    "Remote ICAIRE: ops/icaire-portfolio-overview.md"
-  ]
-}
-```
-
-## Guardrails
-
-- Do not invent KPI values, dates, owners, partner positions, approvals, or
-  initiative status.
-- Do not hardcode ICAIRE project facts into the skill; retrieve current context
-  when needed.
-- Do not bury risks or blockers in positive narrative. Make leadership-attention
-  items visible.
-- Do not use external-facing language for internal-only uncertainty unless the
-  user explicitly asks for a candid internal version.
-- Do not claim a report is final when source material is incomplete.
-- Do not deliver a PDF without checking that it opens and the rendered pages are
-  legible. If rendering tools are unavailable, say that visual verification was
-  not possible.
-
-## Output Expectations
+## Output
 
 Return:
 
-- the PDF path
-- a concise chat summary of the report
-- a note on source limits and visual verification
-
-The PDF should include, when useful:
-
-- title, audience, and reporting period
-- executive summary
-- initiative or workstream updates
-- milestone and KPI evidence
-- risks, blockers, dependencies, and mitigations
-- decisions needed or leadership asks
-- missing-information list
-- short note on assumptions and source limits
+- the final PDF path;
+- a concise findings summary appropriate to the audience;
+- the captions or names of figures included in the PDF;
+- source, causal, and missing-information limits;
+- confirmation that the first, figure, and dense pages were visually inspected;
+- any remaining blocker or deliberate omission.

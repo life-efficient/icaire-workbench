@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import importlib.util
+import base64
 import json
 import subprocess
 import sys
@@ -71,6 +72,10 @@ SAMPLE_REPORT = {
     ],
 }
 
+ONE_PIXEL_PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+)
+
 
 @unittest.skipIf(importlib.util.find_spec("reportlab") is None, "reportlab is not installed")
 class ReportifyPdfTest(unittest.TestCase):
@@ -118,7 +123,67 @@ class ReportifyPdfTest(unittest.TestCase):
             )
 
             self.assertTrue(output_path.exists())
-            self.assertGreater(output_path.stat().st_size, 10_000)
+            self.assertTrue(output_path.read_bytes().startswith(b"%PDF-"))
+            self.assertGreater(output_path.stat().st_size, 2_500)
+
+    def test_renderer_places_relative_figure_in_ordered_blocks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            image_path = tmp_path / "result.png"
+            image_path.write_bytes(ONE_PIXEL_PNG)
+            input_path = tmp_path / "report.json"
+            output_path = tmp_path / "report.pdf"
+            input_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 2,
+                        "archetype": "analysis",
+                        "title": "Evidence-led analysis",
+                        "audience": "Internal leadership",
+                        "period": "July 2026",
+                        "blocks": [
+                            {"type": "heading", "text": "Finding"},
+                            {"type": "paragraph", "text": "The figure belongs next to this finding."},
+                            {
+                                "type": "figure",
+                                "path": "result.png",
+                                "caption": "Figure 1. Inline evidence.",
+                                "width_mm": 80,
+                            },
+                            {
+                                "type": "callout",
+                                "tone": "teal",
+                                "heading": "Interpretation",
+                                "body": "Archetypes guide the story but do not force fixed sections.",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            subprocess.run(
+                [sys.executable, str(SCRIPT), str(input_path), str(output_path)],
+                check=True,
+                cwd=ROOT,
+            )
+
+            self.assertTrue(output_path.exists())
+            self.assertTrue(output_path.read_bytes().startswith(b"%PDF-"))
+            self.assertGreater(output_path.stat().st_size, 2_500)
+
+    def test_missing_figure_fails_clearly(self) -> None:
+        module = self.load_renderer()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(FileNotFoundError, "Figure image does not exist"):
+                module.build_story(
+                    {
+                        "title": "Missing figure",
+                        "blocks": [{"type": "figure", "path": "missing.png"}],
+                    },
+                    base_dir=Path(tmp),
+                )
 
 
 if __name__ == "__main__":

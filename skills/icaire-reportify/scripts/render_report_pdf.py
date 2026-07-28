@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT, TA_RIGHT
+from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
@@ -151,6 +151,25 @@ def build_styles() -> dict[str, ParagraphStyle]:
             leading=10.5,
             textColor=MUTED,
             alignment=TA_RIGHT,
+        ),
+        "figure_caption": ParagraphStyle(
+            "FigureCaption",
+            parent=base["BodyText"],
+            fontName="Helvetica-Oblique",
+            fontSize=8,
+            leading=10.5,
+            textColor=MUTED,
+            alignment=TA_CENTER,
+            spaceBefore=4,
+            spaceAfter=8,
+        ),
+        "callout": ParagraphStyle(
+            "Callout",
+            parent=base["BodyText"],
+            fontName="Helvetica",
+            fontSize=9.5,
+            leading=13.5,
+            textColor=INK,
         ),
         "chip_label": ParagraphStyle(
             "ChipLabel",
@@ -336,9 +355,190 @@ def add_section(story: list[Any], title: str, items: list[Any], styles: dict[str
     story.append(bullet_table(items, styles))
 
 
-def build_story(report: dict[str, Any]) -> list[Any]:
+def resolve_figure_path(value: Any, base_dir: Path) -> Path:
+    path = Path(clean_text(value)).expanduser()
+    if not path.is_absolute():
+        path = base_dir / path
+    path = path.resolve()
+    if not path.exists() or not path.is_file():
+        raise FileNotFoundError(f"Figure image does not exist: {path}")
+    return path
+
+
+def figure_flowable(block: dict[str, Any], styles: dict[str, ParagraphStyle], base_dir: Path) -> Any:
+    path = resolve_figure_path(block.get("path"), base_dir)
+    width = min(float(block.get("width_mm", 163)), 163) * mm
+    max_height = min(float(block.get("max_height_mm", 205)), 205) * mm
+    image = Image(str(path))
+    ratio = image.imageHeight / image.imageWidth
+    height = width * ratio
+    if height > max_height:
+        height = max_height
+        width = height / ratio
+    image.drawWidth = width
+    image.drawHeight = height
+    image.hAlign = clean_text(block.get("align", "CENTER")).upper()
+
+    items: list[Any] = [image]
+    caption = clean_text(block.get("caption"))
+    if caption:
+        items.append(para(caption, styles["figure_caption"]))
+    return KeepTogether(items) if block.get("keep_with_caption", True) else items
+
+
+def content_table(block: dict[str, Any], styles: dict[str, ParagraphStyle]) -> Table:
+    headers = [clean_text(item) for item in as_list(block.get("headers"))]
+    raw_rows = as_list(block.get("rows"))
+    rows = [[clean_text(cell) for cell in as_list(row)] for row in raw_rows]
+    column_count = len(headers) or max((len(row) for row in rows), default=1)
+    if headers and len(headers) != column_count:
+        raise ValueError("Content table headers and rows must have the same column count.")
+    if any(len(row) != column_count for row in rows):
+        raise ValueError("Every content table row must have the same column count.")
+
+    widths = as_list(block.get("column_widths_mm"))
+    if widths:
+        if len(widths) != column_count:
+            raise ValueError("column_widths_mm must have one width per table column.")
+        col_widths = [float(value) * mm for value in widths]
+    else:
+        col_widths = [163 * mm / column_count] * column_count
+
+    table_rows: list[list[Any]] = []
+    if headers:
+        table_rows.append([para(cell, styles["chip_label"]) for cell in headers])
+    table_rows.extend([[para(cell, styles["small"]) for cell in row] for row in rows])
+    table = Table(table_rows, colWidths=col_widths, hAlign=clean_text(block.get("align", "LEFT")).upper(), repeatRows=1 if headers else 0)
+    commands = [
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("GRID", (0, 0), (-1, -1), 0.4, LINE),
+        ("LEFTPADDING", (0, 0), (-1, -1), 5),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), 5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+    ]
+    if headers:
+        commands.extend(
+            [
+                ("BACKGROUND", (0, 0), (-1, 0), PALE_GREEN),
+                ("TEXTCOLOR", (0, 0), (-1, 0), INK),
+            ]
+        )
+    table.setStyle(TableStyle(commands))
+    return table
+
+
+def callout_flowable(block: dict[str, Any], styles: dict[str, ParagraphStyle]) -> Table:
+    tone = clean_text(block.get("tone", "green")).lower()
+    accent, background = {
+        "red": (RED, PALE_RED),
+        "gold": (GOLD, PALE_GOLD),
+        "teal": (TEAL, PALE_TEAL),
+        "green": (BRAND_GREEN, PALE_GREEN),
+    }.get(tone, (BRAND_GREEN, PALE_GREEN))
+    content: list[Any] = []
+    if block.get("heading"):
+        content.append(para(block.get("heading"), styles["h3"]))
+    content.append(para(block.get("body") or block.get("text") or "", styles["callout"]))
+    table = Table([[content]], colWidths=[163 * mm], hAlign="LEFT")
+    table.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, -1), background),
+                ("BOX", (0, 0), (-1, -1), 0.7, accent),
+                ("LEFTPADDING", (0, 0), (-1, -1), 8),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+                ("TOPPADDING", (0, 0), (-1, -1), 7),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+            ]
+        )
+    )
+    return table
+
+
+def add_content_blocks(
+    story: list[Any],
+    blocks: list[Any],
+    styles: dict[str, ParagraphStyle],
+    base_dir: Path,
+) -> None:
+    for raw_block in blocks:
+        if not isinstance(raw_block, dict):
+            raise ValueError("Every ordered content block must be an object.")
+        block_type = clean_text(raw_block.get("type")).lower()
+        if raw_block.get("page_break_before"):
+            story.append(PageBreak())
+        if block_type == "heading":
+            level = int(raw_block.get("level", 2))
+            story.append(para(raw_block.get("text") or raw_block.get("title") or "", styles["h3" if level >= 3 else "h2"]))
+        elif block_type == "paragraph":
+            story.append(para(raw_block.get("text") or raw_block.get("body") or "", styles["body"]))
+        elif block_type == "bullets":
+            story.append(
+                bullet_table(
+                    as_list(raw_block.get("items")),
+                    styles,
+                    accent=TEAL if clean_text(raw_block.get("accent")).lower() == "teal" else BRAND_GREEN,
+                )
+            )
+        elif block_type == "figure":
+            flowable = figure_flowable(raw_block, styles, base_dir)
+            story.extend(flowable if isinstance(flowable, list) else [flowable])
+        elif block_type == "table":
+            story.append(content_table(raw_block, styles))
+            story.append(Spacer(1, 4 * mm))
+        elif block_type == "callout":
+            story.append(callout_flowable(raw_block, styles))
+            story.append(Spacer(1, 4 * mm))
+        elif block_type == "rule":
+            story.append(Rule())
+        elif block_type == "spacer":
+            story.append(Spacer(1, float(raw_block.get("height_mm", 4)) * mm))
+        elif block_type == "page_break":
+            story.append(PageBreak())
+        else:
+            raise ValueError(f"Unsupported ordered content block type: {block_type or '<missing>'}")
+
+
+def add_legacy_body(story: list[Any], report: dict[str, Any], styles: dict[str, ParagraphStyle]) -> None:
+    summary = as_list(report.get("executive_summary"))
+    if summary:
+        story.append(para("Executive Summary", styles["h2"]))
+        for item in summary:
+            story.append(para(item, styles["body"]))
+        story.append(Rule())
+
+    for section in as_list(report.get("sections")):
+        if isinstance(section, dict):
+            add_section(story, clean_text(section.get("title", "Updates")), as_list(section.get("items")), styles)
+
+    risks = as_list(report.get("risks"))
+    if risks:
+        story.append(para("Risks And Blockers", styles["h2"]))
+        story.append(risk_table(risks, styles))
+
+    add_section(story, "Leadership Decisions Needed", as_list(report.get("decisions_needed")), styles)
+    add_section(story, "Missing Information", as_list(report.get("missing_information")), styles)
+    add_section(story, "Assumptions And Source Limits", as_list(report.get("assumptions")), styles)
+
+    sources = as_list(report.get("sources"))
+    if sources:
+        story.append(
+            KeepTogether(
+                [
+                    Spacer(1, 3 * mm),
+                    Rule(),
+                    para("Sources Checked", styles["h2"]),
+                    bullet_table(sources, styles, accent=TEAL),
+                ]
+            )
+        )
+
+
+def build_story(report: dict[str, Any], base_dir: Path | None = None) -> list[Any]:
     styles = build_styles()
     story: list[Any] = []
+    resolved_base_dir = (base_dir or Path.cwd()).resolve()
 
     lockups = brand_lockup_table()
     if lockups is not None:
@@ -363,43 +563,16 @@ def build_story(report: dict[str, Any]) -> list[Any]:
         story.append(highlight_table(highlights, styles))
         story.append(Spacer(1, 6 * mm))
 
-    summary = as_list(report.get("executive_summary"))
-    if summary:
-        story.append(para("Executive Summary", styles["h2"]))
-        for item in summary:
-            story.append(para(item, styles["body"]))
-        story.append(Rule())
-
-    for section in as_list(report.get("sections")):
-        if isinstance(section, dict):
-            add_section(story, clean_text(section.get("title", "Updates")), as_list(section.get("items")), styles)
-
-    risks = as_list(report.get("risks"))
-    if risks:
-        story.append(para("Risks And Blockers", styles["h2"]))
-        story.append(risk_table(risks, styles))
-
-    add_section(story, "Leadership Decisions Needed", as_list(report.get("decisions_needed")), styles)
-    add_section(story, "Missing Information", as_list(report.get("missing_information")), styles, )
-    add_section(story, "Assumptions And Source Limits", as_list(report.get("assumptions")), styles)
-
-    sources = as_list(report.get("sources"))
-    if sources:
-        story.append(
-            KeepTogether(
-                [
-                    Spacer(1, 3 * mm),
-                    Rule(),
-                    para("Sources Checked", styles["h2"]),
-                    bullet_table(sources, styles, accent=TEAL),
-                ]
-            )
-        )
+    ordered_blocks = as_list(report.get("blocks") or report.get("content"))
+    if ordered_blocks:
+        add_content_blocks(story, ordered_blocks, styles, resolved_base_dir)
+    else:
+        add_legacy_body(story, report, styles)
 
     return story
 
 
-def render(report: dict[str, Any], output_path: Path) -> None:
+def render(report: dict[str, Any], output_path: Path, base_dir: Path | None = None) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     doc = SimpleDocTemplate(
         str(output_path),
@@ -411,7 +584,7 @@ def render(report: dict[str, Any], output_path: Path) -> None:
         title=clean_text(report.get("title", "ICAIRE Report")),
         author=clean_text(report.get("prepared_by", "ICAIRE")),
     )
-    story = build_story(report)
+    story = build_story(report, base_dir=base_dir)
     doc.build(story, onFirstPage=lambda c, d: draw_page(c, d, report), onLaterPages=lambda c, d: draw_page(c, d, report))
 
 
@@ -423,7 +596,7 @@ def main(argv: list[str]) -> int:
     output_path = Path(argv[2])
     with input_path.open("r", encoding="utf-8") as handle:
         report = json.load(handle)
-    render(report, output_path)
+    render(report, output_path, base_dir=input_path.parent)
     print(output_path)
     return 0
 
