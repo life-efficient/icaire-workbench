@@ -13,6 +13,31 @@ agents must read and apply those actions after pulling the release.
 
 ### Verification
 
+## v0.1.18 - 2026-07-30
+
+### Changed
+
+- Simplified `sync-board-and-brain` reviews to exactly three user-facing
+  sections: brain update suggestions, Board update suggestions, and questions,
+  with bullet points under each.
+- Removed separate conflict, skipped-item, approval, and verification headings
+  from the review output. User-actionable ambiguities are now phrased as direct
+  questions.
+- Aligned the packaged daily sync automation and README catalog with the new
+  review format.
+
+### Agent update actions
+
+- Pull this release and refresh the installed `sync-board-and-brain` skill
+  symlink.
+- Replace the active `sync-board-and-brain` automation with the packaged
+  template so scheduled reviews use the new three-heading format.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+- `python3 -m unittest tests.test_sync_board_and_brain_output`
+
 ## v0.1.17 - 2026-07-20
 
 ### Fixed

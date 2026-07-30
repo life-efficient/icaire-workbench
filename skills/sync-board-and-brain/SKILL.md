@@ -99,7 +99,7 @@ Reconcile the ICAIRE Board execution view with the remote ICAIRE brain.
      recent status.
    - Extract confirmed progress, decisions, blockers, and candidate tasks.
    - Skip unrelated personal, commercial, family/admin, deal, client, or
-     non-ICAIRE material. Report skipped categories only.
+     non-ICAIRE material silently.
 3. Build the current state model:
    - Board initiatives, milestones, profiles, columns, groups, and tasks from
      `board_snapshot`.
@@ -121,15 +121,20 @@ Reconcile the ICAIRE Board execution view with the remote ICAIRE brain.
      see while doing the work.
    - Board initiative updates only for direct initiative metadata changes.
 6. Review before applying:
-   - Show `Brain writes`, `Board writes`, `Conflicts`, `Skipped`, and
-     `Needs approval`.
-   - Format `Board writes` as initiative headings with nested milestone, task,
-     and step bullets. For each changed item, show the user-facing field changes
-     only, such as title, status, assignee, due date, milestone, archive state,
-     description, or step text/status.
+   - Show exactly three user-facing headings, in this order:
+     `Things that I suggest updating in the brain`,
+     `Things that I suggest updating in the board`, and `Questions`.
+   - Put every proposed change under the relevant heading as a bullet. Use
+     nested bullets for initiative, milestone, task, step, and field detail
+     without introducing more headings.
+   - Put only user-actionable ambiguities, conflicts, approval decisions, or
+     blockers under `Questions`. Do not expose internal categories such as
+     conflicts, skipped items, approvals, or verification as separate headings.
+   - If a section has no items, include one bullet saying `Nothing suggested.`
+     or `No questions.` as appropriate.
    - Include Board IDs and brain slugs outside the proposed Board content as
-     review metadata only. These identifiers must not be written into Board
-     fields.
+     parenthetical review metadata only when needed to identify an item. These
+     identifiers must not be written into Board fields.
    - Stop after the review unless the user confirms apply.
 7. Apply and verify:
    - Use ICAIRE MCP writes for brain pages and tasks.
@@ -142,41 +147,42 @@ Reconcile the ICAIRE Board execution view with the remote ICAIRE brain.
 
 ## Output
 
-For review-only runs, return:
-
-- `Brain Writes Proposed`
-- `Board Writes Proposed`
-- `Conflicts`
-- `Skipped`
-- `Needs Approval`
-- `Verification Needed`
-
-Format `Board Writes Proposed` like:
+For every user-facing run, return exactly these three headings in this order,
+with bullet points under each and no other headings:
 
 ```text
-### <Initiative title>
-- <Milestone title or "No milestone">
-  - Task: <task title>
-    - Status: <old> -> <new>
-    - Assignee: <old> -> <new>
-    - Due date: <old> -> <new>
-    - Description: <old concise summary> -> <new user-facing description>
-    - Steps:
-      - Add: <step text>
-      - Complete: <step text>
+## Things that I suggest updating in the brain
+
+- <proposed brain update>
+
+## Things that I suggest updating in the board
+
+- <initiative title>
+  - <milestone title or "No milestone">
+    - Task: <task title>
+      - Status: <old> -> <new>
+      - Assignee: <old> -> <new>
+      - Due date: <old> -> <new>
+      - Description: <old concise summary> -> <new user-facing description>
+      - Steps:
+        - Add: <step text>
+        - Complete: <step text>
+
+## Questions
+
+- <question that requires the user>
 ```
 
 Do not include "brain sync", "brain mirror", mirror slugs, brain slugs, task
 paths, sync timestamps, or other provenance inside the proposed field values.
+Do not add headings for conflicts, skipped items, approvals, or verification.
+Fold a conflict or missing approval into a direct question only when the user
+must resolve it; otherwise keep internal reconciliation details out of the
+review.
 
-For apply runs, return:
-
-- `Brain Updated`
-- `Board Updated`
-- `Archived Mirrors`
-- `Conflicts Left Open`
-- `Skipped`
-- `Verification`
+For review-only runs, use proposal bullets as shown. After an approved apply,
+keep the same headings, prefix completed changes with `Applied:`, and keep any
+unresolved user decisions under `Questions`.
 
 ## Guardrails
 
