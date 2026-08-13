@@ -16,7 +16,7 @@ class AnalysisContractTest(unittest.TestCase):
         self.assertGreaterEqual(SKILL.count("Anti-patterns:"), 6)
 
     def test_protocol_and_evidence_gates(self):
-        self.assertIn("protocols/icaire-social-performance-analysis", SKILL)
+        self.assertIn("protocol/icaire-social-performance-analysis", SKILL)
         for phrase in ("Do not claim causation", "observed pattern", "weak signal", "insufficient evidence", "data-quality issue"):
             self.assertIn(phrase.lower(), SKILL.lower())
         self.assertIn("Do not convert patterns into next-week actions here", SKILL)

@@ -9,7 +9,7 @@ Turn evidence-labeled ICAIRE social findings into a focused, testable next-week 
 
 ## Contract Checklist
 
-- Read the canonical ICAIRE Brain page `protocols/icaire-content-optimization-interpretation` before interpreting findings.
+- Read the canonical ICAIRE Brain page `protocol/icaire-content-optimization-interpretation` before interpreting findings.
 - Accept only traceable findings produced under the social-performance analysis protocol.
 - Preserve each finding's evidence label, platform scope, sample size, and limitations.
 - Produce a report with exactly two main sections: `Analysis` and `Optimization`.
@@ -21,7 +21,7 @@ Turn evidence-labeled ICAIRE social findings into a focused, testable next-week 
 ## Workflow
 
 1. Load the protocol and analysis handoff:
-   - Read `protocols/icaire-content-optimization-interpretation` from the live ICAIRE Brain.
+   - Read `protocol/icaire-content-optimization-interpretation` from the live ICAIRE Brain.
    - Verify the analysis artifact, source run IDs, evidence labels, platform scope, and limitations.
    - Stop if findings are not traceable or the protocol is unavailable.
    - Anti-patterns: optimizing from an aggregate PDF alone, using remembered protocol text, accepting unlabeled claims as findings

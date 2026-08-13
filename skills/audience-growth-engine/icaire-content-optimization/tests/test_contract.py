@@ -16,7 +16,7 @@ class OptimizationContractTest(unittest.TestCase):
         self.assertGreaterEqual(SKILL.count("Anti-patterns:"), 6)
 
     def test_protocol_and_report_contract(self):
-        self.assertIn("protocols/icaire-content-optimization-interpretation", SKILL)
+        self.assertIn("protocol/icaire-content-optimization-interpretation", SKILL)
         self.assertIn("exactly two main sections: `Analysis` and `Optimization`", SKILL)
         self.assertIn("Do not draft final posts, publish, message, or modify account state", SKILL)
 

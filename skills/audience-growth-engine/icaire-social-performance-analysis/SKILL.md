@@ -9,7 +9,7 @@ Analyze validated ICAIRE LinkedIn and X observations using the canonical Brain p
 
 ## Contract Checklist
 
-- Read the canonical ICAIRE Brain page `protocols/icaire-social-performance-analysis` before analysis and follow its current instructions.
+- Read the canonical ICAIRE Brain page `protocol/icaire-social-performance-analysis` before analysis and follow its current instructions.
 - Use validated post-level snapshots from the Audience Growth Engine, not aggregate summaries as the primary evidence.
 - Confirm platform, date, post, metric, language, format, visual, and topic coverage before comparing cohorts.
 - Preserve metric definitions and separate observed facts, calculated values, analyst labels, and hypotheses.
@@ -21,7 +21,7 @@ Analyze validated ICAIRE LinkedIn and X observations using the canonical Brain p
 ## Workflow
 
 1. Load the governing protocol and inputs:
-   - Read the live ICAIRE Brain protocol `protocols/icaire-social-performance-analysis` and any linked metric definitions.
+   - Read the live ICAIRE Brain protocol `protocol/icaire-social-performance-analysis` and any linked metric definitions.
    - Locate the latest validated normalized snapshots and the analysis workbook.
    - Record exact run IDs, collection times, platform coverage, and analysis window.
    - Stop if the protocol is unavailable or the selected data cannot be traced to immutable raw artifacts.
