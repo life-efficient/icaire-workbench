@@ -1,0 +1,3 @@
+display_name: ICAIRE Social Performance Analysis
+short_description: Find evidence-bounded patterns in ICAIRE posts.
+default_prompt: Use $icaire-social-performance-analysis to analyze validated ICAIRE post snapshots under the canonical Brain protocol.

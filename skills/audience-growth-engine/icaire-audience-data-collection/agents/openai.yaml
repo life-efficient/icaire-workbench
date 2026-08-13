@@ -1,0 +1,3 @@
+display_name: ICAIRE Audience Data Collection
+short_description: Capture immutable LinkedIn and X post snapshots.
+default_prompt: Use $icaire-audience-data-collection to refresh ICAIRE post-level source data without overwriting history.

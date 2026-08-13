@@ -1,0 +1,3 @@
+display_name: ICAIRE Content Optimization
+short_description: Turn social findings into a testable weekly plan.
+default_prompt: Use $icaire-content-optimization to convert validated ICAIRE findings into next-week actions and hypotheses.
