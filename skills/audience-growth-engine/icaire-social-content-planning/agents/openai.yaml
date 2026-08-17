@@ -1,0 +1,5 @@
+interface:
+  display_name: "ICAIRE Social Content Planning"
+  short_description: "Rank public-interest social ideas from ICAIRE evidence and current analytics"
+  default_prompt: "Use $icaire-social-content-planning to find, filter, score, and rank ICAIRE social post ideas using the latest validated social analytics and live ICAIRE Brain sources."
+
