@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Comms Lead: Plan Social Content"
+  short_description: "Plan the next ICAIRE social batch from recent Brain updates and public-interest evidence."
+  default_prompt: "Use $icaire-comms-lead-plan-social-content to filter recent ICAIRE updates, rank public-interest social ideas, and produce a source-grounded production handoff."

@@ -1,12 +1,14 @@
 # ICAIRE Workbench
 
-Copy this into Claude Code
+Copy this into Codex (recommended) or Claude Code
 
 ```text
 Install the ICAIRE workbench by following https://github.com/life-efficient/icaire-workbench/blob/main/INSTALL_FOR_AGENTS.md.
 ```
 
-This repo contains task-specific agent skills for ICAIRE team workflows.
+This repo contains task-specific agent skills for ICAIRE team workflows. Codex
+is the recommended, first-class setup; Claude Code is also supported with the
+additional manual steps called out in the install guide.
 
 ## Skill Catalog
 
@@ -32,7 +34,7 @@ These are cross-team skills every ICAIRE team member should have available.
 | `icaire-fanout-tasks` | Launch agent work sessions from ICAIRE task pages using self-contained handoff prompts. | Launched sessions, user-only actions, needs-specification list. |
 | `icaire-status` | Fetch the authenticated member's ICAIRE tasks and summarize status across open, waiting, blocked, and completed work when requested. | Task counts, ready tasks, blocked items, waiting items, recommended focus. |
 | `icaire-plan-standup` | Prepare a standup run-through from the member's recent completed work, active tasks, blockers, and follow-up context. | Achievements from the last 24 hours, possible mentions, blockers, today's focus, suggested script. |
-| `sync-board-and-brain` | Reconcile ICAIRE Board with the remote brain from Board state, brain tasks, and recent ICAIRE-relevant agent sessions. | Proposed Board writes, proposed brain writes, conflicts, skipped items, verification report. |
+| `sync-board-and-brain` | Reconcile ICAIRE Board with the remote brain from Board state, brain tasks, and recent ICAIRE-relevant agent sessions. | “Things that I suggest updating in the brain,” “Things that I suggest updating in the board,” and “Questions,” each as bullet points. |
 | `icaire-page-visibility` | Inspect or change public visibility for one ICAIRE remote-brain page when a dedicated visibility capability is available. | Final visibility, public URL when published, or exact missing capability if publication tooling is unavailable. |
 | `icaire-dashboard` | Open the remote ICAIRE dashboard in the user's browser. | Browser tab at the auth-gated ICAIRE dashboard, dashboard URL fallback. |
 | `icaire-skill-catalog` | Show the ICAIRE workbench catalog and install additional role-specific skills from this repo later. | Catalog by function, role-specific recommendations, installed skill symlinks, verification report. |
@@ -88,9 +90,11 @@ These skills are organized by the department or function most likely to use them
 | --- | --- | --- |
 | `icaire-comms-lead-apply-brand` | Apply ICAIRE lockups, color, and visual identity guidance to designed outputs. | Branded report, deck, visual brief, template update, visual QA note. |
 | `icaire-comms-lead-plan-content` | Plan content across website, newsletter, social, events, and partner channels. | Content pillars, channel plan, calendar, audience, message angle, owner, approval path. |
+| `icaire-comms-lead-plan-social-content` | Filter recent ICAIRE Brain updates and rank the next public-interest social ideas. | Source filter, ranked batch, public hooks, audience, evidence, dependencies, production handoff. |
 | `icaire-comms-lead-draft-website-content` | Draft website pages, news updates, activity summaries, bios, initiative pages, and announcements. | Page copy, news item, activity summary, bio, initiative description, approval note. |
 | `icaire-comms-lead-draft-newsletter` | Draft newsletter issues with clear editorial framing and actionable links. | Subject lines, headlines, summaries, links, calls to action, issue structure. |
 | `icaire-comms-lead-draft-social-posts` | Draft social posts by channel and audience. | Post copy, hook options, hashtags when useful, visual brief, approval note. |
+| `icaire-comms-lead-produce-social-content-batch` | Draft and package the next ICAIRE social batch in the standardized weekly folder and ZIP format. | XLSX, boxed PDF review, landscape visuals, README, ZIP, visual QA, review handoff. |
 | `icaire-educate-create-programme-campaign` | Route a complete ICAIRE Educate programme campaign through the Educate MCP. | Campaign map, timeline, first-party emails, third-party emails, social posts, media, MCP read-back verification. |
 | `icaire-educate-create-campaign-email` | Apply the shared ICAIRE Educate email format for first-party and third-party campaign emails. | Subject, preview text, body markdown, CTA URL, logo/header note, ICAIRE signoff. |
 | `icaire-educate-create-first-party-email` | Create ICAIRE-owned Educate `sendable_email` campaign items. | Announcement and reminder emails, send dates, filters, MCP item verification. |

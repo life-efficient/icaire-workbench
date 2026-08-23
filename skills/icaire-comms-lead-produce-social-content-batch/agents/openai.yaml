@@ -1,0 +1,4 @@
+interface:
+  display_name: "ICAIRE Comms Lead: Produce Social Content Batch"
+  short_description: "Draft and package ICAIRE social content into the weekly folder and ZIP review format."
+  default_prompt: "Use $icaire-comms-lead-produce-social-content-batch to draft the planned ICAIRE social batch, create reviewed companion visuals, and package the XLSX, PDF, README, assets, and ZIP."

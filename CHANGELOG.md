@@ -7,17 +7,145 @@ agents must read and apply those actions after pulling the release.
 
 ## Unreleased
 
+## v0.1.19 - 2026-08-23
+
+### Added
+
+- Added `icaire-comms-lead-plan-social-content`, a wrapper workflow that runs
+  the recent-update public-facing filter and audience-ranked social planning
+  before handing off a source-grounded weekly batch.
+- Added `icaire-comms-lead-produce-social-content-batch`, which drafts the
+  selected posts and standardizes the weekly XLSX, boxed PDF review, visuals,
+  README, and ZIP package.
+- Added `scripts/package_social_content_batch.py` and contract tests for the
+  weekly social-content packaging workflow.
+
 ### Changed
 
 - Retired the repo-owned `icaire-ingest-granola` scheduler. Granola discovery
   now belongs to the single machine-wide BigBrain router; ICAIRE continues to
   own its destination profile, filing rules, and meeting-ingest policy.
+- Extended the Comms skill catalog with the source-first social planning and
+  standardized batch-production workflows.
 
 ### Agent update actions
 
+- Pull this release and refresh the installed ICAIRE skill symlinks so
+  `icaire-comms-lead-plan-social-content` and
+  `icaire-comms-lead-produce-social-content-batch` are available.
+- Install or refresh `scripts/package_social_content_batch.py` with the
+  workbench checkout and use it to create the weekly ZIP after the XLSX, PDF,
+  README, and visual assets have been inspected.
+- For weekly social production, run the planning wrapper first, require its
+  source-grounded handoff, then run the batch-production skill. Keep the final
+  output at review status until the relevant pillar leaders approve it.
 - Remove the active `icaire-ingest-granola` automation and keep any rollback
   copy outside the live Codex automation root. Do not restore it during future
   workbench updates.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+- `python3 -m unittest discover -s skills/icaire-comms-lead-plan-social-content/tests -p 'test_*.py'`
+- `python3 -m unittest discover -s skills/icaire-comms-lead-produce-social-content-batch/tests -p 'test_*.py'`
+- `python3 -m unittest tests.test_social_content_batch_packaging`
+
+## v0.1.18 - 2026-07-30
+
+### Changed
+
+- Simplified `sync-board-and-brain` reviews to exactly three user-facing
+  sections: brain update suggestions, Board update suggestions, and questions,
+  with bullet points under each.
+- Removed separate conflict, skipped-item, approval, and verification headings
+  from the review output. User-actionable ambiguities are now phrased as direct
+  questions.
+- Aligned the packaged daily sync automation and README catalog with the new
+  review format.
+
+### Agent update actions
+
+- Pull this release and refresh the installed `sync-board-and-brain` skill
+  symlink.
+- Replace the active `sync-board-and-brain` automation with the packaged
+  template so scheduled reviews use the new three-heading format.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+- `python3 -m unittest tests.test_sync_board_and_brain_output`
+
+## v0.1.17 - 2026-07-20
+
+### Fixed
+
+- Restored Codex as the recommended, first-class ICAIRE workbench runtime while
+  retaining Claude Code as a separately documented supported alternative.
+- Added prominent Claude Code warnings for manual MCP registration, its
+  separate `~/.claude/skills` directory, and the additional native-Windows Git
+  Bash setup.
+- Replaced the Claude-only install regression test with dual-runtime checks
+  that protect the Codex recommendation and the required Claude caveats.
+
+### Agent update actions
+
+- Pull this release before running a new ICAIRE workbench installation and use
+  the Codex path by default unless the user explicitly chooses Claude Code.
+- For Codex, install skills under `${CODEX_HOME:-~/.codex}/skills` and let
+  Codex register, authenticate, and verify the ICAIRE Cortex MCP server.
+- For Claude Code, install skills separately under `~/.claude/skills` and tell
+  the user that MCP registration and authentication require the explicitly
+  marked manual steps; on native Windows, also apply the Git Bash warning.
+
+### Verification
+
+- `python3 -m unittest tests.test_install_guide`
+- `python3 tests/check_skills.py`
+
+## v0.1.16 - 2026-07-17
+
+### Changed
+
+- Updated `icaire-learn-reply-to-forum-posts` so its default queue excludes
+  instructor, administrator, and OAuth-resolved active-identity prompts while
+  retaining learner threads that have only peer replies.
+- Clarified that staff-authored prompts are included only for explicit
+  engagement, moderation, or staff-prompt review requests, reducing unnecessary
+  retrieval and drafting work.
+
+### Agent update actions
+
+- Pull this release and refresh installed ICAIRE skill symlinks so
+  `icaire-learn-reply-to-forum-posts` uses the learner-only default queue.
+- When retrieving unanswered discussions, exclude staff-authored top-level
+  prompts using explicit author roles and OAuth-resolved identity; do not infer
+  staff identity from names or writing style.
+- Keep learner-authored threads queued until an instructor or administrator has
+  replied, even when another learner has already responded.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+
+## v0.1.15 - 2026-07-17
+
+### Added
+
+- Added `icaire-learn-reply-to-forum-posts`, an ICAIRE Educate MCP-backed
+  workflow for retrieving learner discussion threads, drafting batches of
+  varied instructor responses, obtaining exact human approval, and sending
+  only approved replies with post-send verification.
+
+### Agent update actions
+
+- Pull this release and refresh installed ICAIRE skill symlinks so
+  `icaire-learn-reply-to-forum-posts` is available to Abdullah and other
+  ICAIRE agents.
+- Ensure the ICAIRE Educate MCP is connected through OAuth and exposes
+  `list_cohorts`, `list_cohort_forum_posts`, and
+  `reply_to_cohort_forum_post` for identity-resolved forum work.
+- Keep the human approval gate: review the complete reply batch and send only
+  the exact drafts explicitly approved by the user.
 
 ### Verification
 
