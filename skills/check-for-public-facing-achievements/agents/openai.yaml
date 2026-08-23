@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check for Public-Facing Achievements"
+  short_description: "Filter ICAIRE updates into evidence-backed public-facing achievements."
+  default_prompt: "Use $check-for-public-facing-achievements to review recent ICAIRE updates and identify evidence-backed achievements suitable for public communications."
