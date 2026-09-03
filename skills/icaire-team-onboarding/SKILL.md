@@ -6,9 +6,9 @@ description: Onboard an ICAIRE team member into the existing shared ICAIRE opera
 # ICAIRE Team Onboarding
 
 Onboard the authenticated ICAIRE member after the workbench and ICAIRE Cortex
-MCP are installed. This skill is inspired by BigBrain's one-question-at-a-time
-onboarding flow, but ICAIRE already has a shared organizational brain. Do not
-create or initialize a new brain.
+MCP are installed. ICAIRE Cortex is the remote source of truth for this
+workflow. Do not install or invoke a BigBrain CLI, create a local brain, or
+initialize a new brain.
 
 ## Contract
 
@@ -27,6 +27,10 @@ create or initialize a new brain.
   underspecified tasks.
 - Create task pages only when the member provides enough detail for a useful
   task.
+- Use the workbench `README.md` catalog to match the member's role and expected
+  workflows to role-specific skill sections.
+- Do not install role-specific skills before showing the matched sections and
+  getting explicit confirmation from the member.
 
 ## Workflow
 
@@ -64,6 +68,13 @@ create or initialize a new brain.
    not assign work to non-members.
 9. Read back the updated profile and any created task pages, or otherwise
    verify the writes with the available ICAIRE MCP tools.
+10. After the profile and task writes are verified, show the member the matched
+    role-specific README headings and skill names. Explain the match briefly
+    and ask which sections to install.
+11. After explicit confirmation, invoke `icaire-skill-catalog` or the
+    workbench `scripts/install_icaire_skills.py` installer with the exact
+    confirmed README headings. Verify every installed skill resolves into the
+    workbench checkout.
 
 ## Output
 
@@ -72,6 +83,7 @@ Report concisely:
 - questions completed
 - profile page created or updated
 - tasks created, including whether each is ready or underspecified
+- role-specific skills recommended and installed after confirmation
 - setup blockers or unresolved questions
 - verification read-back result
 

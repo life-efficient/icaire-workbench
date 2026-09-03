@@ -15,15 +15,14 @@ class InstallGuideTests(unittest.TestCase):
         self.assertIn("claude --version", install_guide)
         self.assertIn("Do not continue from a normal Claude chat", install_guide)
 
-    def test_windows_flow_installs_and_authenticates_required_tools(self):
+    def test_setup_agent_tooling_is_not_an_icaire_member_requirement(self):
         install_guide = (ROOT / "INSTALL_FOR_AGENTS.md").read_text()
 
-        self.assertIn("winget install --id Git.Git", install_guide)
-        self.assertIn("winget install --id GitHub.cli", install_guide)
-        self.assertIn("CLAUDE_CODE_GIT_BASH_PATH", install_guide)
-        self.assertIn("gh auth login", install_guide)
-        self.assertIn("--web --clipboard", install_guide)
-        self.assertIn("one-time device code", install_guide)
+        self.assertIn("setup-agent operations", install_guide)
+        self.assertIn("GitHub CLI", install_guide)
+        self.assertIn("not a dependency that ICAIRE teammates need to manage", install_guide)
+        self.assertNotIn("winget install --id GitHub.cli", install_guide)
+        self.assertNotIn("brew install gh", install_guide)
 
     def test_codex_mcp_flow_is_first_class(self):
         install_guide = (ROOT / "INSTALL_FOR_AGENTS.md").read_text()
@@ -31,6 +30,25 @@ class InstallGuideTests(unittest.TestCase):
         self.assertIn("codex mcp add icaire", install_guide)
         self.assertIn("codex mcp login icaire", install_guide)
         self.assertIn("codex mcp list", install_guide)
+
+    def test_remote_brain_setup_does_not_require_bigbrain_cli(self):
+        install_guide = (ROOT / "INSTALL_FOR_AGENTS.md").read_text()
+
+        self.assertIn("ICAIRE Cortex is a hosted remote brain", install_guide)
+        self.assertIn("the BigBrain CLI", install_guide)
+        self.assertIn("Everyday-Skills is an optional companion pack", install_guide)
+        self.assertIn("scripts/install_icaire_skills.py", install_guide)
+        self.assertIn("Do not install, configure, or invoke a BigBrain CLI", install_guide)
+        self.assertNotIn('rm -rf "$target"', install_guide)
+
+    def test_role_specific_install_is_catalog_driven_and_confirmed(self):
+        install_guide = (ROOT / "INSTALL_FOR_AGENTS.md").read_text()
+        onboarding = (ROOT / "skills" / "icaire-team-onboarding" / "SKILL.md").read_text()
+
+        self.assertIn("`README.md` as the catalog source of truth", install_guide)
+        self.assertIn("explicit confirmation", install_guide)
+        self.assertIn("icaire-skill-catalog", onboarding)
+        self.assertIn("explicit confirmation", onboarding)
 
     def test_claude_code_caveats_are_prominent_and_specific(self):
         install_guide = (ROOT / "INSTALL_FOR_AGENTS.md").read_text()

@@ -6,7 +6,8 @@ description: Show the ICAIRE workbench catalog from README.md and install additi
 # ICAIRE Skill Catalog
 
 Show the ICAIRE skill catalog and install additional skills from this repo after
-the initial general-purpose install.
+the initial general-purpose install. ICAIRE Cortex is remote; this workflow
+does not require a BigBrain CLI or local brain runtime.
 
 ## Contract
 
@@ -19,6 +20,8 @@ the initial general-purpose install.
   role-specific skills later.
 - Ask before installing or removing skill symlinks.
 - Use `CODEX_HOME` when it is set. Otherwise use `~/.codex`.
+- Prefer `scripts/install_icaire_skills.py` from the workbench when it is
+  available so catalog parsing and safe backups use one implementation.
 
 ## Workflow
 
@@ -52,94 +55,18 @@ the initial general-purpose install.
 
 ## Install Command
 
-Use this pattern after the user confirms the role-specific sections to install:
+Use this command after the user confirms the role-specific sections to install:
 
 ```sh
 cd ~/projects/ICAIRE/icaire-workbench
-CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-ICAIRE_ROLE_SECTIONS="Comms / Content,Research / Policy"
-
-python3 - <<'PY'
-import os
-import re
-import shutil
-from pathlib import Path
-
-repo = Path.cwd()
-readme = repo / "README.md"
-skills_root = repo / "skills"
-codex_home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
-target_root = codex_home / "skills"
-target_root.mkdir(parents=True, exist_ok=True)
-
-selected_role_sections = {
-    part.strip()
-    for part in os.environ.get("ICAIRE_ROLE_SECTIONS", "").split(",")
-    if part.strip()
-}
-
-lines = readme.read_text().splitlines()
-role_sections = {}
-mode = None
-current_role = None
-
-for line in lines:
-    if line == "### Role Specific Skills":
-        mode = "role"
-        current_role = None
-        continue
-    if line.startswith("### ") and line != "### Role Specific Skills":
-        mode = None
-        current_role = None
-        continue
-    if mode == "role" and line.startswith("#### "):
-        current_role = line.removeprefix("#### ").strip()
-        role_sections.setdefault(current_role, [])
-        continue
-    match = re.match(r"^\| `([^`]+)` \|", line)
-    if match and mode == "role" and current_role:
-        role_sections[current_role].append(match.group(1))
-
-unknown_sections = selected_role_sections - set(role_sections)
-if unknown_sections:
-    available = ", ".join(sorted(role_sections))
-    raise SystemExit(
-        "Unknown ICAIRE_ROLE_SECTIONS value(s): "
-        + ", ".join(sorted(unknown_sections))
-        + f"\nAvailable role sections from README.md: {available}"
-    )
-
-selected_skills = set()
-for section in selected_role_sections:
-    selected_skills.update(role_sections[section])
-
-if not selected_skills:
-    raise SystemExit("No role-specific skills selected")
-
-for skill_name in sorted(selected_skills):
-    source = skills_root / skill_name
-    target = target_root / skill_name
-    if not (source / "SKILL.md").exists():
-        raise SystemExit(f"Missing skill directory: {source}")
-
-    if target.exists() or target.is_symlink():
-        if target.is_symlink():
-            target.unlink()
-        else:
-            backup = target.with_name(
-                target.name
-                + ".before-icaire-skill-catalog-"
-                + __import__("datetime").datetime.now().strftime("%Y%m%d%H%M%S")
-            )
-            shutil.move(str(target), str(backup))
-            print(f"Backed up existing non-symlink: {backup}")
-
-    target.symlink_to(source)
-    print(f"Installed {target} -> {source}")
-PY
+python3 scripts/install_icaire_skills.py \
+  --runtime codex \
+  --role-section "Comms" \
+  --role-section "Research / Policy"
 ```
 
-Replace `ICAIRE_ROLE_SECTIONS` with exact `####` headings from the README.
+Use `--runtime claude` for Claude Code. Replace the example sections with exact
+`####` headings from `README.md`.
 
 ## Output Requirements
 

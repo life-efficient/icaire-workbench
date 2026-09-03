@@ -1,20 +1,39 @@
 # Install the ICAIRE Workbench
 
-Follow this file exactly. Own the setup end to end, run the technical steps for
-the user, and keep the interaction non-technical. The user should only need to
-approve operating-system prompts, complete browser authentication, and perform
-the explicitly marked Claude Code steps.
+Follow this file from an ICAIRE-supported agent runtime. The setup agent owns
+the technical steps. An ICAIRE team member should only need to complete browser
+authentication, answer onboarding questions, and use the installed skills.
+
+## Remote ICAIRE setup
+
+ICAIRE Cortex is a hosted remote brain. The ICAIRE workbench uses the ICAIRE
+Cortex MCP for ICAIRE pages, people, initiatives, meetings, and tasks.
+
+This setup does not require:
+
+- the BigBrain CLI;
+- a local BigBrain checkout, database, index, or sync process; or
+- a separate local brain runtime.
+
+The required ICAIRE pieces are the workbench skills and an authenticated ICAIRE
+Cortex MCP connection. Everyday-Skills is an optional companion pack, not an
+ICAIRE prerequisite.
+
+Any repository or package-manager commands below are setup-agent operations.
+Do not ask an ICAIRE teammate to install or operate a BigBrain CLI, local brain,
+GitHub CLI, or other setup tooling when the skills and MCP are already
+provisioned.
 
 ## 1. Choose and confirm the runtime
 
 The ICAIRE workbench supports **Codex and Claude Code**.
-**Codex is the recommended, first-class setup** because it can install and verify the ICAIRE
-MCP server from the working session and uses the workbench's primary skill and
-automation paths.
+**Codex is the recommended, first-class setup** because it can install and
+verify the ICAIRE MCP server from the working session and uses the workbench's
+primary skill paths.
 
 Claude Code is supported as a separate alternative. A normal Claude browser
 chat or the Claude desktop app is not sufficient because this setup needs
-terminal access, local skills, and MCP configuration.
+local skills and MCP configuration.
 
 > [!WARNING]
 > **Claude Code requires extra manual setup.** Claude Code cannot install its
@@ -45,109 +64,12 @@ Confirm that the current session can run shell commands and read local files.
 If either command is unavailable, stop and help the user install or open Claude
 Code. Do not continue from a normal Claude chat.
 
-## 2. Detect the operating system and install prerequisites
+## 2. Provision the workbench checkout
 
-Run the appropriate path below. Do not ask the user to install Git or GitHub
-CLI manually when the package manager can do it.
-
-### Windows
-
-From PowerShell, check and install Git for Windows and GitHub CLI:
-
-```powershell
-if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-  winget install --id Git.Git -e --source winget
-}
-
-if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
-  winget install --id GitHub.cli -e --source winget
-}
-```
-
-If either package was installed, close and reopen the terminal so `PATH` is
-refreshed.
-
-> [!WARNING]
-> **Claude Code on native Windows needs additional setup.** Continue in Git
-> Bash, not Command Prompt. If Claude Code cannot find Git Bash, set
-> `CLAUDE_CODE_GIT_BASH_PATH` manually in PowerShell before restarting Claude
-> Code.
-
-```powershell
-$env:CLAUDE_CODE_GIT_BASH_PATH="C:\Program Files\Git\bin\bash.exe"
-[Environment]::SetEnvironmentVariable(
-  "CLAUDE_CODE_GIT_BASH_PATH",
-  "C:\Program Files\Git\bin\bash.exe",
-  "User"
-)
-```
-
-Verify Git and GitHub CLI in the reopened terminal. Also verify the selected
-agent runtime:
-
-```sh
-git --version
-gh --version
-codex --version   # Codex setup
-claude --version  # Claude Code setup
-```
-
-Only run the line for the selected runtime. If `winget` is unavailable, open
-the official Git for Windows and GitHub CLI install pages for the user, let
-them complete those installers, then reopen the terminal and verify again.
-
-### macOS
-
-```sh
-command -v git >/dev/null || xcode-select --install
-command -v gh >/dev/null || brew install gh
-git --version
-gh --version
-```
-
-### Linux or WSL
-
-Install `git` and `gh` with the system package manager when either is missing,
-then verify:
-
-```sh
-git --version
-gh --version
-```
-
-## 3. Authenticate GitHub with the device flow
-
-Check the current authentication state:
-
-```sh
-gh auth status
-```
-
-If the machine is not authenticated, start GitHub's web/device OAuth flow:
-
-```sh
-gh auth login --hostname github.com --git-protocol https --web --clipboard
-```
-
-Keep the command running. Clearly show the user the one-time device code and
-the authorization link printed by GitHub CLI. Open that link for them when the
-runtime can open a browser. Ask only that they enter or confirm the displayed
-code and approve the device. Never ask for a password, personal access token,
-or manually configured Git credentials.
-
-After the user approves the device, finish and verify:
-
-```sh
-gh auth setup-git
-gh auth status
-git ls-remote https://github.com/life-efficient/icaire-workbench.git >/dev/null
-```
-
-Do not continue until private-repository access succeeds.
-
-## 4. Clone or update the workbench
-
-Run these commands in Git Bash on Windows, or the normal shell on macOS/Linux:
+Skip this section when the setup agent already has a current
+`icaire-workbench` checkout or the ICAIRE skills have already been provisioned.
+The setup agent may use the organization's existing Git access to obtain the
+workbench. This is not a dependency that ICAIRE teammates need to manage.
 
 ```sh
 mkdir -p ~/projects/ICAIRE
@@ -160,97 +82,66 @@ elif [ -d ~/projects/ICAIRE/icaire-skills/.git ]; then
   cd ~/projects/ICAIRE/icaire-workbench
   git remote set-url origin https://github.com/life-efficient/icaire-workbench.git
   git pull --ff-only
-elif [ -d ~/projects/icaire-skills/.git ]; then
-  mv ~/projects/icaire-skills ~/projects/ICAIRE/icaire-workbench
-  cd ~/projects/ICAIRE/icaire-workbench
-  git remote set-url origin https://github.com/life-efficient/icaire-workbench.git
-  git pull --ff-only
 else
   cd ~/projects/ICAIRE
-  gh repo clone life-efficient/icaire-workbench
+  git clone https://github.com/life-efficient/icaire-workbench.git
   cd icaire-workbench
 fi
 
 git status -sb
 ```
 
-## 5. Install the skills
+If the workbench is private in the setup environment, the setup agent can use
+the organization's normal GitHub authentication flow. Do not turn that into a
+new requirement for every ICAIRE teammate.
 
-Clone or update the public companion skill pack first:
+## 3. Install the skills
 
-```sh
-mkdir -p ~/projects
-if [ -d ~/projects/Everyday-Skills/.git ]; then
-  cd ~/projects/Everyday-Skills
-  git pull --ff-only
-else
-  cd ~/projects
-  gh repo clone life-efficient/Everyday-Skills
-fi
-```
+The installer uses `README.md` as the catalog source of truth. It installs all
+general-purpose skills first and installs role-specific skills only after the
+team member's onboarding answers identify a function and the member confirms
+the selection.
 
-Read `~/projects/Everyday-Skills/INSTALL_FOR_AGENTS.md` and apply the path for
-the selected runtime. Do not silently apply instructions for another runtime.
+The setup agent should run the following from the workbench checkout:
 
 ### Codex (recommended)
 
-Codex discovers personal skills under `${CODEX_HOME:-~/.codex}/skills`.
-Install the ICAIRE skills there:
-
 ```sh
 cd ~/projects/ICAIRE/icaire-workbench
-CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-mkdir -p "$CODEX_HOME/skills"
-
-for skill_dir in skills/*; do
-  test -f "$skill_dir/SKILL.md" || continue
-  skill_name="$(basename "$skill_dir")"
-  target="$CODEX_HOME/skills/$skill_name"
-  rm -rf "$target"
-  cp -R "$skill_dir" "$target"
-  printf 'Installed %s\n' "$skill_name"
-done
+python3 scripts/install_icaire_skills.py --runtime codex
 ```
 
-Verify:
-
-```sh
-CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
-test -f "$CODEX_HOME/skills/icaire-team-onboarding/SKILL.md"
-test -f "$CODEX_HOME/skills/icaire-whats-next/SKILL.md"
-test -f "$CODEX_HOME/skills/icaire-check-update/SKILL.md"
-```
+Codex discovers the installed links under `${CODEX_HOME:-~/.codex}/skills`.
 
 ### Claude Code (alternative)
 
 > [!WARNING]
-> Claude Code does not read Codex's skill directory. Install the same skills
-> separately under `~/.claude/skills`; placing them only under `~/.codex/skills`
-> will leave them unavailable in Claude Code.
+> Claude Code does not read Codex's skill directory. Install the selected
+> skills separately under `~/.claude/skills`; placing them only under
+> `${CODEX_HOME:-~/.codex}/skills` will leave them unavailable in Claude Code.
 
 ```sh
 cd ~/projects/ICAIRE/icaire-workbench
-mkdir -p ~/.claude/skills
-
-for skill_dir in skills/*; do
-  test -f "$skill_dir/SKILL.md" || continue
-  skill_name="$(basename "$skill_dir")"
-  target="$HOME/.claude/skills/$skill_name"
-  rm -rf "$target"
-  cp -R "$skill_dir" "$target"
-  printf 'Installed %s\n' "$skill_name"
-done
+python3 scripts/install_icaire_skills.py --runtime claude
 ```
 
-Verify:
+The setup agent must not install every role-specific skill by default. After
+onboarding and explicit confirmation, use the `icaire-skill-catalog` workflow
+or rerun the installer with the exact selected README headings, for example:
 
 ```sh
-test -f ~/.claude/skills/icaire-team-onboarding/SKILL.md
-test -f ~/.claude/skills/icaire-whats-next/SKILL.md
-test -f ~/.claude/skills/icaire-check-update/SKILL.md
+python3 scripts/install_icaire_skills.py \
+  --runtime codex \
+  --role-section "Leadership / Programme"
 ```
 
-## 6. Add the ICAIRE Cortex MCP server
+Use `--runtime claude` for Claude Code. Verify the selected `SKILL.md` files
+resolve into the current workbench checkout.
+
+## 4. Add the ICAIRE Cortex MCP server
+
+The MCP connection is the only ICAIRE brain connection required by the
+workbench.
 
 ### Codex (recommended)
 
@@ -273,8 +164,8 @@ after authentication so the full tool surface is available.
 > [!WARNING]
 > Claude Code cannot install its own MCP servers from the agent session. The
 > user must manually run the following commands, then use Claude Code's `/mcp`
-> menu to finish authentication. This is an extra setup step that is not
-> required in the recommended Codex flow.
+> menu to finish authentication. This is a runtime limitation, not a BigBrain
+> or local-brain requirement.
 
 ```sh
 claude mcp add --transport http --scope user icaire \
@@ -284,12 +175,10 @@ claude mcp list
 ```
 
 Open the `/mcp` menu in Claude Code, select `icaire`, and start authentication.
-Open the resulting OAuth link for the user. If the browser does not open
-automatically, clearly provide the link and any one-time code shown by the
-flow. After approval, start a fresh Claude Code session and rerun
-`claude mcp get icaire` and `claude mcp list`.
+Open the resulting OAuth link for the user. After approval, start a fresh
+Claude Code session and rerun `claude mcp get icaire` and `claude mcp list`.
 
-## 7. Verify ICAIRE access
+## 5. Verify ICAIRE access
 
 In a fresh session for the selected runtime, confirm the ICAIRE MCP tools are
 available. Make harmless read calls in this order:
@@ -305,24 +194,29 @@ be normalized with underscores by the client.
 
 If only part of the tool surface appears, perform targeted tool discovery
 before reporting the server as incomplete. If `me` does not resolve to an
-active ICAIRE member, stop and ask the ICAIRE brain administrator to create or
+active ICAIRE member, stop and ask the ICAIRE administrator to create or
 activate that member record.
 
-## 8. Run team onboarding
+Do not install, configure, or invoke a BigBrain CLI. Do not run local brain
+indexing, sync, or health checks for ICAIRE.
 
-After MCP verification succeeds, run the installed
-`icaire-team-onboarding` skill for the authenticated member. Use the member's
-answers to recommend the most relevant role-specific skills from `README.md`.
+## 6. Run team onboarding
+
+After MCP verification succeeds, run the installed `icaire-team-onboarding`
+skill for the authenticated member. It records the member profile and concrete
+first tasks through the ICAIRE Cortex MCP, then matches the member's role and
+expected workflows to the role-specific headings in `README.md`.
+
+The setup agent should show the matched headings and skills, ask for explicit
+confirmation, and install only the confirmed selections through
+`icaire-skill-catalog` or `scripts/install_icaire_skills.py`. The teammate does
+not need to run those commands or understand the local skill layout.
 
 The installation is complete only when:
 
-- the session is confirmed to be Codex or Claude Code, not a normal Claude
-  chat;
-- Windows users have working Git for Windows and GitHub CLI, plus Git Bash when
-  using Claude Code;
-- GitHub device OAuth and private-repository access are verified;
-- the ICAIRE and Everyday Skills packs are installed in the selected runtime's
-  correct skills directory;
+- the selected runtime is Codex or Claude Code, not a normal Claude chat;
+- the general-purpose ICAIRE skills are installed and verified;
+- any confirmed role-specific skills are installed and verified;
 - the selected runtime shows the `icaire` MCP server;
 - ICAIRE MCP OAuth is complete;
 - the harmless MCP read checks succeed in a fresh session; and

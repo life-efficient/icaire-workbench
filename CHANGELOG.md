@@ -7,6 +7,44 @@ agents must read and apply those actions after pulling the release.
 
 ## Unreleased
 
+## v0.1.20 - 2026-09-03
+
+### Changed
+
+- Reworked `INSTALL_FOR_AGENTS.md` around ICAIRE Cortex as the hosted remote
+  brain. The setup no longer treats a local BigBrain CLI, local brain runtime,
+  or Everyday-Skills as an ICAIRE prerequisite.
+- Added `scripts/install_icaire_skills.py`, a catalog-driven installer that
+  installs general-purpose skills by default and only adds explicitly selected
+  role-specific sections.
+- Updated team onboarding and the skill catalog to match role-specific skills
+  from `README.md`, request confirmation, and install only confirmed sections.
+
+### Fixed
+
+- Removed the stale engagement-review row from the public catalog.
+- Decoupled `icaire-whats-next` contract tests from a machine-specific local
+  BigBrain checkout.
+
+### Agent update actions
+
+- Pull this release and run
+  `python3 scripts/install_icaire_skills.py --runtime codex` for Codex, or use
+  `--runtime claude` for Claude Code.
+- Run team onboarding after ICAIRE Cortex MCP verification. Show the member the
+  matched README role sections and install only the sections they explicitly
+  confirm with `scripts/install_icaire_skills.py` or `icaire-skill-catalog`.
+- Do not install, configure, or invoke a BigBrain CLI or local ICAIRE brain.
+  ICAIRE pages and tasks are accessed through the authenticated ICAIRE Cortex
+  MCP.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+- `python3 -m unittest tests.test_install_guide`
+- `python3 -m unittest tests.test_install_icaire_skills`
+- `python3 -m unittest tests.test_whats_next_skill_sync`
+
 ## v0.1.19 - 2026-08-23
 
 ### Added

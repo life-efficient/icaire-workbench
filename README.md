@@ -106,7 +106,6 @@ These skills are organized by the department or function most likely to use them
 | `icaire-educate-create-social-infographic` | Create static ICAIRE Educate social campaign visuals. | Image asset, dimensions, CTA URL, QR verification, visual inspection. |
 | `icaire-educate-create-social-motion-graphic` | Create animated ICAIRE Educate social campaign assets. | MP4 asset, immediate CTA/QR visibility, gradual element reveals, frame inspection. |
 | `icaire-comms-lead-draft-announcement` | Draft official announcements for launches, visits, partnerships, events, reports, and publications. | Formal announcement, short web version, email version, quote placeholders, approval note. |
-| `icaire-comms-lead-review-engagement` | Review content and social performance with emphasis on engagement, learning, and next experiments. | Performance readout, what worked, what underperformed, likely causes, recommendations, experiment ideas. |
 
 #### Partnerships / Events
 
