@@ -38,7 +38,7 @@ local skills and MCP configuration.
 > [!WARNING]
 > **Claude Code requires extra manual setup.** Claude Code cannot install its
 > own MCP servers from the agent session, so the user must complete the manual
-> MCP registration and authentication steps in section 6. Claude Code also
+> MCP registration and authentication steps in section 7. Claude Code also
 > uses a different skills directory: `~/.claude/skills` instead of Codex's
 > `${CODEX_HOME:-~/.codex}/skills`.
 
@@ -64,7 +64,56 @@ Confirm that the current session can run shell commands and read local files.
 If either command is unavailable, stop and help the user install or open Claude
 Code. Do not continue from a normal Claude chat.
 
-## 2. Provision the workbench checkout
+## 2. Install setup-agent tools automatically
+
+Run this section only when the setup agent needs to obtain or authenticate the
+workbench checkout. The agent should check for `git` and `gh`, install missing
+tools automatically, and continue without asking the teammate whether it
+should install them. An operating-system elevation prompt may still appear.
+
+These tools are only for provisioning the workbench. They are not ICAIRE brain
+dependencies, and the teammate does not need to install or operate them.
+
+### Windows PowerShell
+
+```powershell
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+  winget install --id Git.Git -e --source winget
+}
+
+if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
+  winget install --id GitHub.cli -e --source winget
+}
+```
+
+### macOS
+
+```sh
+command -v git >/dev/null || xcode-select --install
+command -v gh >/dev/null || brew install gh
+```
+
+### Linux or WSL
+
+```sh
+if ! command -v git >/dev/null || ! command -v gh >/dev/null; then
+  sudo apt-get update
+  sudo apt-get install -y git gh
+fi
+```
+
+Verify and continue:
+
+```sh
+git --version
+gh --version
+```
+
+If the machine's package manager is unavailable, report that exact setup
+blocker and use a pre-provisioned workbench checkout if one exists. Do not stop
+for a routine install confirmation.
+
+## 3. Provision the workbench checkout
 
 Skip this section when the setup agent already has a current
 `icaire-workbench` checkout or the ICAIRE skills have already been provisioned.
@@ -84,7 +133,7 @@ elif [ -d ~/projects/ICAIRE/icaire-skills/.git ]; then
   git pull --ff-only
 else
   cd ~/projects/ICAIRE
-  git clone https://github.com/life-efficient/icaire-workbench.git
+  gh repo clone life-efficient/icaire-workbench
   cd icaire-workbench
 fi
 
@@ -95,7 +144,7 @@ If the workbench is private in the setup environment, the setup agent can use
 the organization's normal GitHub authentication flow. Do not turn that into a
 new requirement for every ICAIRE teammate.
 
-## 3. Install the skills
+## 4. Install the skills
 
 The installer uses `README.md` as the catalog source of truth. It installs all
 general-purpose skills first and installs role-specific skills only after the
@@ -138,7 +187,7 @@ python3 scripts/install_icaire_skills.py \
 Use `--runtime claude` for Claude Code. Verify the selected `SKILL.md` files
 resolve into the current workbench checkout.
 
-## 4. Add the ICAIRE Cortex MCP server
+## 5. Add the ICAIRE Cortex MCP server
 
 The MCP connection is the only ICAIRE brain connection required by the
 workbench.
@@ -178,7 +227,7 @@ Open the `/mcp` menu in Claude Code, select `icaire`, and start authentication.
 Open the resulting OAuth link for the user. After approval, start a fresh
 Claude Code session and rerun `claude mcp get icaire` and `claude mcp list`.
 
-## 5. Verify ICAIRE access
+## 6. Verify ICAIRE access
 
 In a fresh session for the selected runtime, confirm the ICAIRE MCP tools are
 available. Make harmless read calls in this order:
@@ -200,7 +249,7 @@ activate that member record.
 Do not install, configure, or invoke a BigBrain CLI. Do not run local brain
 indexing, sync, or health checks for ICAIRE.
 
-## 6. Run team onboarding
+## 7. Run team onboarding
 
 After MCP verification succeeds, run the installed `icaire-team-onboarding`
 skill for the authenticated member. It records the member profile and concrete

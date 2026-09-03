@@ -21,8 +21,17 @@ class InstallGuideTests(unittest.TestCase):
         self.assertIn("setup-agent operations", install_guide)
         self.assertIn("GitHub CLI", install_guide)
         self.assertIn("not a dependency that ICAIRE teammates need to manage", install_guide)
-        self.assertNotIn("winget install --id GitHub.cli", install_guide)
-        self.assertNotIn("brew install gh", install_guide)
+
+    def test_missing_setup_tools_are_installed_without_a_confirmation_pause(self):
+        install_guide = (ROOT / "INSTALL_FOR_AGENTS.md").read_text()
+
+        self.assertIn("install missing", install_guide)
+        self.assertIn("without asking the teammate whether it", install_guide)
+        self.assertIn("winget install --id GitHub.cli", install_guide)
+        self.assertIn("brew install gh", install_guide)
+        self.assertIn("sudo apt-get install -y git gh", install_guide)
+        self.assertIn("Do not stop", install_guide)
+        self.assertIn("routine install confirmation", install_guide)
 
     def test_codex_mcp_flow_is_first_class(self):
         install_guide = (ROOT / "INSTALL_FOR_AGENTS.md").read_text()

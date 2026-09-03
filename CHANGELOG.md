@@ -7,6 +7,29 @@ agents must read and apply those actions after pulling the release.
 
 ## Unreleased
 
+## v0.1.21 - 2026-09-03
+
+### Fixed
+
+- Updated `INSTALL_FOR_AGENTS.md` so the setup agent automatically installs a
+  missing GitHub CLI, and Git where needed, before obtaining the workbench.
+  Routine setup-tool installation no longer pauses for a teammate's textual
+  confirmation.
+
+### Agent update actions
+
+- Pull this release and let the setup agent run the automatic `git` and `gh`
+  checks in `INSTALL_FOR_AGENTS.md` when the workbench checkout needs to be
+  obtained.
+- Continue to require only the expected operating-system elevation prompt or
+  browser authentication. Do not ask the teammate to install or operate the
+  GitHub CLI, BigBrain CLI, or a local brain runtime.
+
+### Verification
+
+- `python3 tests/check_skills.py`
+- `python3 -m unittest discover -s tests -p '*.py'`
+
 ## v0.1.20 - 2026-09-03
 
 ### Changed
