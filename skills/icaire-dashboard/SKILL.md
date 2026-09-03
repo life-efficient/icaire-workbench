@@ -5,7 +5,8 @@ description: Open the remote ICAIRE dashboard in the user's browser. Use when th
 
 # ICAIRE Dashboard
 
-Open the remote ICAIRE dashboard for the user.
+Open the authenticated remote ICAIRE dashboard for the team member. This is the
+member-facing browser surface for a shared remote brain.
 
 ## Contract
 
@@ -15,6 +16,10 @@ Open the remote ICAIRE dashboard for the user.
 - The dashboard is auth-gated. If it redirects to sign-in, that is expected.
 - If browser opening is unavailable or fails, return the dashboard URL in chat.
 - Do not substitute `/connect`, `/mcp`, or the service root for the dashboard.
+- The remote dashboard intentionally does not expose local filesystem or
+  file-registry Explorer features, local brain roots, or local paths. Do not
+  direct the member to those features or ask them to install a CLI to access
+  the dashboard.
 
 ## Workflow
 
@@ -25,4 +30,5 @@ Open the remote ICAIRE dashboard for the user.
    open "https://icaire-cortex-server-production.up.railway.app/dashboard"
    ```
 
-3. Tell the user the dashboard was opened. If opening failed, give them the URL.
+3. Tell the user the dashboard was opened and that browser OAuth may be
+   required. If opening failed, give them the URL.

@@ -1,4 +1,4 @@
 interface:
   display_name: "ICAIRE: Team Onboarding"
   short_description: "Onboard an ICAIRE teammate and capture their first tasks"
-  default_prompt: "Use $icaire-team-onboarding after ICAIRE workbench installation and ICAIRE Cortex MCP verification to onboard the authenticated ICAIRE member, update their remote profile, capture any first tasks, match their role to README skill sections, and install only role-specific sections they explicitly confirm. Do not require or invoke a local BigBrain CLI."
+  default_prompt: "Use $icaire-team-onboarding after a setup agent or operator has provisioned the ICAIRE workbench and ICAIRE Cortex MCP, and the member has completed browser OAuth. Onboard the authenticated ICAIRE member, update their remote profile, capture any first tasks, match their role to README skill sections, and install only role-specific sections they explicitly confirm. Do not ask the member to run setup CLIs, register MCP, or use a local BigBrain CLI. Treat the authenticated remote dashboard as the member surface and keep local filesystem features out of its guidance."

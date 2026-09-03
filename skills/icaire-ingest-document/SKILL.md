@@ -15,10 +15,13 @@ notes.
   linked, or named.
 - Use appropriate document tooling for PDFs, decks, spreadsheets, images, or
   text files before summarizing.
-- Use BigBrain or the ICAIRE MCP connector for existing ICAIRE context,
-  duplicate checks, initiative mapping, and page conventions.
+- Use the ICAIRE MCP connector for existing ICAIRE context, duplicate checks,
+  initiative mapping, and page conventions. A team member must not be asked to
+  install or operate BigBrain or another setup CLI.
 - Prefer the remote ICAIRE MCP connector for remote-brain writes when it is
-  available; use paths relative to the remote `cortex/` root.
+  available; use paths relative to the remote `cortex/` root. These are remote
+  logical paths, not paths on the member's machine or paths to expose in the
+  authenticated dashboard.
 - Before choosing paths, call ICAIRE MCP `filing_rules` and follow the compiled
   `FILING.md` guidance it returns. If that tool is unavailable, list and read
   the relevant `FILING.md` files directly; do not expect a page named
@@ -33,7 +36,9 @@ notes.
   ingestion substitute, and do not expect the remote MCP server to read a local
   client filepath. If the client surface cannot cleanly pass a large base64
   argument, use BigBrain's `scripts/prepare-raw-upload.mjs --call --mcp-name
-  icaire` helper so the upload still goes through MCP.
+  icaire` helper so the upload still goes through MCP. If that helper is not
+  already provisioned, hand the upload limitation to the setup agent/operator;
+  do not ask the member to install or operate a CLI.
 - Verify any created or updated memory page by reading it back before claiming
   ingestion is complete.
 
@@ -41,7 +46,8 @@ notes.
 
 1. Identify the source.
    - Determine document type, title, date, author or owner, source location,
-     user goal, and whether the user expects local or remote ICAIRE memory.
+     and user goal. ICAIRE team-member ingestion writes to the shared remote
+     ICAIRE memory through MCP.
    - If the document is inaccessible, report the access problem and ask only
      for the missing file, link, or permission.
 2. Extract content.
@@ -52,7 +58,7 @@ notes.
 3. Check existing memory.
    - Call ICAIRE MCP `filing_rules` before choosing the destination collection
      or raw-file path.
-   - Search BigBrain or ICAIRE MCP for existing source pages, related
+   - Search ICAIRE MCP for existing source pages, related
      initiatives, people, organizations, meetings, concepts, or prior versions.
    - Avoid duplicating an existing source note; update it when the new document
      is a version or follow-on.

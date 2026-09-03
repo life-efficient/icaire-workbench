@@ -2,7 +2,9 @@
 
 Follow this file from an ICAIRE-supported agent runtime. The setup agent owns
 the technical steps. An ICAIRE team member should only need to complete browser
-authentication, answer onboarding questions, and use the installed skills.
+authentication, answer onboarding questions, and use the installed skills. The
+member does not install or operate BigBrain, Git, GitHub, Codex, or Claude setup
+CLIs.
 
 ## Remote ICAIRE setup
 
@@ -37,8 +39,9 @@ local skills and MCP configuration.
 
 > [!WARNING]
 > **Claude Code requires extra manual setup.** Claude Code cannot install its
-> own MCP servers from the agent session, so the user must complete the manual
-> MCP registration and authentication steps in section 7. Claude Code also
+> own MCP servers from the agent session, so the setup agent/operator must
+> complete the manual MCP registration and authentication steps in section 5.
+> Claude Code also
 > uses a different skills directory: `~/.claude/skills` instead of Codex's
 > `${CODEX_HOME:-~/.codex}/skills`.
 
@@ -64,7 +67,7 @@ Confirm that the current session can run shell commands and read local files.
 If either command is unavailable, stop and help the user install or open Claude
 Code. Do not continue from a normal Claude chat.
 
-## 2. Install setup-agent tools automatically
+## 2. Install setup-agent tools automatically (setup agent/operator only)
 
 Run this section only when the setup agent needs to obtain or authenticate the
 workbench checkout. The agent should check for `git` and `gh`, install missing
@@ -73,6 +76,7 @@ should install them. An operating-system elevation prompt may still appear.
 
 These tools are only for provisioning the workbench. They are not ICAIRE brain
 dependencies, and the teammate does not need to install or operate them.
+Never present the commands in this section as steps for the teammate.
 
 ### Windows PowerShell
 
@@ -113,7 +117,7 @@ If the machine's package manager is unavailable, report that exact setup
 blocker and use a pre-provisioned workbench checkout if one exists. Do not stop
 for a routine install confirmation.
 
-## 3. Provision the workbench checkout
+## 3. Provision the workbench checkout (setup agent/operator only)
 
 Skip this section when the setup agent already has a current
 `icaire-workbench` checkout or the ICAIRE skills have already been provisioned.
@@ -144,7 +148,7 @@ If the workbench is private in the setup environment, the setup agent can use
 the organization's normal GitHub authentication flow. Do not turn that into a
 new requirement for every ICAIRE teammate.
 
-## 4. Install the skills
+## 4. Install the skills (setup agent/operator only)
 
 The installer uses `README.md` as the catalog source of truth. It installs all
 general-purpose skills first and installs role-specific skills only after the
@@ -187,14 +191,16 @@ python3 scripts/install_icaire_skills.py \
 Use `--runtime claude` for Claude Code. Verify the selected `SKILL.md` files
 resolve into the current workbench checkout.
 
-## 5. Add the ICAIRE Cortex MCP server
+## 5. Add the ICAIRE Cortex MCP server (setup agent/operator only)
 
 The MCP connection is the only ICAIRE brain connection required by the
 workbench.
 
-### Codex (recommended)
+### Codex (recommended; setup agent/operator only)
 
-Let Codex own registration, authentication, and verification:
+The setup agent should let Codex own MCP registration and verification. These
+commands are operator instructions, not member instructions. Do not ask the
+teammate to install or operate the Codex setup CLI.
 
 ```sh
 codex mcp add icaire \
@@ -204,17 +210,18 @@ codex mcp get icaire
 codex mcp list
 ```
 
-Open the resulting OAuth page for the user, let them approve access, then
-return to Codex and confirm the server is enabled. Start a fresh Codex session
-after authentication so the full tool surface is available.
+Open the resulting OAuth page for the teammate. Their only setup action is to
+complete browser OAuth approval. Return to Codex, confirm the server is enabled,
+and start a fresh Codex session so the full tool surface is available.
 
-### Claude Code (alternative; manual)
+### Claude Code (alternative; manual operator path)
 
 > [!WARNING]
 > Claude Code cannot install its own MCP servers from the agent session. The
-> user must manually run the following commands, then use Claude Code's `/mcp`
-> menu to finish authentication. This is a runtime limitation, not a BigBrain
-> or local-brain requirement.
+> setup agent/operator must manually run the following commands, then use Claude
+> Code's `/mcp` menu to finish authentication. This is a runtime limitation,
+> not a BigBrain or local-brain requirement. The commands remain operator-only;
+> do not ask a nontechnical teammate to type them.
 
 ```sh
 claude mcp add --transport http --scope user icaire \
@@ -223,8 +230,9 @@ claude mcp get icaire
 claude mcp list
 ```
 
-Open the `/mcp` menu in Claude Code, select `icaire`, and start authentication.
-Open the resulting OAuth link for the user. After approval, start a fresh
+Open the `/mcp` menu in Claude Code as the setup agent/operator, select `icaire`,
+and start authentication. Open the resulting OAuth link for the teammate. The
+teammate only completes browser OAuth approval. After approval, start a fresh
 Claude Code session and rerun `claude mcp get icaire` and `claude mcp list`.
 
 ## 6. Verify ICAIRE access
@@ -259,7 +267,25 @@ expected workflows to the role-specific headings in `README.md`.
 The setup agent should show the matched headings and skills, ask for explicit
 confirmation, and install only the confirmed selections through
 `icaire-skill-catalog` or `scripts/install_icaire_skills.py`. The teammate does
-not need to run those commands or understand the local skill layout.
+not need to run those commands or understand the local skill layout. After the
+operator has provisioned the runtime and the teammate has completed browser
+OAuth, the teammate's remaining actions are onboarding answers and use of the
+installed skills.
+
+## 8. Open the authenticated remote dashboard
+
+The authenticated remote ICAIRE dashboard is the member-facing browser surface:
+
+```text
+https://icaire-cortex-server-production.up.railway.app/dashboard
+```
+
+Open this URL after MCP provisioning and let the teammate complete browser OAuth
+when prompted. The remote dashboard is for remote ICAIRE pages, tasks, and
+approved graph views. Local filesystem and file-registry Explorer features are
+intentionally not part of this UI, and local paths or local brain roots must not
+be shown or requested there. Do not direct a teammate to a local dashboard or
+ask them to install a CLI to access the remote dashboard.
 
 The installation is complete only when:
 

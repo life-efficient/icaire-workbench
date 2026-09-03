@@ -19,6 +19,7 @@ class InstallGuideTests(unittest.TestCase):
         install_guide = (ROOT / "INSTALL_FOR_AGENTS.md").read_text()
 
         self.assertIn("setup-agent operations", install_guide)
+        self.assertIn("member does not install or operate", install_guide)
         self.assertIn("GitHub CLI", install_guide)
         self.assertIn("not a dependency that ICAIRE teammates need to manage", install_guide)
 
@@ -36,9 +37,12 @@ class InstallGuideTests(unittest.TestCase):
     def test_codex_mcp_flow_is_first_class(self):
         install_guide = (ROOT / "INSTALL_FOR_AGENTS.md").read_text()
 
+        self.assertIn("## 5. Add the ICAIRE Cortex MCP server (setup agent/operator only)", install_guide)
+        self.assertIn("operator instructions, not member instructions", install_guide)
         self.assertIn("codex mcp add icaire", install_guide)
         self.assertIn("codex mcp login icaire", install_guide)
         self.assertIn("codex mcp list", install_guide)
+        self.assertIn("only setup action is to", install_guide)
 
     def test_remote_brain_setup_does_not_require_bigbrain_cli(self):
         install_guide = (ROOT / "INSTALL_FOR_AGENTS.md").read_text()
@@ -49,6 +53,19 @@ class InstallGuideTests(unittest.TestCase):
         self.assertIn("scripts/install_icaire_skills.py", install_guide)
         self.assertIn("Do not install, configure, or invoke a BigBrain CLI", install_guide)
         self.assertNotIn('rm -rf "$target"', install_guide)
+
+    def test_remote_dashboard_is_the_member_surface_without_local_explorer(self):
+        install_guide = (ROOT / "INSTALL_FOR_AGENTS.md").read_text()
+        readme = (ROOT / "README.md").read_text()
+        dashboard = (ROOT / "skills" / "icaire-dashboard" / "SKILL.md").read_text()
+        onboarding = (ROOT / "skills" / "icaire-team-onboarding" / "SKILL.md").read_text()
+
+        self.assertIn("## 8. Open the authenticated remote dashboard", install_guide)
+        self.assertIn("remote ICAIRE dashboard is the member-facing browser surface", install_guide)
+        self.assertIn("Local filesystem and file-registry Explorer features are", install_guide)
+        self.assertIn("The authenticated remote dashboard is the member-facing browser surface", readme)
+        self.assertIn("file-registry Explorer features", dashboard)
+        self.assertIn("local filesystem or file-registry Explorer features", onboarding)
 
     def test_role_specific_install_is_catalog_driven_and_confirmed(self):
         install_guide = (ROOT / "INSTALL_FOR_AGENTS.md").read_text()
@@ -68,6 +85,8 @@ class InstallGuideTests(unittest.TestCase):
         self.assertIn("${CODEX_HOME:-~/.codex}/skills", install_guide)
         self.assertIn("claude mcp add --transport http --scope user icaire", install_guide)
         self.assertIn("Open the `/mcp` menu in Claude Code", install_guide)
+        self.assertIn("manual operator path", install_guide)
+        self.assertIn("commands remain operator-only", install_guide)
 
 
 if __name__ == "__main__":

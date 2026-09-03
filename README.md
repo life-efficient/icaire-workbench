@@ -10,6 +10,18 @@ This repo contains task-specific agent skills for ICAIRE team workflows. Codex
 is the recommended, first-class setup; Claude Code is also supported with the
 additional manual steps called out in the install guide.
 
+ICAIRE uses a shared remote brain. A setup agent or operator provisions the
+workbench, installs the selected skills, registers the ICAIRE Cortex MCP, and
+performs the runtime checks. A team member only completes browser OAuth,
+answers onboarding questions, and uses the installed skills. Team members do
+not need to install or operate BigBrain, Git, GitHub, Codex, or Claude setup
+CLIs.
+
+The authenticated remote dashboard is the member-facing browser surface for
+remote ICAIRE pages, tasks, and approved graph views. Local filesystem and
+file-registry Explorer features, local brain roots, and local paths are not
+part of that UI.
+
 ## Skill Catalog
 
 ### General Purpose Skills
